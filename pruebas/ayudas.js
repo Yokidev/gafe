@@ -7,6 +7,7 @@ export function partidaCon({jugadores, mazo = [], turno = 0}) {
   return {
     ...crearPartida(),
     fase: FASES.JUGANDO,
+    nombres: jugadores.map((_, i) => `J${i + 1}`),
     turno,
     mazo: [...mazo].reverse(),
     jugadores: jugadores.map((cambios, i) => ({...crearJugador(`J${i + 1}`), ...cambios})),

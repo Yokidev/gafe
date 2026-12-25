@@ -1,4 +1,4 @@
-// Tiempos de juego, animaciones y sonidos, en ms
+// Tiempos de juego, animaciones y sonidos, en ms. Los comparten varios módulos
 
 export const PAUSA_ENTRE_ACCIONES = 400;   // evita que un doble clic juegue por el siguiente
 export const VER_RESULTADO = 1800;         // de fin de ronda al cambio automático
@@ -13,3 +13,9 @@ export const CAMBIO_DE_RONDA = {recoger: 800, repartir: 1500, telon: 2000};
 
 // Celebración de las siete cartas: la animación y la fanfarria van al compás
 export const CELEBRACION = {primeraCarta: 300, entreCartas: 330, vuelo: 280, explosion: 3300, botones: 4900};
+export const LLEGADA_SEPTIMA_CARTA = 700;   // lo que espera la celebración a que se vea la carta en la mesa
+
+export const movimientoReducido = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// Lo que esperan la carta, la burla y la siguiente jugada a que se vea una especial
+export const retrasoPorEfecto = ({especialAplicada}) => especialAplicada && !movimientoReducido() ? ESPERA_EFECTO : 0;

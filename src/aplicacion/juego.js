@@ -1,204 +1,223 @@
 import {FASES} from '../nucleo/reglas.js';
 import * as reglas from '../nucleo/partida.js';
 import {crearSucesos} from '../nucleo/sucesos.js';
-import {BURLA, CAMBIO_DE_RONDA, PAUSA_ENTRE_ACCIONES, REPARTO, VER_RESULTADO} from '../ritmo.js';
+import {BURLA, CAMBIO_DE_RONDA, CELEBRACION, LLEGADA_SEPTIMA_CARTA, PAUSA_ENTRE_ACCIONES, REPARTO, VER_RESULTADO, movimientoReducido, retrasoPorEfecto} from '../ritmo.js';
 import {silenciar, sonar} from '../sonido/motor.js';
 import {sonarMezcla} from '../sonido/naipes.js';
-import {enfocar, movimientoReducido, porId} from '../interfaz/dom.js';
-import {pintar, retrasoPorEfecto} from '../interfaz/pantalla.js';
-import {textoClasificacion} from '../interfaz/textos.js';
-import {pintarNombres} from '../interfaz/vistas/inicio.js';
-import {pintarBotonSonido} from '../interfaz/vistas/mandos.js';
-import {burlaVisible} from '../interfaz/animaciones/burla.js';
-import {pasarTelon, recogerCartas} from '../interfaz/animaciones/cambioDeRonda.js';
-import {cerrarCelebracion} from '../interfaz/animaciones/celebracion.js';
 import {cargarPartida, guardarPartida} from './almacen.js';
 
-const NINGUNA = -1;
+export const NINGUNA = -1;
 
-const partida = cargarPartida() ?? reglas.crearPartida();
-const interaccion = {
-  elegida: NINGUNA,    // especial que se está a punto de usar
-  confirmando: null,   // botón que espera una segunda pulsación: reiniciar | reset
-};
-let ultimaAccion = 0;
-let relojRonda;
-let cambiandoRonda = false;
+// Estado del juego fuera de React: la partida, lo que el jugador tiene a medias y los relojes de la ronda.
+// Cada cambio publica un estado nuevo; los anteriores no se modifican nunca.
+export function crearJuego() {
+  let estado = {
+    partida: cargarPartida() ?? reglas.crearPartida(),
+    sucesos: crearSucesos(),   // lo que acaba de pasar: un objeto nuevo en cada jugada
+    elegida: NINGUNA,          // especial que se está a punto de usar
+    confirmando: null,         // botón que espera una segunda pulsación: reiniciar | reset
+    reparto: 0,                // cuántas veces se ha repartido, para estrenar los paneles en cada ronda
+    cambiandoRonda: false,
+    telon: null,               // partida que resume el telón entre rondas
+    burla: null,               // {texto, retraso}
+    celebracion: null,         // jugador que ha reunido las siete cartas
+    foco: null,                // un objeto nuevo pide llevar el foco a los mandos
+    subida: null,              // un objeto nuevo pide volver al principio de la página
+  };
+  const oyentes = new Set();
+  let ultimaAccion = 0;
+  let celebracionBloqueadaHasta = 0;
+  let relojRonda;
+  let relojCelebracion;
 
-export function iniciar() {
-  silenciar(partida.mudo);
-  pintarBotonSonido(partida.mudo);
-  actualizar();
-  if (partida.fase === FASES.RONDA_TERMINADA) programarCambioDeRonda();
-}
+  const leer = () => estado;
 
-function actualizar(sucesos = crearSucesos()) {
-  pintar(partida, interaccion, sucesos);
-  guardarPartida(partida);
-}
+  function suscribir(oyente) {
+    oyentes.add(oyente);
+    return () => oyentes.delete(oyente);
+  }
 
-export const enJuego = () => partida.fase === FASES.JUGANDO;
-export const desdeUltimaAccion = () => Date.now() - ultimaAccion;
-const demasiadoPronto = () => desdeUltimaAccion() < PAUSA_ENTRE_ACCIONES;
+  function publicar(cambios) {
+    estado = {...estado, ...cambios};
+    if (cambios.partida) guardarPartida(estado.partida);
+    oyentes.forEach(oyente => oyente());
+  }
 
-export function enfocarAccion() {
-  enfocar(partida.defensa ? porId('usar').querySelector('button') : porId(enJuego() ? 'pedir' : 'seguir'));
-}
+  // Aplica una regla a una copia de la partida y publica el resultado con sus sucesos
+  function aplicar(regla, cambios = {}) {
+    const partida = structuredClone(estado.partida);
+    const sucesos = regla(partida) ?? crearSucesos();
+    const {perdida, ganador} = sucesos, retraso = retrasoPorEfecto(sucesos);
+    publicar({partida, sucesos, ...cambios, ...(perdida && {burla: {texto: perdida, retraso}})});
+    if (ganador !== null) celebrar(partida.jugadores[ganador], retraso + LLEGADA_SEPTIMA_CARTA);
+    return retraso;
+  }
 
-// Reserva el turno para una acción de la mesa; false si llega demasiado pronto
-export function reservarAccion() {
-  if (demasiadoPronto()) return false;
-  ultimaAccion = Date.now();
-  interaccion.confirmando = null;
-  return true;
-}
+  // Cambia lo que el jugador tiene a medias; lo último que pasó deja de ser reciente
+  const cambiarInteraccion = cambios => publicar({sucesos: crearSucesos(), ...cambios});
 
-// Jugadas
+  const enfocarMandos = () => publicar({foco: {}});
 
-export function pedirCarta() {
-  actualizar(reglas.pedirCarta(partida));
-  if (partida.fase === FASES.RONDA_TERMINADA) programarCambioDeRonda();
-}
+  const enFase = fase => estado.partida.fase === fase;
+  const desdeUltimaAccion = () => Date.now() - ultimaAccion;
+  const demasiadoPronto = () => desdeUltimaAccion() < PAUSA_ENTRE_ACCIONES;
 
-export function plantarse() {
-  if (!reglas.jugadorActual(partida).mano.length) return;
-  actualizar(reglas.plantarse(partida));
-  if (partida.fase === FASES.RONDA_TERMINADA) programarCambioDeRonda();
-}
+  function iniciar() {
+    silenciar(estado.partida.mudo);
+    if (enFase(FASES.RONDA_TERMINADA)) programarCambioDeRonda();
+  }
 
-export function elegirEspecial(indice) {
-  if (burlaVisible() || partida.defensa || demasiadoPronto()) return;
-  interaccion.elegida = interaccion.elegida === indice ? NINGUNA : indice;
-  actualizar();
-  enfocar(interaccion.elegida === NINGUNA ? porId('pedir') : porId('usar').querySelector('button'));
-}
+  // Acciones de la mesa, con una pausa mínima entre una y otra
 
-export function cancelarEspecial() {
-  interaccion.elegida = NINGUNA;
-  actualizar();
-  enfocarAccion();
-}
-
-export function usarEspecial(indiceRival) {
-  const {elegida} = interaccion;
-  Object.assign(interaccion, {elegida: NINGUNA, confirmando: null});
-  resolver(reglas.usarEspecial(partida, elegida, indiceRival));
-}
-
-export function responderDefensa(seProtege) {
-  if (demasiadoPronto()) return;   // que un doble clic no responda por el rival
-  resolver(reglas.responderDefensa(partida, seProtege));
-}
-
-function resolver(sucesos) {
-  ultimaAccion = Date.now() + retrasoPorEfecto(sucesos);
-  actualizar(sucesos);
-  enfocarAccion();
-}
-
-// Rondas
-
-export function empezarPartida() {
-  repartirRonda(reglas.empezarPartida);
-  enfocar(porId('pedir'));
-}
-
-function repartirRonda(empezar) {
-  cerrarCelebracion();
-  clearTimeout(relojRonda);
-  cambiandoRonda = false;
-  const sucesos = empezar(partida);
-  ultimaAccion = Date.now() + REPARTO.espera + REPARTO.entreCartas * (partida.jugadores.length - 1);
-  sonar(sonarMezcla);
-  actualizar(sucesos);
-}
-
-// Cuando nadie puede pedir más, se deja ver el resultado y se pasa solo a la ronda siguiente
-function programarCambioDeRonda(ms = VER_RESULTADO) {
-  clearTimeout(relojRonda);
-  relojRonda = setTimeout(() => {
-    if (partida.fase !== FASES.RONDA_TERMINADA) return;
-    if (burlaVisible()) programarCambioDeRonda(BURLA.reintento);   // primero termina la burla
-    else cambiarRonda();
-  }, ms);
-}
-
-function cambiarRonda() {
-  if (movimientoReducido()) return repartirSiguiente();
-  cambiandoRonda = true;
-  recogerCartas();
-  relojRonda = setTimeout(() => {
-    if (partida.fase !== FASES.RONDA_TERMINADA) {
-      cambiandoRonda = false;
+  function actuar({jugando}, accion) {
+    if (estado.burla) {   // con el teclado, la primera pulsación cierra la burla
+      if (desdeUltimaAccion() > PAUSA_ENTRE_ACCIONES * 2) cerrarBurla();
       return;
     }
-    pasarTelon(`Ronda ${partida.ronda + 1}`, textoClasificacion(partida, reglas.lideres(partida)));
-    relojRonda = setTimeout(repartirSiguiente, CAMBIO_DE_RONDA.repartir);
-  }, CAMBIO_DE_RONDA.recoger);
-}
+    if (Date.now() < celebracionBloqueadaHasta || enFase(FASES.JUGANDO) !== jugando || demasiadoPronto()) return;
+    ultimaAccion = Date.now();
+    publicar({confirmando: null});
+    accion();
+    enfocarMandos();
+  }
 
-function repartirSiguiente() {
-  cambiandoRonda = false;
-  if (partida.fase !== FASES.RONDA_TERMINADA) return;   // han reiniciado o cambiado de jugadores
-  repartirRonda(reglas.iniciarRonda);
-  enfocar(porId('pedir'));
-}
+  function jugar(regla) {
+    aplicar(regla);
+    if (enFase(FASES.RONDA_TERMINADA)) programarCambioDeRonda();
+  }
 
-// Revancha al final de la partida; entre rondas, solo ahorra la espera
-export function seguir() {
-  if (partida.fase === FASES.FINAL) empezarPartida();
-  else if (!cambiandoRonda) cambiarRonda();
-}
+  const pedirCarta = () => actuar({jugando: true}, () => jugar(reglas.pedirCarta));
 
-// Partida y jugadores
+  const plantarse = () => actuar({jugando: true}, () => {
+    if (reglas.jugadorActual(estado.partida).mano.length) jugar(reglas.plantarse);
+  });
 
-export function reiniciar() {
-  if (!confirmado('reiniciar')) return;
-  interaccion.elegida = NINGUNA;
-  empezarPartida();
-  scrollTo(0, 0);
-}
+  // Revancha al final de la partida; entre rondas, solo ahorra la espera
+  const seguir = () => actuar({jugando: false}, () => {
+    if (enFase(FASES.FINAL)) empezarPartida();
+    else if (!estado.cambiandoRonda) cambiarRonda();
+  });
 
-export function cambiarJugadores() {
-  if (partida.fase !== FASES.FINAL && !confirmado('reset')) return;
-  Object.assign(interaccion, {elegida: NINGUNA, confirmando: null});
-  partida.fase = FASES.CONFIGURACION;
-  actualizar();
-  scrollTo(0, 0);
-}
+  // Cartas especiales
 
-// La primera pulsación solo pide confirmación
-function confirmado(boton) {
-  const yaPedido = interaccion.confirmando === boton;
-  interaccion.confirmando = yaPedido ? null : boton;
-  if (!yaPedido) actualizar();
-  return yaPedido;
-}
+  function elegirEspecial(indice) {
+    if (estado.burla || estado.partida.defensa || demasiadoPronto()) return;
+    cambiarInteraccion({elegida: estado.elegida === indice ? NINGUNA : indice, foco: {}});
+  }
 
-export function renombrarJugador(indice, nombre) {
-  partida.nombres[indice] = nombre;
-  guardarPartida(partida);
-}
+  const cancelarEspecial = () => cambiarInteraccion({elegida: NINGUNA, foco: {}});
 
-export function anadirJugador() {
-  partida.nombres.push('');
-  actualizarNombres();
-  porId(`nombre-${partida.nombres.length - 1}`).focus();
-}
+  function usarEspecial(indiceRival) {
+    const {elegida} = estado;
+    resolver(partida => reglas.usarEspecial(partida, elegida, indiceRival), {elegida: NINGUNA, confirmando: null});
+  }
 
-export function quitarJugador(indice) {
-  partida.nombres.splice(indice, 1);
-  actualizarNombres();
-}
+  function responderDefensa(seProtege) {
+    if (demasiadoPronto()) return;   // que un doble clic no responda por el rival
+    resolver(partida => reglas.responderDefensa(partida, seProtege));
+  }
 
-function actualizarNombres() {
-  pintarNombres(partida.nombres);
-  guardarPartida(partida);
-}
+  function resolver(regla, cambios) {
+    ultimaAccion = Date.now() + aplicar(regla, {...cambios, foco: {}});
+  }
 
-export function alternarSonido() {
-  partida.mudo = !partida.mudo;
-  silenciar(partida.mudo);
-  pintarBotonSonido(partida.mudo);
-  guardarPartida(partida);
+  // Rondas
+
+  const empezarPartida = () => repartirRonda(reglas.empezarPartida);
+
+  function repartirRonda(empezar) {
+    cerrarCelebracion();
+    clearTimeout(relojRonda);
+    ultimaAccion = Date.now() + REPARTO.espera + REPARTO.entreCartas * (estado.partida.nombres.length - 1);
+    aplicar(empezar, {elegida: NINGUNA, cambiandoRonda: false, reparto: estado.reparto + 1, foco: {}});
+    sonar(sonarMezcla);
+  }
+
+  // Cuando nadie puede pedir más, se deja ver el resultado y se pasa solo a la ronda siguiente
+  function programarCambioDeRonda(ms = VER_RESULTADO) {
+    clearTimeout(relojRonda);
+    relojRonda = setTimeout(() => {
+      if (estado.burla) programarCambioDeRonda(BURLA.reintento);   // primero termina la burla
+      else cambiarRonda();
+    }, ms);
+  }
+
+  // El crupier recoge las cartas, cae el telón y se levanta con la ronda nueva ya repartiéndose
+  function cambiarRonda() {
+    clearTimeout(relojRonda);
+    if (movimientoReducido()) return repartirSiguiente();
+    publicar({cambiandoRonda: true});
+    relojRonda = setTimeout(() => {
+      publicar({telon: estado.partida});
+      relojRonda = setTimeout(repartirSiguiente, CAMBIO_DE_RONDA.repartir);
+    }, CAMBIO_DE_RONDA.recoger);
+  }
+
+  const repartirSiguiente = () => repartirRonda(reglas.iniciarRonda);
+
+  const quitarTelon = () => publicar({telon: null});
+  const cerrarBurla = () => publicar({burla: null});
+
+  // Celebración de las siete cartas
+
+  function celebrar(jugador, espera) {
+    cerrarCelebracion();
+    const sinAnimar = movimientoReducido();
+    if (!sinAnimar) celebracionBloqueadaHasta = Date.now() + espera + CELEBRACION.botones;
+    relojCelebracion = setTimeout(() => publicar({celebracion: jugador}), sinAnimar ? 0 : espera);
+  }
+
+  function cerrarCelebracion() {
+    clearTimeout(relojCelebracion);
+    celebracionBloqueadaHasta = 0;
+    if (estado.celebracion) publicar({celebracion: null});
+  }
+
+  function volverALaMesa() {
+    cerrarCelebracion();
+    enfocarMandos();
+  }
+
+  // Partida y jugadores
+
+  function reiniciar() {
+    if (!confirmado('reiniciar')) return;
+    empezarPartida();
+    publicar({subida: {}});
+  }
+
+  function cambiarJugadores() {
+    if (!enFase(FASES.FINAL) && !confirmado('reset')) return;
+    clearTimeout(relojRonda);
+    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {elegida: NINGUNA, confirmando: null, cambiandoRonda: false, subida: {}});
+  }
+
+  // La primera pulsación solo pide confirmación
+  function confirmado(boton) {
+    const yaPedido = estado.confirmando === boton;
+    if (yaPedido) publicar({confirmando: null});
+    else cambiarInteraccion({confirmando: boton});
+    return yaPedido;
+  }
+
+  const cambiarNombres = nombres => publicar({partida: {...estado.partida, nombres}});
+
+  const renombrarJugador = (indice, nombre) => cambiarNombres(estado.partida.nombres.with(indice, nombre));
+  const anadirJugador = () => cambiarNombres([...estado.partida.nombres, '']);
+  const quitarJugador = indice => cambiarNombres(estado.partida.nombres.toSpliced(indice, 1));
+
+  function alternarSonido() {
+    const mudo = !estado.partida.mudo;
+    silenciar(mudo);
+    publicar({partida: {...estado.partida, mudo}});
+  }
+
+  return {
+    leer, suscribir, iniciar,
+    pedirCarta, plantarse, seguir,
+    elegirEspecial, cancelarEspecial, usarEspecial, responderDefensa,
+    empezarPartida, reiniciar, cambiarJugadores,
+    renombrarJugador, anadirJugador, quitarJugador, alternarSonido,
+    cerrarBurla, quitarTelon, volverALaMesa,
+  };
 }

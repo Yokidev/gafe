@@ -28,3 +28,6 @@ export function quitarCarta(cartas, carta) {
   const i = cartas.lastIndexOf(carta);
   if (i >= 0) cartas.splice(i, 1);
 }
+
+// En solitario hay menos: faltan las especiales contra rivales
+export const CARTAS_EN_TOTAL = VALORES.reduce((a, b) => a + b, 0) + COPIAS_POR_ESPECIAL * IDS_ESPECIALES.length;

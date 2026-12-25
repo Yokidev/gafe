@@ -1,0 +1,101 @@
+// @vitest-environment jsdom
+import {StrictMode} from 'react';
+import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
+import {afterEach, beforeEach, expect, test, vi} from 'vitest';
+import {App} from '../../src/App.jsx';
+import {JuegoContext} from '../../src/aplicacion/contexto.js';
+import {crearJuego} from '../../src/aplicacion/juego.js';
+import {IDS_ESPECIALES} from '../../src/nucleo/especiales.js';
+import {CELEBRACION} from '../../src/ritmo.js';
+import {partidaCon} from '../ayudas.js';
+import {guardar, simularNavegador} from './navegador.js';
+
+function abrir(situacion) {
+  if (situacion) guardar(partidaCon(situacion));
+  const juego = crearJuego();
+  juego.iniciar();
+  render(<StrictMode><JuegoContext value={juego}><App/></JuegoContext></StrictMode>);
+}
+
+const boton = name => screen.getByRole('button', {name});
+const pulsar = name => fireEvent.click(boton(name));
+const pasar = ms => act(() => vi.advanceTimersByTime(ms));
+const cartasDe = indice => [...document.querySelectorAll('#jugadores > li')[indice].querySelectorAll('.carta')].map(carta => Number(carta.textContent));
+
+beforeEach(() => {
+  vi.useFakeTimers();
+  localStorage.clear();
+  simularNavegador();
+});
+
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
+
+test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
+  abrir();
+  pulsar('Añadir jugador');
+  const nuevo = screen.getByLabelText('Nombre del jugador 3');
+  expect(document.activeElement).toBe(nuevo);
+  fireEvent.change(nuevo, {target: {value: '<b>Eva</b>'}});
+  pulsar('Quitar jugador 1');
+  pulsar('Empezar partida');
+  expect(screen.getAllByRole('heading', {level: 2}).map(h => h.textContent)).toEqual(['Jugador 1', '<b>Eva</b>']);
+  expect(document.activeElement).toBe(boton('Pedir carta'));
+});
+
+test('app: pedir carta la muestra y pasa el turno', () => {
+  abrir({jugadores: [{mano: [3]}, {}], mazo: [5]});
+  pulsar('Pedir carta');
+  expect(cartasDe(0)).toEqual([3, 5]);
+  expect(document.querySelector('.activo h2').textContent).toBe('J2');
+});
+
+test('app: repetir número muestra la burla, que se cierra sola', () => {
+  abrir({jugadores: [{mano: [3]}, {mano: [4]}], mazo: [3]});
+  pulsar('Pedir carta');
+  expect(screen.getByText('Fan del Atleti')).toBeTruthy();
+  pasar(5000);
+  expect(screen.queryByText('Fan del Atleti')).toBe(null);
+});
+
+test('app: el rival plantado con Escudo decide si se protege', () => {
+  abrir({jugadores: [{mano: [3], especiales: ['mitad']}, {estado: 'plantado', mano: [10], total: 10, especiales: ['escudo']}]});
+  pulsar('Mitad');
+  expect(document.activeElement).toBe(boton('Contra J2'));
+  pulsar('Contra J2');
+  pasar(400);
+  pulsar('Protegerme');
+  expect(screen.getByLabelText('Total: 10')).toBeTruthy();
+  expect(screen.getByRole('status').textContent).toContain('se protege con su Escudo');
+});
+
+test('app: siete distintas abre la celebración y sus botones llegan al final', () => {
+  abrir({jugadores: [{mano: [1, 2, 3, 4, 5, 6]}, {}], mazo: [7]});
+  pulsar('Pedir carta');
+  pasar(700);
+  expect(screen.getByRole('dialog')).toBeTruthy();
+  expect(screen.queryByRole('button', {name: 'Ver la mesa'})).toBe(null);
+  pasar(CELEBRACION.botones);
+  expect(document.activeElement).toBe(document.getElementById('gloria-revancha'));
+  fireEvent.keyDown(document, {key: 'Escape'});
+  expect(screen.queryByRole('dialog')).toBe(null);
+  expect(document.activeElement).toBe(document.getElementById('seguir'));
+});
+
+test.each(IDS_ESPECIALES)('app: la especial %s se anima sin fallar', id => {
+  abrir({jugadores: [{mano: [3], especiales: [id]}, {mano: [5]}], mazo: [6, 7, 8]});
+  fireEvent.click(document.querySelector('.esp button'));
+  fireEvent.click(document.querySelector('#usar .fuerte'));
+  expect(document.querySelector('#efectos .efecto')).toBeTruthy();
+});
+
+test('app: con movimiento reducido se juega sin animaciones', () => {
+  simularNavegador({reducido: true});
+  abrir({jugadores: [{mano: [3], especiales: ['robo']}, {mano: [5]}], mazo: [6]});
+  pulsar('Robo');
+  pulsar('Contra J2');
+  expect(cartasDe(0)).toEqual([3, 5]);
+  expect(Element.prototype.animate).not.toHaveBeenCalled();
+});
