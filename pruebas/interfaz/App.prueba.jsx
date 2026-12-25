@@ -5,6 +5,7 @@ import {afterEach, beforeEach, expect, test, vi} from 'vitest';
 import {App} from '../../src/App.jsx';
 import {JuegoContext} from '../../src/aplicacion/contexto.js';
 import {crearJuego} from '../../src/aplicacion/juego.js';
+import {IDS_BARAJAS, dibujarCarta} from '../../src/barajas/catalogo.js';
 import {IDS_ESPECIALES} from '../../src/nucleo/especiales.js';
 import {CELEBRACION} from '../../src/ritmo.js';
 import {partidaCon} from '../ayudas.js';
@@ -20,7 +21,7 @@ function abrir(situacion) {
 const boton = name => screen.getByRole('button', {name});
 const pulsar = name => fireEvent.click(boton(name));
 const pasar = ms => act(() => vi.advanceTimersByTime(ms));
-const cartasDe = indice => [...document.querySelectorAll('#jugadores > li')[indice].querySelectorAll('.carta')].map(carta => Number(carta.textContent));
+const cartasDe = indice => [...document.querySelectorAll('#jugadores > li')[indice].querySelectorAll('.carta')].map(carta => Number(carta.dataset.valor));
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -53,6 +54,31 @@ test('app: la portada lleva a la mesa y se puede volver a ella', () => {
   expect(screen.getAllByRole('textbox')).toHaveLength(2);
   pulsar('Cómo se juega');
   expect(boton('Comenzar a jugar')).toBeTruthy();
+});
+
+test('app: la baraja se elige en la vitrina, se usa en la mesa y se recuerda', () => {
+  abrir();
+  pulsar('Baraja: Sol déco Cambiar');
+  expect(document.activeElement).toBe(screen.getByRole('heading', {name: 'Elige tu baraja'}));
+  pulsar('Amanecer');
+  expect(boton('Amanecer').getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByRole('img', {name: 'Las diez cartas de Amanecer'}).children).toHaveLength(10);
+  pulsar('Usar Amanecer');
+  expect(boton('Baraja: Amanecer Cambiar')).toBeTruthy();
+  cleanup();
+  abrir();
+  expect(boton('Baraja: Amanecer Cambiar')).toBeTruthy();
+});
+
+test.each(IDS_BARAJAS)('app: se juega con la baraja %s', id => {
+  localStorage.setItem('gafe-baraja', id);
+  abrir({jugadores: [{mano: [3], especiales: ['vidente']}, {mano: [5]}], mazo: [8]});
+  const dibujada = valor => new DOMParser().parseFromString(dibujarCarta(id, valor), 'text/html').body.innerHTML;
+  expect(document.querySelector('#jugadores .carta').innerHTML).toBe(dibujada(3));
+  pulsar('Especiales: 1');
+  pulsar('Vidente');
+  pulsar('Usar');
+  expect(document.querySelector('#efectos .carta').innerHTML).toBe(dibujada(8));
 });
 
 test('app: al cambiar de jugadores se va directo a la mesa', () => {

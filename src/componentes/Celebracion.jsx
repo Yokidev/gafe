@@ -1,10 +1,10 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {CELEBRACION, movimientoReducido} from '../ritmo.js';
-import {colorDeNumero} from '../aspecto.js';
 import {animarCelebracion, poseDe} from '../animaciones/celebracion.js';
 import {fanfarria} from '../sonido/fanfarria.js';
 import {sonarCortable} from '../sonido/motor.js';
 import {useJuego} from '../aplicacion/contexto.js';
+import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
 import {Corona} from './Icono.jsx';
 
@@ -44,7 +44,7 @@ export function Celebracion({jugador, cartas}) {
         <Corona/><strong id="gloria-nombre">{jugador.nombre}</strong><span>¡Siete cartas distintas! Gana la partida</span>
       </div>
       <div className="siete" aria-hidden="true">
-        {jugador.mano.map((valor, i) => <div key={valor} className="carta" style={{'--c': colorDeNumero(valor), transform: poseDe(i)}}>{valor}</div>)}
+        {jugador.mano.map((valor, i) => <Carta key={valor} valor={valor} style={{transform: poseDe(i)}}/>)}
       </div>
       <div className="botones" style={{visibility: conBotones ? undefined : 'hidden'}}>
         <button id="gloria-revancha" className="fuerte" ref={revancha} onClick={empezarPartida}>Revancha</button>

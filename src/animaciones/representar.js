@@ -7,12 +7,12 @@ import {animarReparto} from './reparto.js';
 let relojEnfoque;
 
 // Anima y hace sonar lo que acaba de pasar, sobre la mesa ya actualizada
-export function representar(sucesos, cartaPerdida) {
+export function representar(sucesos, cartaPerdida, baraja) {
   const {efecto, plantado} = sucesos;
   pararAnimaciones();
   enfocarProtagonista(sucesos);
   animarReparto(sucesos, retrasoPorEfecto(sucesos));
-  if (efecto) animarEfecto(efecto, cartaPerdida);
+  if (efecto) animarEfecto(efecto, cartaPerdida, baraja);
   if (plantado !== null) animarPlantarse(panelDe(plantado));
 }
 

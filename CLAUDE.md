@@ -24,12 +24,13 @@ npm run build                                 # to dist/; check it with npm run 
 
 ## Architecture
 
-Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` → `nucleo`. `sonido`, `ritmo.js`, `aspecto.js` and `textos.js` are shared helpers.
+Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` → `nucleo`. `barajas`, `sonido`, `ritmo.js`, `aspecto.js` and `textos.js` are shared helpers.
 
 - `src/nucleo/`: the rules. No React, DOM, timers, sound or storage (ESLint enforces most of this). `partida.js` is its entry point.
 - `src/aplicacion/juego.js`: `crearJuego()`, a store outside React that owns the game, the pending interaction, the input guards and the round timers. Components read it with `useEstado()` and call actions from `useJuego()` (`contexto.js`).
 - `src/componentes/`: rendering. Only `App` reads the state; the rest receive props.
 - `src/animaciones/`: imperative Web Animations code that measures and moves elements React has already rendered.
+- `src/barajas/`: how the number cards look. Pure functions that return SVG text; `catalogo.js` is the entry point.
 - `src/sonido/`: `motor.js` plays "instruments", functions `(ctx, salida, t, ...)` that synthesise with Web Audio. It handles mute; never create an `AudioContext` elsewhere.
 - `src/ritmo.js`: durations shared between modules, in ms, and `movimientoReducido()`. `CELEBRACION` drives both the celebration and its fanfare.
 
@@ -47,9 +48,11 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Saved games.** The storage key keeps the old name, `sin-repetir-multi`; changing it would lose saved games. The game object is saved as JSON on every change, so it must stay serialisable (indices, not references to players). `ESTADOS`, `FASES` and special card ids are persisted, and `ESTADOS` values double as CSS classes. When the format changes, extend `migracion.js`, which already converts the original abbreviated format.
 
+**Decks.** A deck only changes the drawing of the numbers, never the rules, and the whole table shares it. `baraja` lives in the store and is saved apart from the game (`gafe-baraja`); its ids are persisted, so do not rename them. Components draw every number with `Carta`, which reads the deck from `BarajaContext`; animations receive it as an argument and call `dibujarCarta()`. The SVG goes in as raw HTML, so it must never contain player text.
+
 **Scoring.** `plantar()` adds the round's points to `total` right away. Specials can still hit a player who has stood, so `resolverEspecial()` subtracts their points, applies the effect and adds them back. Seven distinct numbers win immediately in `anadirNumero()`, on any path that adds a number.
 
-**Start.** Before a game, `Inicio` switches between `Portada` (what the game is) and `Recepcion` (seats and names); after a game it opens on `Recepcion`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
+**Start.** Before a game, `Inicio` switches between `Portada` (what the game is), `Vitrina` (choose a deck) and `Recepcion` (seats and names); after a game it opens on `Recepcion`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
 
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 
@@ -63,6 +66,13 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 4. `animaciones/efectos.js`: its entry in `ANIMACIONES`. It is mandatory; a missing one throws.
 5. `EFECTOS_ACTIVOS` in `textos.js`, only if the effect stays on the player.
 6. A test in `pruebas/nucleo/especiales.prueba.js`. The interface tests already play every special.
+
+### Adding a deck
+
+1. A file in `src/barajas/` exporting `(valor, grande) => svg` on a 100×142 card, built with the helpers in `dibujo.js`. `naipe()` already draws the paper. Hands overlap, so the top left corner must show the number; `grande` (only the showcase) allows detail that would not be legible in a hand.
+2. Its entry in `BARAJAS` in `catalogo.js`. The showcase and the tests derive from it.
+3. If the drawing covers the paper, use the `filo` class on its border: a repeated card (`.mala`) recolours `.papel` and `.filo`.
+4. The table of decks in `README.md`.
 
 Some rules are repeated as plain text (`claude:search` meta in `index.html`, `Portada.jsx`, `Pie.jsx`): number of specials, the 200 points and the seven cards. Update it when `reglas.js` or the specials change.
 

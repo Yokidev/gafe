@@ -1,0 +1,124 @@
+/* Vitrina: el interruptor con todas las barajas y las diez cartas de la elegida */
+.interruptor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 5px;
+  border: 1px solid #b8954e;
+  border-radius: 34px;
+  background: var(--sala);
+}
+
+.interruptor button {
+  --w: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 54px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 28px;
+  background: none;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+.interruptor button:hover {
+  background: var(--asiento);
+}
+
+.interruptor [aria-pressed=true],
+.interruptor [aria-pressed=true]:hover {
+  background: var(--laton);
+  color: var(--tinta);
+}
+
+.muestra {
+  --w: clamp(84px, 10.3vw, 132px);
+  display: grid;
+  grid-template-columns: repeat(5, var(--w));
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 20px);
+}
+
+/* si no caben en una fila, cuatro y tres: la última no se queda sola */
+@media(max-width:1139px) {
+  .interruptor {
+    max-width: 620px;
+  }
+}
+
+@media(max-width:679px) {
+  .interruptor {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 460px;
+  }
+
+  .interruptor button {
+    min-height: 48px;
+    padding: 0 6px;
+    font-size: 18px;
+  }
+
+  .interruptor button:last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+}
+
+@media(max-width:599px) {
+  /* tres, cuatro y tres: cada carta ocupa dos columnas y las filas de tres empiezan una después */
+  .muestra {
+    --w: min(80px, (100vw - 62px) / 4);
+    grid-template-columns: repeat(8, calc((var(--w) + 10px) / 2));
+    gap: 10px 0;
+  }
+
+  .muestra .carta {
+    grid-column: span 2;
+    justify-self: center;
+  }
+
+  .muestra .carta:nth-child(1),
+  .muestra .carta:nth-child(8) {
+    grid-column: 2/span 2;
+  }
+
+  /* tan pequeños no se leen */
+  .muestra .leyenda {
+    display: none;
+  }
+}
+
+/* En la portada: qué baraja se está usando y el paso a la vitrina */
+#cambiar-baraja {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 auto calc(16px - clamp(28px, 4.5vh, 44px));
+  padding: 6px 20px 6px 12px;
+  border-color: #b8954e;
+  background: var(--asiento);
+  font: 400 18px var(--texto);
+}
+
+#cambiar-baraja .mano {
+  --w: 32px;
+  width: auto;
+  min-height: 0;
+}
+
+#cambiar-baraja .carta + .carta {
+  margin-left: -14px;
+}
+
+#cambiar-baraja u {
+  color: var(--laton);
+  text-underline-offset: 4px;
+}

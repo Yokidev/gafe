@@ -27,7 +27,8 @@ export class CapaEfectos extends Component {
   }
 
   representarJugada(cartaPerdida) {
-    if (this.props.conMesa) representar(this.props.sucesos, cartaPerdida);
+    const {conMesa, sucesos, baraja} = this.props;
+    if (conMesa) representar(sucesos, cartaPerdida, baraja);
     else olvidarEnfoque();
   }
 

@@ -1,7 +1,7 @@
 import {useLayoutEffect} from 'react';
 import {FASES} from './nucleo/reglas.js';
 import {jugadorActual, lideres} from './nucleo/partida.js';
-import {useEstado} from './aplicacion/contexto.js';
+import {BarajaContext, useEstado} from './aplicacion/contexto.js';
 import {avisoDe} from './textos.js';
 import {Burla} from './componentes/Burla.jsx';
 import {Cabecera} from './componentes/Cabecera.jsx';
@@ -16,7 +16,7 @@ import {Presidencia} from './componentes/Presidencia.jsx';
 import {Telon} from './componentes/Telon.jsx';
 
 export function App() {
-  const {partida, sucesos, elegida, montonAbierto, mirada, confirmando, reparto, cambiandoRonda, telon, burla, celebracion, foco, subida} = useEstado();
+  const {partida, sucesos, elegida, montonAbierto, mirada, baraja, confirmando, reparto, cambiandoRonda, telon, burla, celebracion, foco, subida} = useEstado();
   const enConfiguracion = partida.fase === FASES.CONFIGURACION;
   const actual = partida.fase === FASES.JUGANDO ? jugadorActual(partida) : null;
   const cabeza = lideres(partida);
@@ -26,7 +26,7 @@ export function App() {
   }, [subida]);
 
   return (
-    <>
+    <BarajaContext value={baraja}>
       <TramaDorso/>
       {!enConfiguracion && <Cabecera ronda={partida.ronda}/>}
       {enConfiguracion ? <Inicio nombres={partida.nombres} yaHanJugado={partida.jugadores.length > 0}/> : (
@@ -38,10 +38,10 @@ export function App() {
       )}
       {!enConfiguracion && <Mandos partida={partida} actual={actual} elegida={elegida} montonAbierto={montonAbierto} foco={foco}/>}
       <Pie partida={partida} actual={actual} confirmando={confirmando}/>
-      <CapaEfectos conMesa={!enConfiguracion} sucesos={sucesos} cambiandoRonda={cambiandoRonda}/>
+      <CapaEfectos conMesa={!enConfiguracion} sucesos={sucesos} baraja={baraja} cambiandoRonda={cambiandoRonda}/>
       {celebracion && <Celebracion jugador={celebracion} cartas={partida.mazo.length}/>}
       {telon && <Telon partida={telon}/>}
       {burla && <Burla {...burla}/>}
-    </>
+    </BarajaContext>
   );
 }

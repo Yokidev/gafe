@@ -1,6 +1,7 @@
-/* De la portada a la recepción y vuelta: lo que tiene el mismo nombre en las dos viaja de un sitio a otro.
+/* De la portada a la vitrina o a la recepción, y vuelta: lo que tiene el mismo nombre en ambas viaja de un sitio a otro.
    El tapete se vuelve mesa y las manos de ejemplo se reparten entre los asientos */
 #portada,
+#vitrina,
 .recepcion {
   view-transition-name: tapete;
 }
@@ -14,6 +15,7 @@
 }
 
 #comenzar,
+#usar-baraja,
 #empezar {
   view-transition-name: accion;
 }

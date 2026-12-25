@@ -1,7 +1,8 @@
 import {ESPECIALES, esEspecial} from '../nucleo/especiales.js';
+import {dibujarCarta} from '../barajas/catalogo.js';
 import {movimientoReducido} from '../ritmo.js';
 import {centroDe, panelDe, porId} from './dom.js';
-import {colorDeEspecial, colorDeNumero, dibujoDe} from '../aspecto.js';
+import {colorDeEspecial, dibujoDe} from '../aspecto.js';
 import {colocar, limpiarCapa, mover} from './capa.js';
 
 // Descarte: dónde está la carta que va a desaparecer, relativo a su panel.
@@ -14,13 +15,13 @@ export function medirCartaPerdida(efecto) {
 }
 
 // Cada especial tiene su animación sobre el panel de quien la recibe
-export function animarEfecto(efecto, cartaPerdida) {
+export function animarEfecto(efecto, cartaPerdida, baraja) {
   limpiarCapa();
   if (movimientoReducido()) return;
   const {id, autor, objetivo} = efecto, panel = panelDe(objetivo);
   const [x, y] = centroDe(panel);
   const simbolo = enviarSimbolo(id, centroDe(panelDe(autor)), id === 'vidente' ? puntoDelMazo() : [x, y]);
-  ANIMACIONES[id]({...efecto, cartaPerdida, panel, x, y, simbolo, dibujo: simbolo.firstElementChild});
+  ANIMACIONES[id]({...efecto, cartaPerdida, baraja, panel, x, y, simbolo, dibujo: simbolo.firstElementChild});
 }
 
 function puntoDelMazo() {
@@ -44,15 +45,15 @@ const icono = id => `<svg class="ico" viewBox="0 0 48 48">${dibujoDe(id)}</svg>`
 
 const ponerSimbolo = (id, x, y) => colocar('efecto', icono(id), x, y, `--e:${colorDeEspecial(id)}`);
 
-const ponerNaipe = (carta, x, y) => esEspecial(carta)
+const ponerNaipe = (baraja, carta, x, y) => esEspecial(carta)
   ? colocar('naipe', icono(carta) + ESPECIALES[carta].nombre, x - 15, y - 15, `--e:${colorDeEspecial(carta)}`)
-  : colocar('carta', carta, x, y, `--w:48px;--c:${colorDeNumero(carta)}`);
+  : colocar('carta', dibujarCarta(baraja, carta), x, y, '--w:48px');
 
 const anillo = (panel, color) => mover(panel, [{boxShadow: `0 0 0 0 ${color}`}, {boxShadow: `0 0 0 10px ${color}`, offset: .4}, {boxShadow: `0 0 0 26px ${color}00`}], 1000, 300);
 
 // La carta repetida choca con el escudo y sale rebotada
-function rebotarRepetida(valor, x, y) {
-  mover(ponerNaipe(valor, x - 24, y - 36), [{transform: 'translate(-150px,150px)', opacity: 0}, {opacity: 1, offset: .1}, {transform: 'translate(-85px,0px)', offset: .4}, {transform: 'translate(-190px,-110px) rotate(-200deg)', opacity: 1, offset: .7}, {transform: 'translate(-240px,220px) rotate(-420deg)', opacity: 0}], 1400, 250);
+function rebotarRepetida(baraja, valor, x, y) {
+  mover(ponerNaipe(baraja, valor, x - 24, y - 36), [{transform: 'translate(-150px,150px)', opacity: 0}, {opacity: 1, offset: .1}, {transform: 'translate(-85px,0px)', offset: .4}, {transform: 'translate(-190px,-110px) rotate(-200deg)', opacity: 1, offset: .7}, {transform: 'translate(-240px,220px) rotate(-420deg)', opacity: 0}], 1400, 250);
 }
 
 // La especial del rival choca contra el escudo y sale rebotada
@@ -63,10 +64,10 @@ function rebotarAtaque(ataque, atacante, x, y) {
 }
 
 const ANIMACIONES = {
-  escudo({dibujo, panel, x, y, valor, ataque, atacante}) {   // late y protege el panel con una onda azul
+  escudo({baraja, dibujo, panel, x, y, valor, ataque, atacante}) {   // late y protege el panel con una onda azul
     mover(dibujo, [{transform: 'scale(.6)'}, {transform: 'scale(1.35)', offset: .4}, {transform: 'scale(1)', offset: .6}, {transform: 'scale(1.2)', offset: .8}, {transform: 'none'}], 1000, 200);
     anillo(panel, '#6aa5f2');
-    if (valor !== undefined) rebotarRepetida(valor, x, y);
+    if (valor !== undefined) rebotarRepetida(baraja, valor, x, y);
     if (ataque) rebotarAtaque(ataque, atacante, x, y);
   },
   doble({simbolo, dibujo, panel}) {   // la moneda se desdobla en dos
@@ -74,18 +75,18 @@ const ANIMACIONES = {
     [[dibujo, -46], [otra, 46]].forEach(([el, d]) => mover(el, [{transform: 'none'}, {transform: `translateX(${d}px) rotate(${d / 4}deg)`}], 700, 350));
     mover(panel, [{transform: 'none'}, {transform: 'scale(1.06)'}, {transform: 'none'}], 500, 500);
   },
-  vidente({dibujo, valor}) {   // el ojo se abre y la próxima carta asoma del mazo
+  vidente({baraja, dibujo, valor}) {   // el ojo se abre y la próxima carta asoma del mazo
     const [mx, my] = puntoDelMazo();
     mover(dibujo, [{transform: 'scaleY(.05)'}, {transform: 'none', offset: .3}, {transform: 'translateX(-9px)', offset: .5}, {transform: 'translateX(9px)', offset: .75}, {transform: 'none'}], 1500, 250);
-    mover(ponerNaipe(valor, mx + 50, my - 40), [{transform: 'translate(-60px,20px) scale(0,1)'}, {transform: 'translate(0,0) scale(1.25)', offset: .2}, {transform: 'translate(0,0) scale(1.25)', offset: .85}, {transform: 'translate(-60px,20px) scale(0,1)'}], 1900, 350);
+    mover(ponerNaipe(baraja, valor, mx + 50, my - 40), [{transform: 'translate(-60px,20px) scale(0,1)'}, {transform: 'translate(0,0) scale(1.25)', offset: .2}, {transform: 'translate(0,0) scale(1.25)', offset: .85}, {transform: 'translate(-60px,20px) scale(0,1)'}], 1900, 350);
   },
   segura({dibujo, panel}) {   // sello de aprobado y onda verde
     mover(dibujo, [{transform: 'scale(1.9) rotate(-25deg)'}, {transform: 'none', offset: .5}, {transform: 'scale(1.15)', offset: .75}, {transform: 'none'}], 700, 200);
     anillo(panel, '#7cc47f');
   },
-  descarte({dibujo, panel, x, y, valor, cartaPerdida}) {   // la carta cae girando a la papelera
+  descarte({baraja, dibujo, panel, x, y, valor, cartaPerdida}) {   // la carta cae girando a la papelera
     const p = panel.getBoundingClientRect(), l = p.left + cartaPerdida.dx, a = p.top + cartaPerdida.dy;
-    mover(ponerNaipe(valor, l, a), [{transform: 'none'}, {transform: `translate(${(x - l - 24) / 2}px,${y - a - 150}px) rotate(160deg)`, offset: .55}, {transform: `translate(${x - l - 24}px,${y - a - 40}px) rotate(360deg) scale(.2)`}], 750, 250);
+    mover(ponerNaipe(baraja, valor, l, a), [{transform: 'none'}, {transform: `translate(${(x - l - 24) / 2}px,${y - a - 150}px) rotate(160deg)`, offset: .55}, {transform: `translate(${x - l - 24}px,${y - a - 40}px) rotate(360deg) scale(.2)`}], 750, 250);
     mover(dibujo, [{transform: 'none'}, {transform: 'rotate(-12deg)'}, {transform: 'rotate(12deg)'}, {transform: 'none'}], 300, 950);
   },
   robo({dibujo, panel}) {   // el ladrón va, agarra y vuelve con la carta

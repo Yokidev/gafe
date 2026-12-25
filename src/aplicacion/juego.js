@@ -4,7 +4,7 @@ import {crearSucesos} from '../nucleo/sucesos.js';
 import {BURLA, CAMBIO_DE_RONDA, CELEBRACION, LLEGADA_SEPTIMA_CARTA, PAUSA_ENTRE_ACCIONES, REPARTO, VER_RESULTADO, movimientoReducido, retrasoPorEfecto} from '../ritmo.js';
 import {silenciar, sonar} from '../sonido/motor.js';
 import {sonarMezcla} from '../sonido/naipes.js';
-import {cargarPartida, guardarPartida} from './almacen.js';
+import {cargarBaraja, cargarPartida, guardarBaraja, guardarPartida} from './almacen.js';
 
 export const NINGUNA = -1;
 
@@ -22,6 +22,7 @@ export function crearJuego() {
     partida: cargarPartida() ?? reglas.crearPartida(),
     sucesos: crearSucesos(),   // lo que acaba de pasar: un objeto nuevo en cada jugada
     ...NADA_A_MEDIAS,
+    baraja: cargarBaraja(),    // con qué dibujos se ven los números
     confirmando: null,         // botón que espera una segunda pulsación: reiniciar | reset
     reparto: 0,                // cuántas veces se ha repartido, para estrenar los paneles en cada ronda
     cambiandoRonda: false,
@@ -221,6 +222,11 @@ export function crearJuego() {
   const anadirJugador = () => cambiarNombres([...estado.partida.nombres, '']);
   const quitarJugador = indice => cambiarNombres(estado.partida.nombres.toSpliced(indice, 1));
 
+  function cambiarBaraja(baraja) {
+    guardarBaraja(baraja);
+    publicar({baraja});
+  }
+
   function alternarSonido() {
     const mudo = !estado.partida.mudo;
     silenciar(mudo);
@@ -232,7 +238,7 @@ export function crearJuego() {
     pedirCarta, plantarse, seguir,
     alternarMonton, mirarEspecial, elegirEspecial, cancelarEspecial, usarEspecial, responderDefensa,
     empezarPartida, reiniciar, cambiarJugadores,
-    renombrarJugador, anadirJugador, quitarJugador, alternarSonido,
+    renombrarJugador, anadirJugador, quitarJugador, cambiarBaraja, alternarSonido,
     cerrarBurla, quitarTelon, volverALaMesa,
   };
 }

@@ -4,28 +4,29 @@ import {sonar} from '../sonido/motor.js';
 import {sonarMezcla} from '../sonido/naipes.js';
 import {Portada} from './Portada.jsx';
 import {Recepcion} from './Recepcion.jsx';
+import {Vitrina} from './Vitrina.jsx';
 
-// Antes de jugar: la portada explica el juego y da paso a la mesa donde se sientan los jugadores.
+// Antes de jugar: la portada explica el juego y da paso a la vitrina de barajas y a la mesa donde se sientan los jugadores.
 // Quien vuelve de una partida ya conoce la portada y va directo a la mesa
 export function Inicio({nombres, yaHanJugado}) {
-  const [enPortada, setEnPortada] = useState(!yaHanJugado);
+  const [pantalla, setPantalla] = useState(yaHanJugado ? 'recepcion' : 'portada');
   const titulo = useRef(null), haCambiado = useRef(false);
 
   // el botón pulsado desaparece: el foco pasa al título de la pantalla nueva
   useEffect(() => {
     if (haCambiado.current) titulo.current.focus({preventScroll: true});
-  }, [enPortada]);
+  }, [pantalla]);
 
-  function irA(portada) {
+  function irA(destino) {
     haCambiado.current = true;
-    if (!portada) sonar(sonarMezcla);
+    if (destino === 'recepcion') sonar(sonarMezcla);
     conTransicion(() => {
-      setEnPortada(portada);
+      setPantalla(destino);
       scrollTo(0, 0);
     });
   }
 
-  return enPortada
-    ? <Portada titulo={titulo} alComenzar={() => irA(false)}/>
-    : <Recepcion titulo={titulo} nombres={nombres} alVolver={() => irA(true)}/>;
+  if (pantalla === 'vitrina') return <Vitrina titulo={titulo} alVolver={() => irA('portada')}/>;
+  if (pantalla === 'recepcion') return <Recepcion titulo={titulo} nombres={nombres} alVolver={() => irA('portada')}/>;
+  return <Portada titulo={titulo} alComenzar={() => irA('recepcion')} alCambiarBaraja={() => irA('vitrina')}/>;
 }

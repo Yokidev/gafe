@@ -7,6 +7,7 @@ Un juego de cartas de tentar a la suerte, parecido a Flip 7, para 1 a 6 jugadore
 - [Empezar a jugar](#empezar-a-jugar)
 - [Cómo se juega](#cómo-se-juega)
 - [Cartas especiales](#cartas-especiales)
+- [Elegir baraja](#elegir-baraja)
 - [Preguntas frecuentes](#preguntas-frecuentes)
 - [Desarrollo](#desarrollo)
 
@@ -120,6 +121,24 @@ Descarte, Robo, Carta forzada, Mitad y Cambiazo también valen contra quien ya s
 
 ![Ana quiere usar Mitad contra Luis, que puede protegerse o dejarla pasar](capturas/defensa.png)
 
+## Elegir baraja
+
+En la portada, pulsa **Baraja** y toca un nombre para ver sus diez cartas. El botón de abajo te devuelve a la portada con la baraja elegida.
+
+![Vitrina con las siete barajas en un interruptor y las diez cartas de Sol déco](capturas/vitrina.png)
+
+| Baraja | Cómo es |
+| --- | --- |
+| Sol déco | Un sol con tantos rayos como el número, de un color distinto en cada carta |
+| Amanecer | El sol sube del 1, de noche, al 10, a mediodía |
+| Sol bicolor | El mismo sol de rayos, solo en rojo y negro |
+| Fichas | Tantas fichas como el número |
+| Colores | Un color liso para cada número |
+| Supersticiones | Un amuleto o un mal presagio en cada carta |
+| Clásica | Solo el número, en rojo o negro |
+
+Las reglas no cambian: solo el dibujo de los números. Toda la mesa juega con la misma baraja, y el navegador la recuerda para las siguientes partidas.
+
 ## Preguntas frecuentes
 
 **¿Se puede jugar solo?** Sí. Intentas llegar a 200 en las menos rondas posibles, y la baraja solo incluye las especiales que no necesitan un rival.
@@ -127,6 +146,8 @@ Descarte, Robo, Carta forzada, Mitad y Cambiazo también valen contra quien ya s
 **¿Se guarda la partida?** Sí, en el navegador. Puedes cerrar la página y seguir después en ese mismo navegador.
 
 **¿Cómo quito el sonido, reinicio o cambio de jugadores?** Con los botones del final de la página. Reiniciar y cambiar de jugadores piden una segunda pulsación para confirmar.
+
+**¿Puedo cambiar de baraja a mitad de partida?** No. Tendrías que abandonarla con **Cambiar jugadores** y pulsar **Cómo se juega** para volver a la portada, donde se elige.
 
 **¿Se adapta al móvil?** Sí, la mesa se ajusta a pantallas pequeñas. Lo que queda debajo de las fichas se ve difuminado; desplaza la página para leerlo:
 
@@ -150,6 +171,7 @@ El contenido de `dist/` se puede subir a cualquier carpeta de un servidor web es
 ```text
 src/
 ├── nucleo/        reglas del juego, sin interfaz
+├── barajas/       dibujo de los números en cada baraja
 ├── aplicacion/    estado de la partida, turnos y guardado
 ├── componentes/   pantallas y piezas de React
 ├── animaciones/   movimiento de cartas y efectos
@@ -159,4 +181,4 @@ pruebas/           pruebas de las reglas y de la interfaz
 capturas/          imágenes de este documento
 ```
 
-Las reglas no dependen de la interfaz: cada jugada modifica la partida y devuelve lo que ha pasado, y con eso la interfaz pone la animación y el sonido. La arquitectura en detalle y los pasos para añadir una carta especial están en [CLAUDE.md](CLAUDE.md) (en inglés).
+Las reglas no dependen de la interfaz: cada jugada modifica la partida y devuelve lo que ha pasado, y con eso la interfaz pone la animación y el sonido. La arquitectura en detalle y los pasos para añadir una carta especial o una baraja están en [CLAUDE.md](CLAUDE.md) (en inglés).

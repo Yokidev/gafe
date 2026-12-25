@@ -90,7 +90,6 @@
 
 #gloria .carta {
   flex: none;
-  font-size: calc(var(--w)*.62);
   box-shadow: 0 6px 0 #0006, 0 0 26px #e3c27a90;
 }
 

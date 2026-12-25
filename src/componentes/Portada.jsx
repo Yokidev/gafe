@@ -1,5 +1,7 @@
 import {CARTAS_EN_TOTAL} from '../nucleo/baraja.js';
 import {PUNTOS_META} from '../nucleo/reglas.js';
+import {BARAJAS} from '../barajas/catalogo.js';
+import {useBaraja} from '../aplicacion/contexto.js';
 import {NOMBRE_JUEGO} from '../textos.js';
 import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
@@ -25,8 +27,11 @@ const JUGADAS = [
   },
 ];
 
-// Explica el juego con tres manos de ejemplo
-export function Portada({titulo, alComenzar}) {
+const DE_MUESTRA = [4, 6, 9];
+
+// Explica el juego con tres manos de ejemplo, dibujadas con la baraja elegida
+export function Portada({titulo, alComenzar, alCambiarBaraja}) {
+  const {nombre} = BARAJAS[useBaraja()];
   return (
     <main id="portada">
       <div className="bienvenida">
@@ -39,6 +44,10 @@ export function Portada({titulo, alComenzar}) {
       <ol id="jugadas">
         {JUGADAS.map(jugada => <Jugada key={jugada.titulo} {...jugada}/>)}
       </ol>
+      <button id="cambiar-baraja" onClick={alCambiarBaraja}>
+        <span className="mano" aria-hidden="true">{DE_MUESTRA.map(valor => <Carta key={valor} valor={valor}/>)}</span>
+        <span>Baraja: {nombre}</span> <u>Cambiar</u>
+      </button>
       <button id="comenzar" className="fuerte" onClick={alComenzar}>Comenzar a jugar</button>
     </main>
   );

@@ -1,7 +1,9 @@
+import {BARAJAS, BARAJA_INICIAL} from '../barajas/catalogo.js';
 import {restaurarPartida} from '../nucleo/migracion.js';
 
 // el nombre antiguo del juego: cambiarlo perdería las partidas guardadas
 const CLAVE = 'sin-repetir-multi';
+const CLAVE_BARAJA = 'gafe-baraja';
 
 export function guardarPartida(partida) {
   try {
@@ -14,5 +16,21 @@ export function cargarPartida() {
     return restaurarPartida(JSON.parse(localStorage.getItem(CLAVE)));
   } catch {
     return null;
+  }
+}
+
+// La baraja es un gusto de quien juega, no parte de la partida: vale para todas
+export function guardarBaraja(baraja) {
+  try {
+    localStorage.setItem(CLAVE_BARAJA, baraja);
+  } catch {}
+}
+
+export function cargarBaraja() {
+  try {
+    const baraja = localStorage.getItem(CLAVE_BARAJA);
+    return Object.hasOwn(BARAJAS, baraja) ? baraja : BARAJA_INICIAL;
+  } catch {
+    return BARAJA_INICIAL;
   }
 }

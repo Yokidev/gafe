@@ -17,26 +17,21 @@
 }
 
 .carta {
+  display: block;
   position: relative;
   width: var(--w);
   aspect-ratio: 1/1.42;
-  border-radius: 6px;
-  border: 1px solid #b9b2a0;
-  background: var(--papel);
-  color: var(--c);
-  display: grid;
-  place-items: center;
-  font-size: calc(var(--w) * .6);
-  line-height: 1;
+  border-radius: calc(var(--w) * .09);
 }
 
-/* el índice de la esquina se lee aunque la siguiente carta la tape */
-.carta[data-valor]::before {
-  content: attr(data-valor) / "";
-  position: absolute;
-  left: 4px;
-  top: 4px;
-  font-size: 15px;
+.carta svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.carta .leyenda {
+  font-family: var(--texto);
 }
 
 .nueva {
@@ -69,8 +64,13 @@
   }
 }
 
-.carta.mala {
-  background: #f3c9c4;
+/* la repetida: el papel enrojece y, si el dibujo lo cubre, también su borde */
+.mala .papel {
+  fill: #f3c9c4;
+}
+
+.mala .filo {
+  stroke: #ff8d7e;
 }
 
 .carta.mala:last-child {
