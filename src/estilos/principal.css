@@ -1,9 +1,10 @@
 /* El orden importa: las reglas con la misma especificidad se resuelven por posición */
 @import "base.css";
-@import "inicio.css";
 @import "mesa.css";
+@import "transicion.css";
 @import "jugadores.css";
 @import "cartas.css";
+@import "inicio.css";
 @import "efectos-activos.css";
 @import "especiales.css";
 @import "celebracion.css";

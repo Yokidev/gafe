@@ -35,14 +35,31 @@ afterEach(() => {
 
 test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
   abrir();
-  pulsar('Añadir jugador');
-  const nuevo = screen.getByLabelText('Nombre del jugador 3');
+  pulsar('Comenzar a jugar');
+  fireEvent.click(screen.getAllByRole('button', {name: 'Sentar a otro jugador'})[0]);
+  const nuevo = screen.getByLabelText('Jugador 3');
   expect(document.activeElement).toBe(nuevo);
   fireEvent.change(nuevo, {target: {value: '<b>Eva</b>'}});
   pulsar('Quitar jugador 1');
-  pulsar('Empezar partida');
+  pulsar('Repartir cartas');
   expect(screen.getAllByRole('heading', {level: 2}).map(h => h.textContent)).toEqual(['Jugador 1', '<b>Eva</b>']);
   expect(document.activeElement).toBe(boton('Pedir carta'));
+});
+
+test('app: la portada lleva a la mesa y se puede volver a ella', () => {
+  abrir();
+  pulsar('Comenzar a jugar');
+  expect(document.activeElement).toBe(screen.getByRole('heading', {name: 'Sin repetir'}));
+  expect(screen.getAllByRole('textbox')).toHaveLength(2);
+  pulsar('Cómo se juega');
+  expect(boton('Comenzar a jugar')).toBeTruthy();
+});
+
+test('app: al cambiar de jugadores se va directo a la mesa', () => {
+  abrir({jugadores: [{mano: [3]}, {}]});
+  pulsar('Cambiar jugadores');
+  pulsar(/^Pulsa otra vez/);
+  expect(boton('Repartir cartas')).toBeTruthy();
 });
 
 test('app: pedir carta la muestra y pasa el turno', () => {

@@ -1,0 +1,60 @@
+/* De la portada a la recepción y vuelta: lo que tiene el mismo nombre en las dos viaja de un sitio a otro.
+   El tapete se vuelve mesa y las manos de ejemplo se reparten entre los asientos */
+#portada,
+.recepcion {
+  view-transition-name: tapete;
+}
+
+.bienvenida .crupier {
+  view-transition-name: crupier;
+}
+
+.rotulo h1 {
+  view-transition-name: titulo;
+}
+
+#comenzar,
+#empezar {
+  view-transition-name: accion;
+}
+
+#jugadas li:nth-child(1) .mano,
+.sitio:nth-child(1) .montoncito {
+  view-transition-name: mano-1;
+}
+
+#jugadas li:nth-child(2) .mano,
+.sitio:nth-child(2) .montoncito {
+  view-transition-name: mano-2;
+}
+
+#jugadas li:nth-child(3) .mano,
+.sitio:nth-child(3) .montoncito {
+  view-transition-name: mano-3;
+}
+
+::view-transition-group(*) {
+  animation-duration: .8s;
+  animation-timing-function: cubic-bezier(.3, 0, .15, 1);
+}
+
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: .5s;
+}
+
+/* el tapete cambia de forma, no se estira */
+::view-transition-old(tapete),
+::view-transition-new(tapete) {
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+::view-transition-group(mano-2) {
+  animation-delay: .08s;
+}
+
+::view-transition-group(mano-3) {
+  animation-delay: .16s;
+}

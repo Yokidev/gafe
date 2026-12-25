@@ -27,8 +27,8 @@ export function App() {
   return (
     <>
       <TramaDorso/>
-      <Cabecera ronda={enConfiguracion ? null : partida.ronda}/>
-      {enConfiguracion ? <main><Inicio nombres={partida.nombres}/></main> : (
+      {!enConfiguracion && <Cabecera ronda={partida.ronda}/>}
+      {enConfiguracion ? <Inicio nombres={partida.nombres} yaHanJugado={partida.jugadores.length > 0}/> : (
         <main id="mesa">
           <Presidencia partida={partida} elegida={elegida}/>
           <Jugadores key={reparto} partida={partida} actual={actual} cabeza={cabeza} repartos={sucesos.repartos}/>

@@ -1,8 +1,8 @@
 import {CARTAS_PARA_GANAR, ESTADOS, FASES, PUNTOS_META} from '../nucleo/reglas.js';
 import {ESPECIALES} from '../nucleo/especiales.js';
 import {efectosVisibles, puntosDeRonda} from '../nucleo/jugador.js';
-import {colorDeNumero} from '../aspecto.js';
 import {EFECTOS_ACTIVOS, textoEstado} from '../textos.js';
+import {Carta} from './Carta.jsx';
 import {Corona, Icono} from './Icono.jsx';
 
 const clases = (...nombres) => nombres.filter(Boolean).join(' ') || undefined;
@@ -51,7 +51,7 @@ function Mano({jugador: {mano, estado}, recibe}) {
   return (
     <div className="mano" style={{'--cartas': mano.length}}>
       {mano.map((valor, i) => (
-        <span key={`${i}-${valor}`} data-valor={valor} className={clases('carta', valor === repetida && 'mala', recibe && i === mano.length - 1 && 'nueva')} style={{'--c': colorDeNumero(valor)}}>{valor}</span>
+        <Carta key={`${i}-${valor}`} valor={valor} clase={clases(valor === repetida && 'mala', recibe && i === mano.length - 1 && 'nueva')}/>
       ))}
     </div>
   );

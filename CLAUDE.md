@@ -47,6 +47,8 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Scoring.** `plantar()` adds the round's points to `total` right away. Specials can still hit a player who has stood, so `resolverEspecial()` subtracts their points, applies the effect and adds them back. Seven distinct numbers win immediately in `anadirNumero()`, on any path that adds a number.
 
+**Start.** Before a game, `Inicio` switches between `Portada` (what the game is) and `Recepcion` (seats and names); after a game it opens on `Recepcion`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
+
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 
 **Styles.** Global CSS. Colours and fonts are variables in `estilos/base.css`. The look is a casino table: `Presidencia` (dealer and message) sticks to the top, `Mandos` to the bottom, and each player is a seat. Hands overlap as much as the seat needs, computed in `cartas.css` from `--cartas`. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
@@ -60,7 +62,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 5. `EFECTOS_ACTIVOS` in `textos.js`, only if the effect stays on the player.
 6. A test in `pruebas/nucleo/especiales.prueba.js`. The interface tests already play every special.
 
-Some rules are repeated as plain text (`claude:search` meta in `index.html`, `Inicio.jsx`, `Pie.jsx`): number of specials, the 200 points and the seven cards. Update it when `reglas.js` or the specials change.
+Some rules are repeated as plain text (`claude:search` meta in `index.html`, `Portada.jsx`, `Pie.jsx`): number of specials, the 200 points and the seven cards. Update it when `reglas.js` or the specials change.
 
 ### Tests
 
