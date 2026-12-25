@@ -10,8 +10,8 @@ import {TramaDorso} from './componentes/Crupier.jsx';
 import {Inicio} from './componentes/Inicio.jsx';
 import {Jugadores} from './componentes/Jugadores.jsx';
 import {Mandos} from './componentes/Mandos.jsx';
-import {Marcador} from './componentes/Marcador.jsx';
 import {Pie} from './componentes/Pie.jsx';
+import {Presidencia} from './componentes/Presidencia.jsx';
 import {Telon} from './componentes/Telon.jsx';
 
 export function App() {
@@ -28,14 +28,12 @@ export function App() {
     <>
       <TramaDorso/>
       <Cabecera ronda={enConfiguracion ? null : partida.ronda}/>
-      <main>
-        {enConfiguracion ? <Inicio nombres={partida.nombres}/> : (
-          <>
-            <Marcador partida={partida} cabeza={cabeza}/>
-            <Jugadores key={reparto} partida={partida} actual={actual} cabeza={cabeza} elegida={elegida} repartos={sucesos.repartos}/>
-          </>
-        )}
-      </main>
+      {enConfiguracion ? <main><Inicio nombres={partida.nombres}/></main> : (
+        <main id="mesa">
+          <Presidencia partida={partida} elegida={elegida}/>
+          <Jugadores key={reparto} partida={partida} actual={actual} cabeza={cabeza} repartos={sucesos.repartos}/>
+        </main>
+      )}
       {!enConfiguracion && <Mandos partida={partida} actual={actual} elegida={elegida} foco={foco}/>}
       <Pie partida={partida} actual={actual} confirmando={confirmando}/>
       <CapaEfectos conMesa={!enConfiguracion} sucesos={sucesos} cambiandoRonda={cambiandoRonda}/>

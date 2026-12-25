@@ -1,9 +1,10 @@
-/* efectos activos: distintivos en el panel, y aura o sombra en el propio panel */
+/* efectos activos: distintivos en el asiento, y aro o sombra en el propio asiento */
 .fx {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: center;
   gap: 6px;
-  margin: 0 0 10px;
+  margin-top: 12px;
 }
 
 .fx:empty {
@@ -13,44 +14,26 @@
 .fx span {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  max-width: 100%;
-  padding: 3px 12px 3px 3px;
-  border-radius: 20px;
-  background: var(--e);
-  color: #fff;
-  font-weight: 800;
+  gap: 8px;
   font-size: 15px;
-  line-height: 1.15;
+  line-height: 1.2;
+  text-align: left;
   overflow-wrap: anywhere;
-  box-shadow: 0 0 0 2px var(--papel);
 }
 
 .fx .ico {
-  width: 32px;
-  height: 32px;
+  width: 28px;
+  height: 28px;
   padding: 4px;
   border-radius: 50%;
   background: var(--papel);
 }
 
 #jugadores > li.escudado {
-  box-shadow: 0 0 0 5px #6aa5f2, 0 0 22px 6px #6aa5f2b0;
+  box-shadow: 0 0 0 2px #8db7ea, 0 0 18px 2px #8db7ea70;
 }
 
-#jugadores > li.dormido .cab,
-#jugadores > li.dormido .est,
 #jugadores > li.dormido .mano,
 #jugadores > li.dormido .esp {
-  opacity: .5;
-}
-
-#marcador .quien .ico {
-  width: 22px;
-  height: 22px;
-  margin: 1px 4px 1px 0;
-  padding: 2px;
-  border-radius: 50%;
-  background: var(--papel);
-  vertical-align: -5px;
+  opacity: .55;
 }

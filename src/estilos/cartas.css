@@ -1,23 +1,41 @@
+/* Cartas en abanico: se solapan un poco o, si no caben en el asiento, lo que haga falta */
 .mano {
-  --w: 48px;
+  --w: clamp(50px, 5.4vw, 66px);
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  min-height: 72px;
+  justify-content: center;
+  width: 100%;
+  min-height: calc(var(--w) * 1.42);
+}
+
+.mano .carta {
+  flex: none;
+}
+
+.mano .carta + .carta {
+  margin-left: min(var(--w) * -.2, (100% - var(--w)) / (var(--cartas) - 1) - var(--w));
 }
 
 .carta {
   position: relative;
   width: var(--w);
-  aspect-ratio: 5/7;
-  border-radius: 12%/9%;
+  aspect-ratio: 1/1.42;
+  border-radius: 6px;
+  border: 1px solid #b9b2a0;
   background: var(--papel);
   color: var(--c);
   display: grid;
   place-items: center;
-  font-size: 30px;
+  font-size: calc(var(--w) * .6);
   line-height: 1;
-  box-shadow: 0 3px 0 var(--honda);
+}
+
+/* el índice de la esquina se lee aunque la siguiente carta la tape */
+.carta[data-valor]::before {
+  content: attr(data-valor) / "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  font-size: 15px;
 }
 
 .nueva {
@@ -26,15 +44,12 @@
 }
 
 .carta::after {
-  border: 3px solid var(--papel);
-  background: repeating-linear-gradient(45deg, var(--honda) 0 5px, #c8963c 5px 7px);
-}
-
-.carta::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
+  border: 3px solid var(--papel);
+  background: repeating-linear-gradient(45deg, var(--dorso) 0 5px, #c8963c 5px 7px);
   opacity: 0;
 }
 
@@ -55,7 +70,10 @@
 }
 
 .carta.mala {
-  background: var(--c);
-  color: var(--papel);
-  outline: 3px solid var(--sol);
+  background: #f3c9c4;
+}
+
+.carta.mala:last-child {
+  translate: 0 -8px;
+  rotate: 7deg;
 }

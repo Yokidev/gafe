@@ -1,32 +1,35 @@
 button {
   font-size: 20px;
-  min-height: 56px;
+  min-height: 60px;
   padding: 8px 20px;
-  border: 0;
-  border-radius: 14px;
+  border: 1px solid var(--laton);
+  border-radius: 8px;
   cursor: pointer;
-  color: var(--tinta);
-  background: var(--papel);
-  box-shadow: 0 5px 0 var(--honda);
-  flex: 0 1 230px;
+  color: var(--papel);
+  background: var(--sala);
 }
 
 button.fuerte {
-  background: var(--sol);
+  background: var(--laton);
+  color: var(--tinta);
+}
+
+button:hover {
+  border-color: var(--papel);
 }
 
 button:active {
-  translate: 0 3px;
-  box-shadow: 0 2px 0 var(--honda);
+  translate: 0 2px;
 }
 
 button:disabled {
-  opacity: .45;
+  opacity: .5;
   cursor: default;
 }
 
 button:focus-visible,
-input:focus-visible {
+input:focus-visible,
+summary:focus-visible {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }

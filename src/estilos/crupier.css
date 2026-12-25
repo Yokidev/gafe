@@ -13,7 +13,7 @@
 }
 
 .cuantas {
-  font: 400 15px "Lilita One", "Arial Black", sans-serif;
+  font: 400 15px var(--titular);
   fill: var(--tinta);
   text-anchor: middle;
 }

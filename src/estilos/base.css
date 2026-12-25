@@ -1,11 +1,16 @@
 :root {
   color-scheme: dark;
-  --mesa: #8c1c3c;
-  --honda: #64102a;
-  --clara: #a92a4d;
-  --papel: #fffaf2;
-  --tinta: #3a0a1a;
-  --sol: #ffd23f;
+  --sala: #0c1b16;
+  --tapete: #17443a;
+  --asiento: #0f3129;
+  --madera: #4a2c1c;
+  --laton: #e3c27a;
+  --dorso: #64102a;
+  --papel: #fbfaf6;
+  --tinta: #16201c;
+  --suave: #c9d6cf;
+  --titular: Marcellus, Georgia, serif;
+  --texto: Jost, system-ui, sans-serif;
 }
 
 * {
@@ -15,9 +20,9 @@
 
 body {
   margin: 0;
-  background: var(--mesa);
+  background: var(--sala);
   color: var(--papel);
-  font: 600 16px/1.45 Nunito, system-ui, sans-serif;
+  font: 400 17px/1.4 var(--texto);
   overflow-x: clip;
 }
 
@@ -33,7 +38,7 @@ h2,
 .carta,
 button,
 #aviso {
-  font-family: "Lilita One", "Arial Black", sans-serif;
+  font-family: var(--titular);
   font-weight: 400;
 }
 
@@ -42,25 +47,27 @@ main {
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 16px clamp(8px, 2vw, 24px);
 }
 
 header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   gap: 4px 24px;
 }
 
 h1 {
   margin: 0;
-  font-size: 32px;
+  color: var(--laton);
+  font-size: 30px;
   line-height: 1.05;
 }
 
 header p {
   margin: 0;
+  color: var(--suave);
 }
 
 main {

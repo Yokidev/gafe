@@ -1,5 +1,5 @@
-import {CARTAS_PARA_GANAR, ESTADOS, FASES} from './nucleo/reglas.js';
-import {ESPECIALES} from './nucleo/especiales.js';
+import {ESTADOS, FASES} from './nucleo/reglas.js';
+import {ESPECIALES, OBJETIVOS, esEspecial} from './nucleo/especiales.js';
 import {puntosDeRonda} from './nucleo/jugador.js';
 import {objetivosDe} from './nucleo/efectos.js';
 import {jugadorActual} from './nucleo/partida.js';
@@ -50,7 +50,7 @@ export function textoEstado(jugador, {fase, tieneTurno}) {
   if (jugador.estado === ESTADOS.PLANTADO) return `Se ha plantado: +${puntos}`;
   if (jugador.estado === ESTADOS.SIETE) return `Siete distintas: gana la partida (+${puntos})`;
   if (fase === FASES.FINAL) return 'La partida acaba sin sumar esta ronda';
-  return `${tieneTurno ? 'Te toca. ' : ''}En juego: ${enPuntos(puntos)}, ${jugador.mano.length} de ${CARTAS_PARA_GANAR} cartas`;
+  return `${tieneTurno ? 'Te toca. ' : ''}En juego: ${enPuntos(puntos)}`;
 }
 
 export function textoClasificacion({jugadores}, cabeza) {
@@ -58,4 +58,11 @@ export function textoClasificacion({jugadores}, cabeza) {
   if (!cabeza.length) return 'Nadie ha puntuado todavía';
   const puntos = enPuntos(cabeza[0].total);
   return cabeza.length > 1 ? `Empate en cabeza a ${puntos}` : `Va ganando ${cabeza[0].nombre} con ${puntos}`;
+}
+
+export const DESTINOS = {[OBJETIVOS.YO]: 'Para ti', [OBJETIVOS.RIVAL]: 'Contra un rival', [OBJETIVOS.TODOS]: 'Para ti o un rival'};
+
+export function textoQuedan(mazo) {
+  const especiales = mazo.filter(esEspecial).length;
+  return `${mazo.length === 1 ? 'Queda 1 carta' : `Quedan ${mazo.length} cartas`}, ${especiales} de ellas ${especiales === 1 ? 'especial' : 'especiales'}`;
 }

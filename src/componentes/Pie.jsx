@@ -1,5 +1,5 @@
 import {FASES, VALORES} from '../nucleo/reglas.js';
-import {ESPECIALES, IDS_ESPECIALES, esEspecial} from '../nucleo/especiales.js';
+import {ESPECIALES, IDS_ESPECIALES} from '../nucleo/especiales.js';
 import {useJuego} from '../aplicacion/contexto.js';
 import {Icono} from './Icono.jsx';
 
@@ -9,7 +9,7 @@ export function Pie({partida, actual, confirmando}) {
   return (
     <footer>
       <Baraja mazo={enConfiguracion ? null : mazo} mano={actual?.mano ?? []}/>
-      <p>{!enConfiguracion && textoQuedan(mazo)} Hay un 1, dos 2, tres 3… y diez 10. Cada carta suma su valor; si repites uno de tus números, pierdes los puntos de la ronda. Con siete cartas distintas en una ronda ganas la partida. En amarillo, los números que ya tiene quien juega ahora. La baraja se mezcla entera en cada ronda y el crupier reparte una primera carta a cada jugador.</p>
+      <p>Hay un 1, dos 2, tres 3… y diez 10. Cada carta suma su valor; si repites uno de tus números, pierdes los puntos de la ronda. Con siete cartas distintas en una ronda ganas la partida. En amarillo, los números que ya tiene quien juega ahora. La baraja se mezcla entera en cada ronda y el crupier reparte una primera carta a cada jugador.</p>
       <Guia/>
       {!enConfiguracion && fase !== FASES.FINAL && (   // al final ya está Revancha
         <button id="reiniciar" onClick={juego.reiniciar}>{confirmando === 'reiniciar' ? 'Pulsa otra vez para volver a 0 puntos' : 'Reiniciar partida'}</button>
@@ -20,11 +20,6 @@ export function Pie({partida, actual, confirmando}) {
       <button id="sonido" onClick={juego.alternarSonido}>{mudo ? 'Activar sonido' : 'Quitar sonido'}</button>
     </footer>
   );
-}
-
-function textoQuedan(mazo) {
-  const especiales = mazo.filter(esEspecial).length;
-  return `Quedan ${mazo.length} cartas, ${especiales} de ellas ${especiales === 1 ? 'especial' : 'especiales'}.`;
 }
 
 // Recuento de las cartas que han salido. Sin mazo, la baraja está entera

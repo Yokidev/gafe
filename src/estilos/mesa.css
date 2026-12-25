@@ -1,0 +1,53 @@
+/* La mesa: tapete con borde de madera y filete de latón, más curva por el lado de los jugadores */
+#mesa {
+  position: relative;
+  flex: 1;
+  box-sizing: border-box;
+  width: calc(100% - 2 * clamp(8px, 2vw, 24px));
+  max-width: 1192px;
+  padding: 0 clamp(14px, 4vw, 56px) clamp(40px, 7.5vw, 96px);
+  border: clamp(6px, 1vw, 10px) solid var(--madera);
+  border-radius: 28px 28px min(280px, 20vw) min(280px, 20vw);
+  outline: 1px solid #b8954e;
+  outline-offset: calc(-8px - clamp(6px, 1vw, 10px));
+  background: var(--tapete);
+}
+
+/* El crupier no se pierde de vista aunque los asientos no quepan en la pantalla */
+#presidencia {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  margin: 10px 0 clamp(10px, 2vw, 22px);
+  padding: 12px 0 8px;
+  background: var(--tapete);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+#presidencia .crupier {
+  flex: none;
+  width: clamp(84px, 12vw, 150px);
+}
+
+.anuncio {
+  flex: 0 1 500px;
+}
+
+#aviso {
+  margin: 0;
+  font-size: clamp(18px, 2.4vw, 28px);
+  line-height: 1.2;
+  min-height: 2.4em;
+  display: grid;
+  align-content: end;
+  overflow-wrap: anywhere;
+}
+
+#quedan {
+  margin: 4px 0 0;
+  font-size: clamp(14px, 1.4vw, 16px);
+  color: var(--suave);
+}

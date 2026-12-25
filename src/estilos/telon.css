@@ -6,13 +6,13 @@
   display: grid;
   place-items: center;
   padding: 20px;
-  background: repeating-linear-gradient(45deg, var(--honda) 0 26px, #c8963c 26px 34px);
+  background: repeating-linear-gradient(45deg, var(--dorso) 0 26px, #c8963c 26px 34px);
 }
 
 #paso div {
   padding: 24px clamp(24px, 7vw, 70px);
-  border: 6px solid var(--sol);
-  border-radius: 24px;
+  border: 2px solid var(--laton);
+  border-radius: 10px;
   background: var(--papel);
   color: var(--tinta);
   text-align: center;
@@ -21,7 +21,7 @@
 
 #paso strong {
   display: block;
-  font: 400 clamp(52px, 13vw, 110px)/1.05 "Lilita One", "Arial Black", sans-serif;
+  font: 400 clamp(52px, 13vw, 110px)/1.05 var(--titular);
 }
 
 #paso span {

@@ -1,6 +1,6 @@
 footer {
-  background: var(--honda);
-  padding: 16px;
+  background: var(--sala);
+  padding: 28px 16px 24px;
 }
 
 footer > * {
@@ -29,11 +29,11 @@ footer > * {
 }
 
 #baraja .tengo {
-  color: var(--sol);
+  color: var(--laton);
 }
 
 #baraja .tengo i {
-  background: var(--sol);
+  background: var(--laton);
 }
 
 #baraja i.fuera {
@@ -55,7 +55,7 @@ footer p {
   display: block;
   margin: 8px auto 0;
   min-height: 44px;
-  font: 600 14px Nunito, system-ui, sans-serif;
+  font: 600 14px var(--texto);
   background: none;
   color: inherit;
   box-shadow: none;

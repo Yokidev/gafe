@@ -42,8 +42,8 @@ const ASPECTO = {
   },
 };
 
-const COLORES_NUMERO = ['', '#c2185b', '#d84315', '#a65f00', '#2e7d32', '#00796b', '#0277bd', '#283593', '#6a1b9a', '#5d4037', '#b71c1c'];
+const ROJO = '#a3182b', NEGRO = '#16201c';
 
-export const colorDeNumero = valor => COLORES_NUMERO[valor];
+export const colorDeNumero = valor => valor % 2 ? ROJO : NEGRO;
 export const colorDeEspecial = id => ASPECTO[id].color;
 export const dibujoDe = id => ASPECTO[id].dibujo;

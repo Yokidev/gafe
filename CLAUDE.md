@@ -41,7 +41,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **DOM contract.** Animations find elements by `#jugadores` (children in player order), `#mazo`, `#brazo`, `.mano`, `.carta`, `.nueva`, `.activo` and `.siete`. Renaming them in a component breaks animations. `mazo` and `brazo` exist only in the table's `Crupier`. `Jugadores` is keyed by `reparto`, so every deal starts with fresh panels.
 
-**One-shot requests.** `foco` and `subida` in the state are objects whose identity matters: a new `{}` asks to focus the first button in `Mandos` (always the main action) or to scroll to the top.
+**One-shot requests.** `foco` and `subida` in the state are objects whose identity matters: a new `{}` asks to focus the first button in `#acciones` (always the main action) or to scroll to the top.
 
 **Saved games.** The game object is saved as JSON on every change, so it must stay serialisable (indices, not references to players). `ESTADOS`, `FASES` and special card ids are persisted, and `ESTADOS` values double as CSS classes. When the format changes, extend `migracion.js`, which already converts the original abbreviated format.
 
@@ -49,13 +49,13 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 
-**Styles.** Global CSS. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
+**Styles.** Global CSS. Colours and fonts are variables in `estilos/base.css`. The look is a casino table: `Presidencia` (dealer and message) sticks to the top, `Mandos` to the bottom, and each player is a seat. Hands overlap as much as the seat needs, computed in `cartas.css` from `--cartas`. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
 
 ### Adding a special card
 
 1. `nucleo/especiales.js`: name, target and description. The deck, the guide and the buttons derive from it.
 2. `nucleo/efectos.js`: `aplicar`, and `disponible` if it is not always usable.
-3. `aspecto.js`: colour and 48×48 drawing.
+3. `aspecto.js`: colour (used by the effects) and 48×48 drawing.
 4. `animaciones/efectos.js`: its entry in `ANIMACIONES`. It is mandatory; a missing one throws.
 5. `EFECTOS_ACTIVOS` in `textos.js`, only if the effect stays on the player.
 6. A test in `pruebas/nucleo/especiales.prueba.js`. The interface tests already play every special.

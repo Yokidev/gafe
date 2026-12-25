@@ -1,6 +1,7 @@
 /* El orden importa: las reglas con la misma especificidad se resuelven por posición */
 @import "base.css";
 @import "inicio.css";
+@import "mesa.css";
 @import "jugadores.css";
 @import "cartas.css";
 @import "efectos-activos.css";
@@ -10,7 +11,6 @@
 @import "efectos.css";
 @import "ayuda.css";
 @import "crupier.css";
-@import "marcador.css";
 @import "mandos.css";
 @import "botones.css";
 @import "pie.css";

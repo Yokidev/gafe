@@ -34,7 +34,7 @@
 
 #burla strong {
   display: block;
-  font: 400 clamp(40px, 11vw, 96px)/1.05 "Lilita One", "Arial Black", sans-serif;
+  font: 400 clamp(40px, 11vw, 96px)/1.05 var(--titular);
 }
 
 #burla span {

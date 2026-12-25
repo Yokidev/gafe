@@ -64,7 +64,7 @@ function lanzarFuegos(lienzo, sitios) {
   const luego = (f, ms) => relojes.push(setTimeout(f, ms));
   let activos = true;
   const {ancho, alto, estallar, lanzarConfeti, lanzarFuego} = crearParticulas(lienzo, {duracion: explosion + 10000, estaActivo: () => activos});
-  sitios.forEach((r, i) => luego(() => estallar(r.left + r.width / 2, r.top + r.height / 2, 26, 420, '#ffd23f'), caidaDe(i) + vuelo));
+  sitios.forEach((r, i) => luego(() => estallar(r.left + r.width / 2, r.top + r.height / 2, 26, 420, '#f0cf85'), caidaDe(i) + vuelo));
   luego(() => {
     estallar(ancho / 2, alto * .45, 260, Math.max(ancho, alto) * 1.1);
     lanzarConfeti(140);

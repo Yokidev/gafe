@@ -62,12 +62,12 @@ test('app: repetir número muestra la burla, que se cierra sola', () => {
 
 test('app: el rival plantado con Escudo decide si se protege', () => {
   abrir({jugadores: [{mano: [3], especiales: ['mitad']}, {estado: 'plantado', mano: [10], total: 10, especiales: ['escudo']}]});
-  pulsar('Mitad');
+  pulsar(/^Mitad/);
   expect(document.activeElement).toBe(boton('Contra J2'));
   pulsar('Contra J2');
   pasar(400);
   pulsar('Protegerme');
-  expect(screen.getByLabelText('Total: 10')).toBeTruthy();
+  expect(screen.getByLabelText(/^Total: 10/)).toBeTruthy();
   expect(screen.getByRole('status').textContent).toContain('se protege con su Escudo');
 });
 
@@ -86,15 +86,15 @@ test('app: siete distintas abre la celebración y sus botones llegan al final', 
 
 test.each(IDS_ESPECIALES)('app: la especial %s se anima sin fallar', id => {
   abrir({jugadores: [{mano: [3], especiales: [id]}, {mano: [5]}], mazo: [6, 7, 8]});
-  fireEvent.click(document.querySelector('.esp button'));
-  fireEvent.click(document.querySelector('#usar .fuerte'));
+  fireEvent.click(document.querySelector('#especiales button'));
+  fireEvent.click(document.querySelector('#acciones .fuerte'));
   expect(document.querySelector('#efectos .efecto')).toBeTruthy();
 });
 
 test('app: con movimiento reducido se juega sin animaciones', () => {
   simularNavegador({reducido: true});
   abrir({jugadores: [{mano: [3], especiales: ['robo']}, {mano: [5]}], mazo: [6]});
-  pulsar('Robo');
+  pulsar(/^Robo/);
   pulsar('Contra J2');
   expect(cartasDe(0)).toEqual([3, 5]);
   expect(Element.prototype.animate).not.toHaveBeenCalled();
