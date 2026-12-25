@@ -41,7 +41,6 @@
 
 .nueva {
   position: relative;
-  z-index: 5;
 }
 
 .carta::after {

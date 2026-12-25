@@ -24,6 +24,8 @@ function lanzar(carta, {esEspecial, victimaDeRobo, espera}) {
   carta.style.setProperty('--d', `${espera}ms`);
   // el crupier coge la carta del mazo y la lanza
   if (!esRobada) porId('brazo').animate([{transform: 'translate(-58px,-14px) rotate(-4deg)'}, {transform: 'translate(8px,-22px) rotate(8deg)', offset: .45}, {transform: 'none'}], tiempo);
+  // solo mientras vuela pasa por encima del crupier; después queda debajo al desplazar la página
+  carta.animate({zIndex: [5, 5]}, {...tiempo, fill: 'backwards'});
   carta.animate(esEspecial
     ? [{opacity: 0, transform: `${ida} rotate(-12deg) scale(.6)`}, {opacity: 1, offset: .08}, {transform: 'none', offset: .65}, {transform: 'scale(1.15)', offset: .82}, {transform: 'none'}]
     : [{opacity: 0, transform: `${ida} rotate(-12deg)`}, {opacity: 1, offset: .08}, {transform: 'none', offset: .6}, {transform: 'scaleX(0)', offset: .75}, {transform: 'none'}],
