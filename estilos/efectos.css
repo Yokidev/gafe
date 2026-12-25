@@ -1,0 +1,58 @@
+#efectos {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#efectos > * {
+  position: absolute;
+}
+
+.efecto {
+  width: 132px;
+  height: 132px;
+  margin: -66px 0 0 -66px;
+  border-radius: 50%;
+  background: var(--papel);
+  border: 7px solid var(--e);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 0 #0004;
+}
+
+.efecto .ico {
+  grid-area: 1/1;
+  width: 88px;
+  height: 88px;
+}
+
+.corte {
+  height: 0;
+  border-top: 6px dashed var(--papel);
+  transform-origin: left;
+}
+
+.nube {
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 32%, #dbe58a, #a3b23c 60%, #7f8f2a);
+}
+
+.prrt {
+  font: 400 clamp(38px, 8vw, 60px)/1 "Lilita One", "Arial Black", sans-serif;
+  color: #e6f08a;
+  -webkit-text-stroke: 8px #4d5a12;
+  paint-order: stroke fill;
+  white-space: nowrap;
+  translate: -50% -50%;
+}
+
+.zeta {
+  font: 400 44px/1 "Lilita One", "Arial Black", sans-serif;
+  color: var(--papel);
+  text-shadow: 0 3px 0 #283593;
+}

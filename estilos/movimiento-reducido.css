@@ -1,0 +1,8 @@
+@media(prefers-reduced-motion:reduce) {
+  .carta.nueva::after,
+  .ojos,
+  #burla,
+  #burla * {
+    animation: none !important;
+  }
+}

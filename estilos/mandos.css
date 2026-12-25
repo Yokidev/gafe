@@ -1,0 +1,50 @@
+#usar {
+  flex-wrap: wrap;
+}
+
+#usar button {
+  flex: 0 1 auto;
+  font-size: 18px;
+  min-height: 48px;
+  overflow-wrap: anywhere;
+}
+
+#mandos {
+  position: sticky;
+  bottom: 0;
+  background: var(--mesa);
+  padding: 10px 16px 16px;
+  border-top: 3px solid var(--honda);
+}
+
+#aviso::before {
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: calc(50% - 10px);
+  border: 10px solid transparent;
+  border-right: 14px solid var(--papel);
+  border-left: 0;
+}
+
+#aviso {
+  position: relative;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--papel);
+  color: var(--tinta);
+  margin: 0;
+  text-align: center;
+  font-size: clamp(18px, 4.6vw, 24px);
+  line-height: 1.2;
+  min-height: 2.4em;
+  display: grid;
+  place-content: center;
+  overflow-wrap: anywhere;
+}
+
+.botones {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}

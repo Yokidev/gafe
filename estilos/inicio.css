@@ -1,0 +1,48 @@
+#config {
+  max-width: 480px;
+  margin: 0 auto;
+  display: grid;
+  gap: 12px;
+}
+
+#config h2 {
+  margin: 8px 0 0;
+  font-size: 24px;
+}
+
+#config p {
+  margin: 0;
+}
+
+.fila {
+  display: flex;
+  gap: 8px;
+}
+
+.fila input {
+  flex: 1;
+  font: inherit;
+  min-height: 48px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--papel);
+  color: var(--tinta);
+}
+
+.fila button {
+  flex: none;
+  font-size: 16px;
+  min-height: 48px;
+  padding: 8px 14px;
+}
+
+#config .crupier {
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+#nombres {
+  display: grid;
+  gap: 10px;
+}

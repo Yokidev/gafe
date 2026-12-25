@@ -1,0 +1,70 @@
+:root {
+  color-scheme: dark;
+  --mesa: #8c1c3c;
+  --honda: #64102a;
+  --clara: #a92a4d;
+  --papel: #fffaf2;
+  --tinta: #3a0a1a;
+  --sol: #ffd23f;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--mesa);
+  color: var(--papel);
+  font: 600 16px/1.45 Nunito, system-ui, sans-serif;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+.num,
+.carta,
+button,
+#aviso {
+  font-family: "Lilita One", "Arial Black", sans-serif;
+  font-weight: 400;
+}
+
+header,
+main {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+header p {
+  margin: 0;
+}
+
+main {
+  flex: 1;
+  padding-top: 0;
+}
+
+[hidden] {
+  display: none !important;
+}

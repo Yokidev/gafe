@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pruebas de Sin repetir</title>
+</head>
+<body>
+<pre id="resultado">Ejecutando…</pre>
+<script type="module">
+import {ejecutar} from './marco.js';
+import './baraja.prueba.js';
+import './partida.prueba.js';
+import './especiales.prueba.js';
+import './migracion.prueba.js';
+
+const {texto, bien} = ejecutar(new URLSearchParams(location.search).get('filtro') ?? '');
+const resultado = document.getElementById('resultado');
+resultado.textContent = texto;
+resultado.dataset.estado = bien ? 'bien' : 'mal';
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+footer {
+  background: var(--honda);
+  padding: 16px;
+}
+
+footer > * {
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+#baraja {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+}
+
+#baraja div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+}
+
+#baraja i {
+  height: 8px;
+  border-radius: 2px;
+  background: var(--papel);
+}
+
+#baraja .tengo {
+  color: var(--sol);
+}
+
+#baraja .tengo i {
+  background: var(--sol);
+}
+
+#baraja i.fuera {
+  background: #ffffff30;
+}
+
+#baraja .num {
+  font-size: 18px;
+}
+
+footer p {
+  margin: 8px auto 0;
+  font-size: 14px;
+}
+
+#reiniciar,
+#reset,
+#sonido {
+  display: block;
+  margin: 8px auto 0;
+  min-height: 44px;
+  font: 600 14px Nunito, system-ui, sans-serif;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+  text-decoration: underline;
+}
