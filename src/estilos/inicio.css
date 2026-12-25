@@ -119,8 +119,9 @@
 }
 
 /* Recepción: la mesa de juego con los asientos por ocupar */
-.recepcion {
+#mesa.recepcion {
   margin-top: 20px;
+  padding-bottom: clamp(40px, 7.5vw, 96px);
 }
 
 .recepcion form {

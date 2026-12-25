@@ -8,13 +8,20 @@ import {cargarPartida, guardarPartida} from './almacen.js';
 
 export const NINGUNA = -1;
 
+// Lo que el jugador abre o elige antes de jugar; cualquier jugada lo cierra
+const NADA_A_MEDIAS = {
+  elegida: NINGUNA,       // especial que se está a punto de usar
+  montonAbierto: false,   // si se ven las especiales de quien tiene el turno
+  mirada: null,           // {jugador, indice} de la especial que el crupier explica
+};
+
 // Estado del juego fuera de React: la partida, lo que el jugador tiene a medias y los relojes de la ronda.
 // Cada cambio publica un estado nuevo; los anteriores no se modifican nunca.
 export function crearJuego() {
   let estado = {
     partida: cargarPartida() ?? reglas.crearPartida(),
     sucesos: crearSucesos(),   // lo que acaba de pasar: un objeto nuevo en cada jugada
-    elegida: NINGUNA,          // especial que se está a punto de usar
+    ...NADA_A_MEDIAS,
     confirmando: null,         // botón que espera una segunda pulsación: reiniciar | reset
     reparto: 0,                // cuántas veces se ha repartido, para estrenar los paneles en cada ronda
     cambiandoRonda: false,
@@ -48,7 +55,7 @@ export function crearJuego() {
     const partida = structuredClone(estado.partida);
     const sucesos = regla(partida) ?? crearSucesos();
     const {perdida, ganador} = sucesos, retraso = retrasoPorEfecto(sucesos);
-    publicar({partida, sucesos, ...cambios, ...(perdida && {burla: {texto: perdida, retraso}})});
+    publicar({partida, sucesos, ...NADA_A_MEDIAS, ...cambios, ...(perdida && {burla: {texto: perdida, retraso}})});
     if (ganador !== null) celebrar(partida.jugadores[ganador], retraso + LLEGADA_SEPTIMA_CARTA);
     return retraso;
   }
@@ -100,16 +107,24 @@ export function crearJuego() {
 
   // Cartas especiales
 
-  function elegirEspecial(indice) {
-    if (estado.burla || estado.partida.defensa || demasiadoPronto()) return;
-    cambiarInteraccion({elegida: estado.elegida === indice ? NINGUNA : indice, foco: {}});
+  const alternarMonton = () => publicar({montonAbierto: !estado.montonAbierto, mirada: null});
+
+  // Pide al crupier que explique una especial de cualquier jugador; la segunda vez, que lo deje
+  function mirarEspecial(jugador, indice) {
+    const {mirada} = estado, yaMirada = mirada?.jugador === jugador && mirada.indice === indice;
+    publicar({mirada: yaMirada ? null : {jugador, indice}});
   }
 
-  const cancelarEspecial = () => cambiarInteraccion({elegida: NINGUNA, foco: {}});
+  function elegirEspecial(indice) {
+    if (estado.burla || estado.partida.defensa || demasiadoPronto()) return;
+    cambiarInteraccion({...NADA_A_MEDIAS, elegida: indice, foco: {}});
+  }
+
+  const cancelarEspecial = () => cambiarInteraccion({...NADA_A_MEDIAS, foco: {}});
 
   function usarEspecial(indiceRival) {
     const {elegida} = estado;
-    resolver(partida => reglas.usarEspecial(partida, elegida, indiceRival), {elegida: NINGUNA, confirmando: null});
+    resolver(partida => reglas.usarEspecial(partida, elegida, indiceRival), {confirmando: null});
   }
 
   function responderDefensa(seProtege) {
@@ -129,7 +144,7 @@ export function crearJuego() {
     cerrarCelebracion();
     clearTimeout(relojRonda);
     ultimaAccion = Date.now() + REPARTO.espera + REPARTO.entreCartas * (estado.partida.nombres.length - 1);
-    aplicar(empezar, {elegida: NINGUNA, cambiandoRonda: false, reparto: estado.reparto + 1, foco: {}});
+    aplicar(empezar, {cambiandoRonda: false, reparto: estado.reparto + 1, foco: {}});
     sonar(sonarMezcla);
   }
 
@@ -189,7 +204,7 @@ export function crearJuego() {
   function cambiarJugadores() {
     if (!enFase(FASES.FINAL) && !confirmado('reset')) return;
     clearTimeout(relojRonda);
-    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {elegida: NINGUNA, confirmando: null, cambiandoRonda: false, subida: {}});
+    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {confirmando: null, cambiandoRonda: false, subida: {}});
   }
 
   // La primera pulsación solo pide confirmación
@@ -215,7 +230,7 @@ export function crearJuego() {
   return {
     leer, suscribir, iniciar,
     pedirCarta, plantarse, seguir,
-    elegirEspecial, cancelarEspecial, usarEspecial, responderDefensa,
+    alternarMonton, mirarEspecial, elegirEspecial, cancelarEspecial, usarEspecial, responderDefensa,
     empezarPartida, reiniciar, cambiarJugadores,
     renombrarJugador, anadirJugador, quitarJugador, alternarSonido,
     cerrarBurla, quitarTelon, volverALaMesa,

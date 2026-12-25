@@ -1,0 +1,203 @@
+/* Fichas de casino: un disco con el canto a rayas y, a veces, un rótulo debajo */
+.ficha {
+  --d: 96px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-height: 0;
+  padding: 3px;
+  border: 0;
+  background: none;
+}
+
+.disco {
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  border: calc(var(--d) * .075) dashed var(--canto);
+  border-radius: 50%;
+  background: var(--fondo);
+  color: var(--cara);
+  box-shadow: 0 0 0 3px var(--fondo), 0 10px 20px #0009;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+.disco small {
+  max-width: 84%;
+  font: 400 15px/1.2 var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.disco .ico {
+  width: 54%;
+  height: 54%;
+}
+
+.aspa {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ficha .pie {
+  padding: 1px 9px;
+  border-radius: 10px;
+  background: var(--sala);
+  color: var(--papel);
+  font: 400 15px/1.4 var(--texto);
+  white-space: nowrap;
+}
+
+.oro {
+  --fondo: var(--laton);
+  --cara: var(--tinta);
+  --canto: var(--madera);
+}
+
+.granate {
+  --fondo: var(--dorso);
+  --cara: var(--papel);
+  --canto: var(--laton);
+}
+
+.blanca {
+  --fondo: var(--papel);
+  --cara: var(--tinta);
+  --canto: var(--dorso);
+}
+
+.oscura {
+  --fondo: var(--sala);
+  --cara: var(--papel);
+  --canto: #a9b8b0;
+}
+
+.granate .disco,
+.apilada .disco {
+  font: 500 30px/1 var(--texto);
+}
+
+.grande {
+  --d: 124px;
+}
+
+.texto .disco {
+  font-size: 23px;
+}
+
+#especiales .ficha {
+  --d: 84px;
+}
+
+/* rivales: el nombre dentro de la ficha, en dos o tres líneas; lo que no cabe, con puntos suspensivos */
+.objetivo {
+  --d: 108px;
+}
+
+.objetivo .disco {
+  font-size: 20px;
+}
+
+.nombre {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  width: 96%;
+  line-height: 1.3;   /* que no asome la tilde de la línea cortada */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.nombre.largo,
+.nombre.muy-largo {
+  -webkit-line-clamp: 3;
+  font-size: .8em;
+}
+
+.nombre.muy-largo {
+  font-size: .66em;
+}
+
+#acciones .oscura {
+  --d: 72px;
+}
+
+.elegida {
+  --d: 84px;
+}
+
+.elegida .disco,
+.ficha:hover .disco {
+  box-shadow: 0 0 0 3px var(--fondo), 0 0 0 7px var(--laton), 0 10px 20px #0009;
+}
+
+.oro:hover .disco {
+  box-shadow: 0 0 0 3px var(--fondo), 0 0 0 6px var(--papel), 0 10px 20px #0009;
+}
+
+/* más fichas debajo, para que se vea que son varias */
+.apilada .disco {
+  box-shadow: 0 0 0 3px var(--fondo), 0 6px 0 2px var(--dorso), 0 7px 0 3px #b9b2a0, 0 12px 0 2px var(--dorso), 0 13px 0 3px #b9b2a0, 0 18px 20px #0009;
+}
+
+.apilada .pie {
+  margin-top: 8px;
+}
+
+.ficha:focus-visible {
+  outline: none;
+}
+
+.ficha:focus-visible .disco {
+  outline: 3px solid #fff;
+  outline-offset: 6px;
+}
+
+@media(max-width:599px) {
+  .ficha {
+    --d: 82px;
+  }
+
+  .grande {
+    --d: 106px;
+  }
+
+  .grande .disco {
+    font-size: 27px;
+  }
+
+  .texto .disco {
+    font-size: 20px;
+  }
+
+  #especiales .ficha {
+    --d: 68px;
+  }
+
+  .objetivo {
+    --d: 90px;
+  }
+
+  .objetivo .disco {
+    font-size: 18px;
+  }
+
+  #acciones .oscura {
+    --d: 62px;
+  }
+
+  .elegida {
+    --d: 74px;
+  }
+}

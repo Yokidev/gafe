@@ -1,16 +1,29 @@
-import {useEffect, useRef} from 'react';
+import {useEffect, useLayoutEffect, useRef} from 'react';
 import {FASES} from '../nucleo/reglas.js';
 import {ESPECIALES, OBJETIVOS} from '../nucleo/especiales.js';
 import {objetivosDe} from '../nucleo/efectos.js';
 import {puntosDeRonda} from '../nucleo/jugador.js';
-import {DESTINOS} from '../textos.js';
 import {useJuego} from '../aplicacion/contexto.js';
-import {Icono} from './Icono.jsx';
+import {Ficha} from './Ficha.jsx';
+import {Aspa, Icono} from './Icono.jsx';
 
-// Lo que puede hacer ahora quien tiene el turno
-export function Mandos({partida, actual, elegida, foco}) {
+/** Deja en una variable de CSS lo que ocupan las fichas, para que el velo llegue hasta donde tapan. */
+function medirFichas(seccion) {
+  document.documentElement.style.setProperty('--alto-fichas', `${seccion.offsetHeight}px`);
+}
+
+// Lo que puede hacer ahora quien tiene el turno, en fichas sobre el borde de la mesa
+export function Mandos({partida, actual, elegida, montonAbierto, foco}) {
   const seccion = useRef(null);
-  const idElegida = actual?.especiales[elegida];
+
+  // las fichas cambian con casi cada jugada, así que se miden siempre
+  useLayoutEffect(() => medirFichas(seccion.current));
+
+  useEffect(() => {
+    const alCambiarTamano = () => medirFichas(seccion.current);
+    addEventListener('resize', alCambiarTamano);
+    return () => removeEventListener('resize', alCambiarTamano);
+  }, []);
 
   // el primer botón de las acciones es siempre el principal
   useEffect(() => {
@@ -19,63 +32,99 @@ export function Mandos({partida, actual, elegida, foco}) {
 
   return (
     <section id="mandos" aria-label="Turno" ref={seccion}>
-      <div className={idElegida || partida.defensa ? 'barra-mandos decidiendo' : 'barra-mandos'}>
-        {actual && !partida.defensa && <BotonesEspeciales ids={actual.especiales} elegida={elegida}/>}
-        <div id="acciones" className="botones"><Botones partida={partida} actual={actual} idElegida={idElegida}/></div>
-      </div>
+      <Opciones partida={partida} actual={actual} idElegida={actual?.especiales[elegida]} montonAbierto={montonAbierto}/>
     </section>
   );
 }
 
-function BotonesEspeciales({ids, elegida}) {
+function Opciones({partida, actual, idElegida, montonAbierto}) {
+  if (partida.defensa) return <Defensa/>;
+  if (idElegida) return <Objetivos partida={partida} actual={actual} id={idElegida}/>;
+  if (actual) return <Turno actual={actual} montonAbierto={montonAbierto}/>;
+  return <EntreRondas fase={partida.fase}/>;
+}
+
+function Turno({actual, montonAbierto}) {
   const juego = useJuego();
-  if (!ids.length) return null;
+  const {nombre, especiales, mano} = actual, puntos = puntosDeRonda(actual);
   return (
-    <div id="especiales">
+    <>
+      {montonAbierto && <Especiales ids={especiales}/>}
+      <div className="fichas turno">
+        {especiales.length > 0 && <Monton cuantas={especiales.length} abierto={montonAbierto}/>}
+        <div id="acciones">
+          <Ficha id="pedir" tipo="oro grande" aria-label="Pedir carta" onClick={juego.pedirCarta}>Pedir<small>{nombre}</small></Ficha>
+          {mano.length > 0 && <Ficha id="plantarse" tipo="granate" pie="Plantarse" aria-label={`Plantarse con ${puntos}`} onClick={juego.plantarse}>{puntos}</Ficha>}
+        </div>
+      </div>
+    </>
+  );
+}
+
+// Las especiales de quien juega, agrupadas para que quepan
+function Monton({cuantas, abierto}) {
+  const {alternarMonton} = useJuego();
+  return abierto
+    ? <Ficha id="monton" tipo="oscura" pie="Cerrar" aria-expanded aria-label="Cerrar especiales" onClick={alternarMonton}><Aspa/></Ficha>
+    : <Ficha id="monton" tipo="blanca apilada" pie="Especiales" aria-expanded={false} aria-label={`Especiales: ${cuantas}`} onClick={alternarMonton}>{cuantas}</Ficha>;
+}
+
+const MAX_EN_ARCO = 4;   // las que caben en una fila del móvil
+
+function Especiales({ids}) {
+  const juego = useJuego();
+  const centro = (ids.length - 1) / 2;
+  const altura = i => ids.length > MAX_EN_ARCO || !centro ? 0 : 1 - ((i - centro) / centro) ** 2;
+  return (
+    <div id="especiales" className="fichas">
       {ids.map((id, i) => (
-        <button key={`${i}-${id}`} aria-pressed={i === elegida} onClick={() => juego.elegirEspecial(i)}>
-          <Icono id={id}/><span><b>{ESPECIALES[id].nombre}</b> {DESTINOS[ESPECIALES[id].objetivo]}</span>
-        </button>
+        <Ficha key={`${i}-${id}`} tipo="blanca" pie={ESPECIALES[id].nombre} style={{'--altura': altura(i)}} onClick={() => juego.elegirEspecial(i)}><Icono id={id}/></Ficha>
       ))}
     </div>
   );
 }
 
-function Botones({partida, actual, idElegida}) {
+/** Clase del nombre dentro de la ficha: cuanto menos cabe, más pequeña la letra. */
+function claseDeNombre(nombre) {
+  const palabraMayor = Math.max(...nombre.split(' ').map(palabra => palabra.length));
+  if (palabraMayor > 9) return 'nombre muy-largo';
+  return palabraMayor > 7 || nombre.length > 14 ? 'nombre largo' : 'nombre';
+}
+
+function Objetivos({partida, actual, id}) {
   const juego = useJuego();
-  if (partida.defensa) return <BotonesDefensa/>;
-  if (idElegida) return <BotonesObjetivo partida={partida} id={idElegida} actual={actual}/>;
-  if (!actual) return <button id="seguir" className="fuerte" onClick={juego.seguir}>{partida.fase === FASES.FINAL ? 'Revancha' : 'Siguiente ronda'}</button>;
-  const puntos = puntosDeRonda(actual);
   return (
     <>
-      <button id="pedir" className="fuerte" onClick={juego.pedirCarta}>Pedir carta</button>
-      <button id="plantarse" disabled={!actual.mano.length} onClick={juego.plantarse}>{puntos ? `Plantarse con ${puntos}` : 'Plantarse'}</button>
+      <div className="ficha blanca elegida" aria-hidden="true"><span className="disco"><Icono id={id}/></span></div>
+      <div id="acciones" className="fichas">
+        {objetivosDe(partida, id).map(rival => {
+          const indice = partida.jugadores.indexOf(rival);
+          const usar = () => juego.usarEspecial(indice);
+          if (ESPECIALES[id].objetivo === OBJETIVOS.YO) return <Ficha key={indice} tipo="oro objetivo" onClick={usar}>Usar</Ficha>;
+          if (rival === actual) return <Ficha key={indice} tipo="oro objetivo" onClick={usar}>En mí</Ficha>;
+          return <Ficha key={indice} tipo="oro objetivo" aria-label={`Contra ${rival.nombre}`} title={rival.nombre} onClick={usar}><span className={claseDeNombre(rival.nombre)}>{rival.nombre}</span></Ficha>;
+        })}
+        <Ficha tipo="oscura" pie="Cancelar" onClick={juego.cancelarEspecial}><Aspa/></Ficha>
+      </div>
     </>
   );
 }
 
-function BotonesDefensa() {
+function Defensa() {
   const juego = useJuego();
   return (
-    <>
-      <button className="fuerte" onClick={() => juego.responderDefensa(true)}>Protegerme</button>
-      <button onClick={() => juego.responderDefensa(false)}>Dejarla pasar</button>
-    </>
+    <div id="acciones" className="fichas">
+      <Ficha tipo="blanca" pie="Protegerme" onClick={() => juego.responderDefensa(true)}><Icono id="escudo"/></Ficha>
+      <Ficha tipo="oscura" pie="Dejarla pasar" onClick={() => juego.responderDefensa(false)}><Aspa/></Ficha>
+    </div>
   );
 }
 
-function BotonesObjetivo({partida, id, actual}) {
-  const juego = useJuego();
-  const texto = rival => ESPECIALES[id].objetivo === OBJETIVOS.YO ? 'Usar'
-    : rival === actual ? 'En mí' : `Contra ${rival.nombre}`;
+function EntreRondas({fase}) {
+  const {seguir} = useJuego();
   return (
-    <>
-      {objetivosDe(partida, id).map(rival => {
-        const indice = partida.jugadores.indexOf(rival);
-        return <button key={indice} className="fuerte" onClick={() => juego.usarEspecial(indice)}>{texto(rival)}</button>;
-      })}
-      <button onClick={juego.cancelarEspecial}>Cancelar</button>
-    </>
+    <div id="acciones" className="fichas">
+      <Ficha id="seguir" tipo="oro grande texto" onClick={seguir}>{fase === FASES.FINAL ? 'Revancha' : 'Siguiente ronda'}</Ficha>
+    </div>
   );
 }

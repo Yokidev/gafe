@@ -1,5 +1,6 @@
 import {CARTAS_EN_TOTAL} from '../nucleo/baraja.js';
 import {PUNTOS_META} from '../nucleo/reglas.js';
+import {NOMBRE_JUEGO} from '../textos.js';
 import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
 
@@ -31,7 +32,7 @@ export function Portada({titulo, alComenzar}) {
       <div className="bienvenida">
         <Crupier cartas={CARTAS_EN_TOTAL}/>
         <div className="rotulo">
-          <h1 ref={titulo} tabIndex={-1}>Sin repetir</h1>
+          <h1 ref={titulo} tabIndex={-1}>{NOMBRE_JUEGO}</h1>
           <p>Se aprende en tres jugadas</p>
         </div>
       </div>

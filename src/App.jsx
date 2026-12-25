@@ -2,6 +2,7 @@ import {useLayoutEffect} from 'react';
 import {FASES} from './nucleo/reglas.js';
 import {jugadorActual, lideres} from './nucleo/partida.js';
 import {useEstado} from './aplicacion/contexto.js';
+import {avisoDe} from './textos.js';
 import {Burla} from './componentes/Burla.jsx';
 import {Cabecera} from './componentes/Cabecera.jsx';
 import {CapaEfectos} from './componentes/CapaEfectos.jsx';
@@ -15,7 +16,7 @@ import {Presidencia} from './componentes/Presidencia.jsx';
 import {Telon} from './componentes/Telon.jsx';
 
 export function App() {
-  const {partida, sucesos, elegida, confirmando, reparto, cambiandoRonda, telon, burla, celebracion, foco, subida} = useEstado();
+  const {partida, sucesos, elegida, montonAbierto, mirada, confirmando, reparto, cambiandoRonda, telon, burla, celebracion, foco, subida} = useEstado();
   const enConfiguracion = partida.fase === FASES.CONFIGURACION;
   const actual = partida.fase === FASES.JUGANDO ? jugadorActual(partida) : null;
   const cabeza = lideres(partida);
@@ -30,11 +31,12 @@ export function App() {
       {!enConfiguracion && <Cabecera ronda={partida.ronda}/>}
       {enConfiguracion ? <Inicio nombres={partida.nombres} yaHanJugado={partida.jugadores.length > 0}/> : (
         <main id="mesa">
-          <Presidencia partida={partida} elegida={elegida}/>
-          <Jugadores key={reparto} partida={partida} actual={actual} cabeza={cabeza} repartos={sucesos.repartos}/>
+          <Presidencia mazo={partida.mazo} aviso={avisoDe(partida, {elegida, montonAbierto, mirada})}/>
+          <Jugadores key={reparto} partida={partida} actual={actual} cabeza={cabeza} repartos={sucesos.repartos} mirada={mirada}/>
+          <div className="velo" aria-hidden="true"><i/></div>
         </main>
       )}
-      {!enConfiguracion && <Mandos partida={partida} actual={actual} elegida={elegida} foco={foco}/>}
+      {!enConfiguracion && <Mandos partida={partida} actual={actual} elegida={elegida} montonAbierto={montonAbierto} foco={foco}/>}
       <Pie partida={partida} actual={actual} confirmando={confirmando}/>
       <CapaEfectos conMesa={!enConfiguracion} sucesos={sucesos} cambiandoRonda={cambiandoRonda}/>
       {celebracion && <Celebracion jugador={celebracion} cartas={partida.mazo.length}/>}

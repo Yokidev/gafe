@@ -1,5 +1,6 @@
 /* Cartas en abanico: se solapan un poco o, si no caben en el asiento, lo que haga falta */
 .mano {
+  position: relative;
   --w: clamp(50px, 5.4vw, 66px);
   display: flex;
   justify-content: center;

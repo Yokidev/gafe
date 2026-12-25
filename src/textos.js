@@ -5,12 +5,21 @@ import {objetivosDe} from './nucleo/efectos.js';
 import {jugadorActual} from './nucleo/partida.js';
 import {enPuntos} from './nucleo/textos.js';
 
+// También está en el <title> de index.html
+export const NOMBRE_JUEGO = 'Gafe';
+
 export const EFECTOS_ACTIVOS = {escudo: 'Escudo activo', doble: 'Puntos ×2', mitad: 'Puntos ×½', siesta: 'Durmiendo'};
 
-// Lo que dice el crupier
-export function textoAviso(partida, elegida) {
-  if (partida.defensa) return textoDefensa(partida);
-  if (elegida >= 0) return textoEspecial(partida, jugadorActual(partida).especiales[elegida]);
+// Lo que dice el crupier: un titular y, cuando habla de una especial, qué hace
+export function avisoDe(partida, {elegida, mirada, montonAbierto}) {
+  if (mirada) return avisoDeMirada(partida.jugadores[mirada.jugador], mirada.indice);
+  if (partida.defensa) return {titular: textoDefensa(partida)};
+  if (elegida >= 0) return avisoDeElegida(partida, jugadorActual(partida).especiales[elegida]);
+  if (montonAbierto) return {titular: `${jugadorActual(partida).nombre}, ¿qué especial juegas?`};
+  return {titular: textoAviso(partida)};
+}
+
+function textoAviso(partida) {
   if (partida.fase === FASES.JUGANDO) return textoTurno(partida);
   if (partida.fase === FASES.RONDA_TERMINADA) return `${partida.mensaje} Fin de la ronda ${partida.ronda}.`;
   return textoFinal(partida);
@@ -22,9 +31,17 @@ function textoDefensa(partida) {
   return `${partida.jugadores[indiceRival].nombre}, ${yo.nombre} quiere usar ${especial} contra ti. ¿Gastas tu Escudo?`;
 }
 
-function textoEspecial(partida, id) {
-  const {nombre, descripcion} = ESPECIALES[id];
-  return `${nombre}: ${descripcion}${objetivosDe(partida, id).length ? '' : ' Ahora no puedes usarla.'}`;
+function avisoDeMirada(jugador, indice) {
+  const {nombre, resumen} = ESPECIALES[jugador.especiales[indice]];
+  return {titular: `${jugador.nombre} guarda ${nombre}`, explicacion: resumen};
+}
+
+const PREGUNTAS = {[OBJETIVOS.YO]: '¿la usas?', [OBJETIVOS.RIVAL]: '¿contra quién?', [OBJETIVOS.TODOS]: '¿para quién?'};
+
+function avisoDeElegida(partida, id) {
+  const {nombre, objetivo, resumen} = ESPECIALES[id];
+  const pregunta = objetivosDe(partida, id).length ? PREGUNTAS[objetivo] : 'ahora no puedes usarla';
+  return {titular: `${nombre}, ${pregunta}`, explicacion: resumen};
 }
 
 function textoTurno(partida) {
@@ -59,8 +76,6 @@ export function textoClasificacion({jugadores}, cabeza) {
   const puntos = enPuntos(cabeza[0].total);
   return cabeza.length > 1 ? `Empate en cabeza a ${puntos}` : `Va ganando ${cabeza[0].nombre} con ${puntos}`;
 }
-
-export const DESTINOS = {[OBJETIVOS.YO]: 'Para ti', [OBJETIVOS.RIVAL]: 'Contra un rival', [OBJETIVOS.TODOS]: 'Para ti o un rival'};
 
 export function textoQuedan(mazo) {
   const especiales = mazo.filter(esEspecial).length;

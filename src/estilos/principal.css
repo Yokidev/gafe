@@ -12,8 +12,10 @@
 @import "efectos.css";
 @import "ayuda.css";
 @import "crupier.css";
-@import "mandos.css";
 @import "botones.css";
+@import "mandos.css";
+@import "velo.css";
+@import "fichas.css";
 @import "pie.css";
 @import "burla.css";
 @import "movimiento-reducido.css";

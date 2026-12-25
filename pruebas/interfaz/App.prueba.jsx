@@ -49,7 +49,7 @@ test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
 test('app: la portada lleva a la mesa y se puede volver a ella', () => {
   abrir();
   pulsar('Comenzar a jugar');
-  expect(document.activeElement).toBe(screen.getByRole('heading', {name: 'Sin repetir'}));
+  expect(document.activeElement).toBe(screen.getByRole('heading', {name: 'Gafe'}));
   expect(screen.getAllByRole('textbox')).toHaveLength(2);
   pulsar('Cómo se juega');
   expect(boton('Comenzar a jugar')).toBeTruthy();
@@ -79,13 +79,42 @@ test('app: repetir número muestra la burla, que se cierra sola', () => {
 
 test('app: el rival plantado con Escudo decide si se protege', () => {
   abrir({jugadores: [{mano: [3], especiales: ['mitad']}, {estado: 'plantado', mano: [10], total: 10, especiales: ['escudo']}]});
-  pulsar(/^Mitad/);
+  pulsar('Especiales: 1');
+  pulsar('Mitad');
   expect(document.activeElement).toBe(boton('Contra J2'));
   pulsar('Contra J2');
   pasar(400);
   pulsar('Protegerme');
   expect(screen.getByLabelText(/^Total: 10/)).toBeTruthy();
   expect(screen.getByRole('status').textContent).toContain('se protege con su Escudo');
+});
+
+test('app: sin especiales no hay montón, y sin números no hay Plantarse', () => {
+  abrir({jugadores: [{}, {mano: [4], especiales: ['robo', 'doble']}], mazo: [5]});
+  expect(screen.queryByRole('button', {name: /^(Especiales|Plantarse)/})).toBe(null);
+  pulsar('Pedir carta');
+  expect(boton('Especiales: 2')).toBeTruthy();
+  expect(boton('Plantarse con 4')).toBeTruthy();
+});
+
+test('app: el crupier explica la especial elegida, y cancelar la guarda', () => {
+  abrir({jugadores: [{mano: [3], especiales: ['robo']}, {mano: [5]}]});
+  pulsar('Especiales: 1');
+  pulsar('Robo');
+  expect(screen.getByRole('status').textContent).toMatch(/^Robo, ¿contra quién\?Le quitas/);
+  pulsar('Cancelar');
+  expect(boton('Especiales: 1')).toBeTruthy();
+});
+
+test('app: al tocar la especial de otro jugador el crupier la explica sin gastar el turno', () => {
+  abrir({jugadores: [{mano: [3]}, {mano: [5], especiales: ['siesta']}], mazo: [6]});
+  pulsar('Qué hace Siesta, de J2');
+  expect(screen.getByRole('status').textContent).toContain('J2 guarda Siesta');
+  pulsar('Qué hace Siesta, de J2');
+  expect(screen.getByRole('status').textContent).toContain('Turno de J1');
+  pulsar('Qué hace Siesta, de J2');
+  pulsar('Pedir carta');
+  expect(screen.getByRole('status').textContent).toContain('Turno de J2');
 });
 
 test('app: siete distintas abre la celebración y sus botones llegan al final', () => {
@@ -103,15 +132,17 @@ test('app: siete distintas abre la celebración y sus botones llegan al final', 
 
 test.each(IDS_ESPECIALES)('app: la especial %s se anima sin fallar', id => {
   abrir({jugadores: [{mano: [3], especiales: [id]}, {mano: [5]}], mazo: [6, 7, 8]});
+  pulsar('Especiales: 1');
   fireEvent.click(document.querySelector('#especiales button'));
-  fireEvent.click(document.querySelector('#acciones .fuerte'));
+  fireEvent.click(document.querySelector('#acciones button'));
   expect(document.querySelector('#efectos .efecto')).toBeTruthy();
 });
 
 test('app: con movimiento reducido se juega sin animaciones', () => {
   simularNavegador({reducido: true});
   abrir({jugadores: [{mano: [3], especiales: ['robo']}, {mano: [5]}], mazo: [6]});
-  pulsar(/^Robo/);
+  pulsar('Especiales: 1');
+  pulsar('Robo');
   pulsar('Contra J2');
   expect(cartasDe(0)).toEqual([3, 5]);
   expect(Element.prototype.animate).not.toHaveBeenCalled();

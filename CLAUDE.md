@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Sin repetir" is a push-your-luck card game (similar to Flip 7) for 1–6 players taking turns on one device. React 19 + Vite, plain JavaScript (no TypeScript), no backend. The only external resource at runtime is Google Fonts.
+"Gafe" (formerly "Sin repetir") is a push-your-luck card game (similar to Flip 7) for 1–6 players taking turns on one device. React 19 + Vite, plain JavaScript (no TypeScript), no backend. The only external resource at runtime is Google Fonts.
 
 UI text, identifiers, CSS classes, file names and comments are all in Spanish (no accents or ñ in identifiers); keep it that way.
 
@@ -39,11 +39,13 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **`CapaEfectos` is a class on purpose**: Descarte needs the position of a card just before it disappears, which only `getSnapshotBeforeUpdate` gives. React renders its `#efectos` element empty; `capa.js` fills it.
 
-**DOM contract.** Animations find elements by `#jugadores` (children in player order), `#mazo`, `#brazo`, `.mano`, `.carta`, `.nueva`, `.activo` and `.siete`. Renaming them in a component breaks animations. `mazo` and `brazo` exist only in the table's `Crupier`. `Jugadores` is keyed by `reparto`, so every deal starts with fresh panels.
+**DOM contract.** Animations find elements by `#jugadores` (children in player order), `#mazo`, `#brazo`, `.mano`, `.esp` (unused specials), `.carta`, `.nueva`, `.activo` and `.siete`. Renaming them in a component breaks animations. `mazo` and `brazo` exist only in the table's `Crupier`. `Jugadores` is keyed by `reparto`, so every deal starts with fresh panels.
+
+**Pending interaction.** `NADA_A_MEDIAS` in the store lists what a player opens before playing: the pile of specials (`montonAbierto`), the chosen one (`elegida`) and the one the dealer is explaining (`mirada`, any player's). Every rule run through `aplicar()` resets it. `avisoDe()` in `textos.js` turns it into what the dealer says.
 
 **One-shot requests.** `foco` and `subida` in the state are objects whose identity matters: a new `{}` asks to focus the first button in `#acciones` (always the main action) or to scroll to the top.
 
-**Saved games.** The game object is saved as JSON on every change, so it must stay serialisable (indices, not references to players). `ESTADOS`, `FASES` and special card ids are persisted, and `ESTADOS` values double as CSS classes. When the format changes, extend `migracion.js`, which already converts the original abbreviated format.
+**Saved games.** The storage key keeps the old name, `sin-repetir-multi`; changing it would lose saved games. The game object is saved as JSON on every change, so it must stay serialisable (indices, not references to players). `ESTADOS`, `FASES` and special card ids are persisted, and `ESTADOS` values double as CSS classes. When the format changes, extend `migracion.js`, which already converts the original abbreviated format.
 
 **Scoring.** `plantar()` adds the round's points to `total` right away. Specials can still hit a player who has stood, so `resolverEspecial()` subtracts their points, applies the effect and adds them back. Seven distinct numbers win immediately in `anadirNumero()`, on any path that adds a number.
 
@@ -51,11 +53,11 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 
-**Styles.** Global CSS. Colours and fonts are variables in `estilos/base.css`. The look is a casino table: `Presidencia` (dealer and message) sticks to the top, `Mandos` to the bottom, and each player is a seat. Hands overlap as much as the seat needs, computed in `cartas.css` from `--cartas`. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
+**Styles.** Global CSS. Colours and fonts are variables in `estilos/base.css`. The look is a casino table: `Presidencia` (dealer and message) sticks to the top, `Mandos` (casino chips, `Ficha`) floats over the bottom rim without a bar, `.velo` blurs the seats under the chips (inside `#mesa` so the rim stays sharp; its height comes from `--alto-fichas`, measured by `Mandos`), and each player is a seat. Hands overlap as much as the seat needs, computed in `cartas.css` from `--cartas`. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
 
 ### Adding a special card
 
-1. `nucleo/especiales.js`: name, target and description. The deck, the guide and the buttons derive from it.
+1. `nucleo/especiales.js`: name, target, `resumen` (one sentence the dealer says, two lines on a phone) and `descripcion` (full rule, for the guide). The deck, the guide and the buttons derive from it.
 2. `nucleo/efectos.js`: `aplicar`, and `disponible` if it is not always usable.
 3. `aspecto.js`: colour (used by the effects) and 48×48 drawing.
 4. `animaciones/efectos.js`: its entry in `ANIMACIONES`. It is mandatory; a missing one throws.

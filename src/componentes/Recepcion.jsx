@@ -1,7 +1,8 @@
 import {useEffect, useRef} from 'react';
 import {CARTAS_EN_TOTAL} from '../nucleo/baraja.js';
-import {MAX_JUGADORES} from '../nucleo/reglas.js';
+import {LARGO_NOMBRE, MAX_JUGADORES} from '../nucleo/reglas.js';
 import {useJuego} from '../aplicacion/contexto.js';
+import {NOMBRE_JUEGO} from '../textos.js';
 import {Crupier} from './Crupier.jsx';
 
 // La mesa antes de repartir: cada jugador escribe su nombre en su asiento
@@ -30,7 +31,7 @@ export function Recepcion({titulo, nombres, alVolver}) {
         <div className="bienvenida">
           <Crupier cartas={CARTAS_EN_TOTAL}/>
           <div className="rotulo">
-            <h1 ref={titulo} tabIndex={-1}>Sin repetir</h1>
+            <h1 ref={titulo} tabIndex={-1}>{NOMBRE_JUEGO}</h1>
             <p>¿Quién se sienta a la mesa?</p>
           </div>
         </div>
@@ -40,7 +41,7 @@ export function Recepcion({titulo, nombres, alVolver}) {
               <div className="montoncito" aria-hidden="true"><span className="carta tapada"/><span className="carta tapada"/></div>
               <div className="campo">
                 <label htmlFor={`nombre-${i}`}>Jugador {i + 1}</label>
-                <input id={`nombre-${i}`} ref={i === nombres.length - 1 ? ultimo : null} maxLength={16} autoComplete="off" placeholder="Tu nombre" value={nombre} onChange={ev => juego.renombrarJugador(i, ev.target.value)}/>
+                <input id={`nombre-${i}`} ref={i === nombres.length - 1 ? ultimo : null} maxLength={LARGO_NOMBRE} autoComplete="off" placeholder="Tu nombre" value={nombre} onChange={ev => juego.renombrarJugador(i, ev.target.value)}/>
               </div>
               {nombres.length > 1 && (
                 <button type="button" className="quitar" aria-label={`Quitar jugador ${i + 1}`} onClick={() => juego.quitarJugador(i)}>

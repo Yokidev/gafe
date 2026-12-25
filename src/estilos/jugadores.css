@@ -16,7 +16,7 @@
   padding: 16px 12px;
   border: 2px solid transparent;
   border-radius: 16px;
-  scroll-margin: 180px 0 200px;
+  scroll-margin: 180px 0 160px;
 }
 
 #jugadores > li:only-child {
@@ -50,7 +50,7 @@
 .tramos {
   display: flex;
   gap: 5px;
-  margin: 14px 0 10px;
+  margin: 8px 0 10px;
 }
 
 .tramos i {
@@ -68,7 +68,10 @@
   margin: 0;
   font-size: clamp(20px, 2.2vw, 26px);
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .est {

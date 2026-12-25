@@ -1,17 +1,45 @@
-/* Especiales sin usar de cada jugador, en pequeño sobre el tapete */
+/* Especiales sin usar de cada jugador: cartas que asoman por detrás de su mano */
 .esp {
+  --w: 42px;
   display: flex;
-  flex-wrap: wrap;
   justify-content: center;
-  gap: 6px;
-  margin-top: 12px;
+  gap: 4px;
+  width: 100%;
+  height: calc(var(--w) * .84);
 }
 
-.esp:empty {
-  display: none;
+.esp > * {
+  flex: 0 1 var(--w);
+  height: calc(var(--w) * 1.36);
+  min-height: 0;
+  padding: 2px 0 0;
+  border: 1px solid #b9b2a0;
+  border-radius: 4px;
+  background: var(--papel);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.esp > *,
+.esp .ico {
+  width: calc(var(--w) * .74);
+  height: calc(var(--w) * .74);
+}
+
+.esp > [aria-pressed=true] {
+  border: 3px solid var(--laton);
+  padding-top: 0;
+  translate: 0 -8px;
+}
+
+@media(max-width:599px) {
+  .esp {
+    --w: 32px;
+  }
+}
+
+/* La que vuela por la capa de efectos */
 .naipe {
   display: flex;
   flex-direction: column;
@@ -34,58 +62,4 @@
   width: 38px;
   height: 38px;
   flex: none;
-}
-
-/* Las de quien juega, como botones junto a las acciones */
-#especiales {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-#especiales button {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 60px;
-  padding: 6px 18px 6px 8px;
-  border-color: #8d7440;
-  text-align: left;
-  font: 400 15px/1.2 var(--texto);
-}
-
-#especiales b {
-  display: block;
-  font: 400 19px/1.2 var(--titular);
-}
-
-#especiales .ico {
-  width: 42px;
-  height: 42px;
-  padding: 5px;
-  border-radius: 6px;
-  background: var(--papel);
-}
-
-#especiales button[aria-pressed=true] {
-  background: var(--asiento);
-  border-color: var(--laton);
-  box-shadow: inset 0 0 0 1px var(--laton);
-}
-
-@media(max-width:599px) {
-  /* no caben los nombres: solo el dibujo, para que los asientos no se alarguen */
-  .esp > * {
-    justify-content: center;
-    width: 38px;
-    min-height: 42px;
-    padding: 2px;
-    font-size: 0;
-  }
-
-  .esp .ico {
-    width: 30px;
-    height: 30px;
-  }
 }

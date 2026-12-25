@@ -1,0 +1,162 @@
+# Gafe
+
+Un juego de cartas de tentar a la suerte, parecido a Flip 7, para 1 a 6 jugadores que se turnan en el mismo dispositivo. Pides cartas para sumar puntos y te plantas antes de que salga un número que ya tienes. Si repites, pierdes todo lo de la ronda.
+
+![Portada de Gafe, con el crupier y las tres jugadas básicas: pide, plántate y no repitas](capturas/portada.png)
+
+- [Empezar a jugar](#empezar-a-jugar)
+- [Cómo se juega](#cómo-se-juega)
+- [Cartas especiales](#cartas-especiales)
+- [Preguntas frecuentes](#preguntas-frecuentes)
+- [Desarrollo](#desarrollo)
+
+## Empezar a jugar
+
+Necesitas [Node.js](https://nodejs.org) 22.22.2 o posterior.
+
+**En Windows**, haz doble clic en `iniciar.cmd`. La primera vez instala lo necesario y después abre el juego en el navegador. Para apagarlo, cierra la ventana negra.
+
+**En cualquier sistema**, desde la carpeta del proyecto:
+
+```bash
+npm install
+npm run dev
+```
+
+Abre la dirección que aparece en la terminal, normalmente `http://localhost:5173`. Abrir `index.html` directamente no funciona: el juego necesita ese servidor local.
+
+## Cómo se juega
+
+**Gana quien tenga más puntos cuando alguien llegue a 200 al acabar una ronda.** También se gana al instante reuniendo siete números distintos en una misma ronda.
+
+### 1. Sentad a los jugadores
+
+Pulsa **Comenzar a jugar**, escribe un nombre en cada asiento (hasta 20 letras) y añade los que falten con **Sentar a otro jugador**. Después, **Repartir cartas**: el crupier da una primera carta a cada uno.
+
+![Mesa con Ana, Luis y Marta sentados y tres asientos libres](capturas/jugadores.png)
+
+### 2. En tu turno, pide o plántate
+
+Lo que puedes hacer está en las fichas del borde de la mesa:
+
+![Turno de Ana, que tiene 9, 4 y 7: ficha con sus 2 especiales, ficha para pedir y ficha para plantarse con 20](capturas/turno.png)
+
+- **Pedir**, la ficha dorada del centro: recibes una carta y el turno pasa al siguiente. Cada número suma su valor.
+- **Plantarse**, la ficha granate con los puntos que te llevas: guardas los puntos de la ronda y no juegas más hasta la siguiente. Necesitas tener al menos un número.
+- **Especiales**, la pila blanca con el número de cartas que guardas: solo aparece si tienes alguna. [Más abajo](#cómo-usarlas) se explica cómo usarlas.
+
+En cada asiento se ve, de arriba abajo:
+
+| Elemento | Qué indica |
+| --- | --- |
+| Dibujos que asoman por detrás | Las cartas especiales que guarda para usar |
+| Cartas | Los números que tiene en esta ronda |
+| Sellos dorados | Los efectos que tiene activos, como un Escudo |
+| Siete tramos | Cuántos números distintos lleva de los siete que dan la victoria |
+| «En juego» | Los puntos de la ronda, que aún puede perder |
+| Número grande | El total ya guardado; la corona señala a quien va ganando |
+| Barra | Lo que lleva hacia los 200, con los puntos en juego en blanco |
+
+### 3. No repitas número
+
+Si te sale un número que ya tienes, pierdes los puntos de esta ronda y quedas fuera hasta la siguiente. Lo guardado en rondas anteriores no se toca. Aquí Ana tenía un 9 y le ha salido otro:
+
+![Ana ha repetido el 9: 0 puntos esta ronda, pero conserva sus 64](capturas/repetida.png)
+
+El juego, además, no se lo calla:
+
+![Pantalla rojiblanca de burla: Fan del Atleti, Ana pierde 20 puntos](capturas/burla.png)
+
+**Cuanto más alto es el número, más fácil es repetirlo**: hay un 1, dos 2, tres 3… y diez 10. Debajo de la mesa puedes ver qué cartas han salido (apagadas) y qué números tiene quien juega (en amarillo):
+
+![Recuento de la baraja, con una columna por número del 1 al 10](capturas/baraja.png)
+
+### 4. Fin de la ronda y de la partida
+
+La ronda termina cuando todos se han plantado o han repetido. Si nadie llega a 200, la siguiente empieza sola, con la baraja completa y mezclada, y la abre otro jugador. Si alguien llega, gana el total más alto; puede haber empate.
+
+Quien reúne siete números distintos gana la partida en ese momento, vaya como vaya el marcador:
+
+![Celebración de Ana por reunir siete cartas distintas](capturas/siete.png)
+
+## Cartas especiales
+
+Hay diez tipos, dos cartas de cada uno, mezcladas con los números.
+
+![Lista de las diez cartas especiales con su dibujo y su efecto](capturas/especiales.png)
+
+| Carta | Para quién | Qué hace |
+| --- | --- | --- |
+| Escudo | Para ti | La próxima vez que repitas, esa carta se descarta y no pierdes nada |
+| Doble | Para ti | Tus puntos de la ronda valen el doble |
+| Vidente | Para ti | Descubre la próxima carta de la baraja |
+| Carta segura | Para ti | Recibes el número más bajo que te falte |
+| Descarte | Para ti o un rival | Elimina la carta más alta de un jugador |
+| Robo | Contra un rival | Le quitas su carta más alta que tú no tengas |
+| Carta forzada | Contra un rival | Tiene que sacar una carta ahora mismo |
+| Mitad | Contra un rival | Sus puntos de la ronda valen la mitad |
+| Cambiazo | Contra un rival | Intercambiáis todas las cartas de números |
+| Siesta | Contra un rival | Pierde su próximo turno |
+
+### Cómo usarlas
+
+Si al pedir te sale una especial, tu turno termina y podrás usarla a partir del próximo. **Usarla no gasta el turno**: después aún puedes pedir, plantarte o usar otra.
+
+1. Pulsa la pila **Especiales** para ver las que guardas.
+2. Elige una. El crupier explica qué hace.
+3. Pulsa la ficha del rival, o **Usar** si es para ti. Con **Cancelar** no la gastas.
+
+![Ana ha elegido Robo: el crupier lo explica y debajo hay una ficha para Luis y otra para Marta](capturas/especial.png)
+
+¿No sabes qué hace la carta que guarda otro? Pulsa el dibujo que asoma por detrás de su mano y el crupier te lo cuenta, sin gastar turno:
+
+![El crupier explica el Cambiazo que guarda Marta, con la carta levantada](capturas/consulta.png)
+
+Las que no uses se pierden al plantarte, al repetir o al acabar la ronda. Solo el Escudo se conserva al plantarte.
+
+### Plantarse no te pone a salvo
+
+Descarte, Robo, Carta forzada, Mitad y Cambiazo también valen contra quien ya se ha plantado, y pueden cambiar los puntos que sumó en esa ronda. Si esa persona tiene un Escudo, decide si lo gasta para protegerse:
+
+![Ana quiere usar Mitad contra Luis, que puede protegerse o dejarla pasar](capturas/defensa.png)
+
+## Preguntas frecuentes
+
+**¿Se puede jugar solo?** Sí. Intentas llegar a 200 en las menos rondas posibles, y la baraja solo incluye las especiales que no necesitan un rival.
+
+**¿Se guarda la partida?** Sí, en el navegador. Puedes cerrar la página y seguir después en ese mismo navegador.
+
+**¿Cómo quito el sonido, reinicio o cambio de jugadores?** Con los botones del final de la página. Reiniciar y cambiar de jugadores piden una segunda pulsación para confirmar.
+
+**¿Se adapta al móvil?** Sí, la mesa se ajusta a pantallas pequeñas. Lo que queda debajo de las fichas se ve difuminado; desplaza la página para leerlo:
+
+<img src="capturas/movil.png" alt="La mesa en la pantalla de un móvil" width="280">
+
+## Desarrollo
+
+Está hecho con React 19 y Vite, en JavaScript y sin servidor propio. Lo único que carga de internet son las tipografías de Google Fonts.
+
+| Comando | Para qué sirve |
+| --- | --- |
+| `npm run dev` | Servidor de desarrollo |
+| `npm test` | Todas las pruebas, una vez |
+| `npm run test:watch` | Pruebas que se repiten al guardar |
+| `npm run lint` | Revisión del código con ESLint |
+| `npm run build` | Versión para publicar, en `dist/` |
+| `npm run preview` | Ver en local la versión de `dist/` |
+
+El contenido de `dist/` se puede subir a cualquier carpeta de un servidor web estático.
+
+```text
+src/
+├── nucleo/        reglas del juego, sin interfaz
+├── aplicacion/    estado de la partida, turnos y guardado
+├── componentes/   pantallas y piezas de React
+├── animaciones/   movimiento de cartas y efectos
+├── sonido/        sonidos generados con Web Audio
+└── estilos/       un archivo CSS por componente
+pruebas/           pruebas de las reglas y de la interfaz
+capturas/          imágenes de este documento
+```
+
+Las reglas no dependen de la interfaz: cada jugada modifica la partida y devuelve lo que ha pasado, y con eso la interfaz pone la animación y el sonido. La arquitectura en detalle y los pasos para añadir una carta especial están en [CLAUDE.md](CLAUDE.md) (en inglés).

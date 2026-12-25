@@ -1,0 +1,42 @@
+/* Difumina los asientos que quedan debajo de las fichas. Va dentro del tapete, que lo recorta,
+   para no emborronar el borde de la mesa. Mandos.jsx mide el alto de las fichas */
+.velo {
+  --hueco: 140px;   /* tapete libre bajo los asientos: al llegar al final no difumina nada */
+  --alto: calc(var(--alto-fichas, 124px) + 52px);
+  position: absolute;
+  inset: 0 9px 9px;
+  z-index: 5;
+  overflow: clip;
+  border-radius: 0 0 min(260px, 18vw) min(260px, 18vw);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.velo i {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  align-self: center;
+  width: min(100%, 490px);
+  height: var(--alto);
+  margin: auto 0 calc(var(--hueco) - var(--alto));
+  background: color-mix(in srgb, var(--tapete) 45%, transparent);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  mask: linear-gradient(transparent, #000 44px), linear-gradient(90deg, transparent, #000 60px calc(100% - 60px), transparent);
+  mask-composite: intersect;
+}
+
+/* con cinco fichas o más en fila, y siempre en el móvil, ocupan casi todo el ancho */
+#mesa:has(~ #mandos .fichas > :nth-child(5)) .velo i {
+  width: 100%;
+  mask: linear-gradient(transparent, #000 44px);
+}
+
+@media(max-width:599px) {
+  .velo i {
+    width: 100%;
+    mask: linear-gradient(transparent, #000 44px);
+  }
+}
