@@ -50,12 +50,15 @@ main {
   padding: 16px clamp(8px, 2vw, 24px);
 }
 
+/* por encima de la mesa y de las fichas, para que la burbuja de opciones no quede debajo */
 header {
+  position: relative;
+  z-index: 7;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px 24px;
+  align-items: center;
+  gap: 2px 22px;
+  padding-block: 10px;
 }
 
 h1 {
@@ -68,6 +71,18 @@ h1 {
 header p {
   margin: 0;
   color: var(--suave);
+}
+
+#opciones {
+  order: 1;
+  margin-left: auto;
+}
+
+@media(max-width:699px) {
+  #info {
+    order: 2;
+    width: 100%;
+  }
 }
 
 main {

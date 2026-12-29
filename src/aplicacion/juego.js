@@ -24,20 +24,20 @@ export function crearJuego() {
     ...NADA_A_MEDIAS,
     baraja: cargarBaraja(),    // con qué dibujos se ven los números
     cambiandoJugadores: false, // si se ha dejado la mesa para sentar a otros
-    confirmando: null,         // botón que espera una segunda pulsación: reiniciar | reset
     reparto: 0,                // cuántas veces se ha repartido, para estrenar los paneles en cada ronda
     cambiandoRonda: false,
     telon: null,               // partida que resume el telón entre rondas
-    burla: null,               // {texto, retraso}
+    burla: null,               // {jugador, valor, puntos, retraso} de quien acaba de repetir
     celebracion: null,         // jugador que ha reunido las siete cartas
+    podio: false,              // si se ve la pantalla de quien gana por puntos
     foco: null,                // un objeto nuevo pide llevar el foco a los mandos
     subida: null,              // un objeto nuevo pide volver al principio de la página
   };
   const oyentes = new Set();
   let ultimaAccion = 0;
-  let celebracionBloqueadaHasta = 0;
+  let finalBloqueadoHasta = 0;   // que nadie pida la revancha antes de ver quién ha ganado
   let relojRonda;
-  let relojCelebracion;
+  let relojFinal;
 
   const leer = () => estado;
 
@@ -57,7 +57,7 @@ export function crearJuego() {
     const partida = structuredClone(estado.partida);
     const sucesos = regla(partida) ?? crearSucesos();
     const {perdida, ganador} = sucesos, retraso = retrasoPorEfecto(sucesos);
-    publicar({partida, sucesos, ...NADA_A_MEDIAS, ...cambios, ...(perdida && {burla: {texto: perdida, retraso}})});
+    publicar({partida, sucesos, ...NADA_A_MEDIAS, ...cambios, ...(perdida && {burla: {...perdida, retraso}})});
     if (ganador !== null) celebrar(partida.jugadores[ganador], retraso + LLEGADA_SEPTIMA_CARTA);
     return retraso;
   }
@@ -83,9 +83,8 @@ export function crearJuego() {
       if (desdeUltimaAccion() > PAUSA_ENTRE_ACCIONES * 2) cerrarBurla();
       return;
     }
-    if (Date.now() < celebracionBloqueadaHasta || enFase(FASES.JUGANDO) !== jugando || demasiadoPronto()) return;
+    if (Date.now() < finalBloqueadoHasta || enFase(FASES.JUGANDO) !== jugando || demasiadoPronto()) return;
     ultimaAccion = Date.now();
-    publicar({confirmando: null});
     accion();
     enfocarMandos();
   }
@@ -93,6 +92,7 @@ export function crearJuego() {
   function jugar(regla) {
     aplicar(regla);
     if (enFase(FASES.RONDA_TERMINADA)) programarCambioDeRonda();
+    else if (enFase(FASES.FINAL) && estado.sucesos.ganador === null) programarPodio();
   }
 
   const pedirCarta = () => actuar({jugando: true}, () => jugar(reglas.pedirCarta));
@@ -126,7 +126,7 @@ export function crearJuego() {
 
   function usarEspecial(indiceRival) {
     const {elegida} = estado;
-    resolver(partida => reglas.usarEspecial(partida, elegida, indiceRival), {confirmando: null});
+    resolver(partida => reglas.usarEspecial(partida, elegida, indiceRival));
   }
 
   function responderDefensa(seProtege) {
@@ -134,8 +134,8 @@ export function crearJuego() {
     resolver(partida => reglas.responderDefensa(partida, seProtege));
   }
 
-  function resolver(regla, cambios) {
-    ultimaAccion = Date.now() + aplicar(regla, {...cambios, foco: {}});
+  function resolver(regla) {
+    ultimaAccion = Date.now() + aplicar(regla, {foco: {}});
   }
 
   // Rondas
@@ -143,7 +143,7 @@ export function crearJuego() {
   const empezarPartida = () => repartirRonda(reglas.empezarPartida);
 
   function repartirRonda(empezar) {
-    cerrarCelebracion();
+    cerrarFinal();
     clearTimeout(relojRonda);
     ultimaAccion = Date.now() + REPARTO.espera + REPARTO.entreCartas * (estado.partida.nombres.length - 1);
     aplicar(empezar, {cambiandoRonda: false, reparto: estado.reparto + 1, foco: {}});
@@ -175,46 +175,49 @@ export function crearJuego() {
   const quitarTelon = () => publicar({telon: null});
   const cerrarBurla = () => publicar({burla: null});
 
-  // Celebración de las siete cartas
+  // Final de la partida: celebración de las siete cartas o podio de quien gana por puntos
 
   function celebrar(jugador, espera) {
-    cerrarCelebracion();
+    cerrarFinal();
     const sinAnimar = movimientoReducido();
-    if (!sinAnimar) celebracionBloqueadaHasta = Date.now() + espera + CELEBRACION.botones;
-    relojCelebracion = setTimeout(() => publicar({celebracion: jugador}), sinAnimar ? 0 : espera);
+    if (!sinAnimar) finalBloqueadoHasta = Date.now() + espera + CELEBRACION.botones;
+    relojFinal = setTimeout(() => publicar({celebracion: jugador}), sinAnimar ? 0 : espera);
   }
 
-  function cerrarCelebracion() {
-    clearTimeout(relojCelebracion);
-    celebracionBloqueadaHasta = 0;
-    if (estado.celebracion) publicar({celebracion: null});
+  function programarPodio(ms = VER_RESULTADO) {
+    finalBloqueadoHasta = Infinity;
+    relojFinal = setTimeout(() => {
+      if (estado.burla) return programarPodio(BURLA.reintento);   // primero termina la burla
+      finalBloqueadoHasta = 0;
+      publicar({podio: true});
+    }, ms);
+  }
+
+  function cerrarFinal() {
+    clearTimeout(relojFinal);
+    finalBloqueadoHasta = 0;
+    if (estado.celebracion || estado.podio) publicar({celebracion: null, podio: false});
   }
 
   function volverALaMesa() {
-    cerrarCelebracion();
+    cerrarFinal();
     enfocarMandos();
   }
 
-  // Partida y jugadores
+  // Partida y jugadores. Lo que hace perder la partida lo confirma antes Opciones.jsx
 
   function reiniciar() {
-    if (!confirmado('reiniciar')) return;
     empezarPartida();
     publicar({subida: {}});
   }
 
-  function cambiarJugadores() {
-    if (!enFase(FASES.FINAL) && !confirmado('reset')) return;
-    clearTimeout(relojRonda);
-    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {cambiandoJugadores: true, confirmando: null, cambiandoRonda: false, subida: {}});
-  }
+  const cambiarJugadores = () => dejarLaMesa({cambiandoJugadores: true});
+  const salir = () => dejarLaMesa({cambiandoJugadores: false});   // a la portada
 
-  // La primera pulsación solo pide confirmación
-  function confirmado(boton) {
-    const yaPedido = estado.confirmando === boton;
-    if (yaPedido) publicar({confirmando: null});
-    else cambiarInteraccion({confirmando: boton});
-    return yaPedido;
+  function dejarLaMesa({cambiandoJugadores}) {
+    clearTimeout(relojRonda);
+    cerrarFinal();
+    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {cambiandoJugadores, cambiandoRonda: false, subida: {}});
   }
 
   const cambiarNombres = nombres => publicar({partida: {...estado.partida, nombres}});
@@ -238,7 +241,7 @@ export function crearJuego() {
     leer, suscribir, iniciar,
     pedirCarta, plantarse, seguir,
     alternarMonton, mirarEspecial, elegirEspecial, cancelarEspecial, usarEspecial, responderDefensa,
-    empezarPartida, reiniciar, cambiarJugadores,
+    empezarPartida, reiniciar, cambiarJugadores, salir,
     renombrarJugador, anadirJugador, quitarJugador, cambiarBaraja, alternarSonido,
     cerrarBurla, quitarTelon, volverALaMesa,
   };

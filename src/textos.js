@@ -56,9 +56,37 @@ function textoFinal({jugadores, ronda}) {
   if (conSiete) return `¡Siete cartas distintas! ${conSiete.nombre} gana la partida.`;
   const maximo = Math.max(...jugadores.map(jugador => jugador.total));
   const ganadores = jugadores.filter(jugador => jugador.total === maximo).map(jugador => jugador.nombre);
-  if (jugadores.length === 1) return `¡${ganadores[0]} llega a ${maximo} puntos en ${ronda} ${ronda === 1 ? 'ronda' : 'rondas'}!`;
+  if (jugadores.length === 1) return `¡${ganadores[0]} llega a ${maximo} puntos en ${enRondas(ronda)}!`;
   if (ganadores.length === 1) return `¡Gana ${ganadores[0]} con ${maximo} puntos!`;
-  return `¡Empate a ${maximo} puntos entre ${ganadores.slice(0, -1).join(', ')} y ${ganadores.at(-1)}!`;
+  return `¡Empate a ${maximo} puntos entre ${enLista(ganadores)}!`;
+}
+
+const enRondas = n => n === 1 ? '1 ronda' : `${n} rondas`;
+const enLista = nombres => nombres.length === 1 ? nombres[0] : `${nombres.slice(0, -1).join(', ')} y ${nombres.at(-1)}`;
+
+const MAX_EN_LISTA = 3;   // con más nombres, la burbuja se llena de texto
+
+// Lo que se pregunta antes de una acción de juego.js que hace perder la partida
+export function textoConfirmacion(accion, {jugadores}) {
+  if (accion === 'reiniciar') return {pregunta: '¿Reiniciar la partida?', consecuencia: textoVueltaACero(jugadores), aceptar: 'Reiniciar'};
+  if (accion === 'cambiarJugadores') return {pregunta: '¿Cambiar jugadores?', consecuencia: 'Esta partida se pierde y se elige de nuevo quién se sienta.', aceptar: 'Cambiar'};
+  return {pregunta: '¿Salir de la partida?', consecuencia: 'Esta partida se pierde y vuelves a la pantalla de inicio.', aceptar: 'Salir'};
+}
+
+function textoVueltaACero(jugadores) {
+  if (jugadores.length === 1) return `${jugadores[0].nombre} volverá a 0 puntos.`;
+  if (jugadores.length > MAX_EN_LISTA) return `Los ${jugadores.length} jugadores volverán a 0 puntos.`;
+  return `${enLista(jugadores.map(jugador => jugador.nombre))} volverán a 0 puntos.`;
+}
+
+// Titular del podio y, debajo, a quién le toca el gato. Recibe el resultado de clasificar()
+export function textoPodio(puestos, ronda) {
+  const ganadores = puestos.filter(puesto => puesto.gana).map(puesto => puesto.nombre), ultimo = puestos.find(puesto => puesto.ultimo);
+  if (puestos.length === 1) return {titular: `${ganadores[0]} llega a ${puestos[0].total} puntos`, detalle: `En ${enRondas(ronda)}. El gato se queda sin torre.`};
+  return {
+    titular: ganadores.length === 1 ? `${ganadores[0]} gana la partida` : `Empate entre ${enLista(ganadores)}`,
+    detalle: ultimo && `Y a ${ultimo.nombre} le ha tocado el gato.`,
+  };
 }
 
 export function textoEstado(jugador, {fase, tieneTurno}) {

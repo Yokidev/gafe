@@ -1,0 +1,308 @@
+/* Final de una partida ganada por puntos. El borde de madera separa la mesa de los botones */
+#podio {
+  --mandos: 176px;
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  overflow: hidden auto;
+  display: grid;
+  grid-template:
+    "anfitrion titular" auto
+    "torres torres" minmax(300px, 1fr)
+    "botones botones" var(--mandos) / clamp(96px, 36vw, 150px) minmax(0, 1fr);
+  padding: 20px 10px 0;
+  background: linear-gradient(to top, var(--sala) calc(var(--mandos) - 16px), var(--madera) 0 var(--mandos), var(--tapete) 0) local;
+}
+
+/* que solo se desplace el podio, no la mesa de debajo */
+html:has(#podio) {
+  overflow: hidden;
+}
+
+#podio .titular {
+  grid-area: titular;
+  z-index: 1;
+  align-self: center;
+  padding-left: 12px;
+}
+
+#podio h1 {
+  font-size: clamp(26px, 8.4vw, 44px);
+  line-height: 1.08;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+#podio h1.largo {
+  font-size: clamp(22px, 6.4vw, 34px);
+}
+
+#podio .titular p {
+  margin: 8px 0 0;
+  font-size: 18px;
+  line-height: 1.3;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+#podio .anfitrion {
+  grid-area: anfitrion;
+  align-self: center;
+}
+
+#podio .anfitrion .confeti {
+  display: none;
+}
+
+#podio .torres {
+  grid-area: torres;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+#podio ol {
+  display: flex;
+  align-items: flex-end;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#podio li {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+#podio li h2 {
+  width: 100%;
+  margin: 0;
+  padding: 8px 2px 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+#podio li p {
+  margin: 0;
+  font: 400 34px/1.05 var(--titular);
+}
+
+#podio .gana p {
+  color: var(--laton);
+}
+
+#podio .muchos h2 {
+  font-size: 16px;
+}
+
+#podio .muchos p {
+  font-size: 28px;
+}
+
+#podio .muchos .puesto {
+  display: none;
+}
+
+#podio svg {
+  flex: none;
+}
+
+#podio .torre,
+#podio .gato,
+#podio .coronado {
+  display: block;
+  position: relative;
+  overflow: visible;
+}
+
+#podio .torre g,
+#podio .gato,
+#podio .coronado {
+  animation: cae-ficha .4s cubic-bezier(.3, 0, .6, 1) backwards;
+}
+
+#podio .coronado {
+  z-index: 1;
+  margin-bottom: -5%;
+  stroke: var(--madera);
+}
+
+/* la luna va detrás de la torre, y en el suelo no baja hasta el nombre */
+#podio .gato-con-luna {
+  position: relative;
+}
+
+#podio .gato {
+  z-index: 1;
+}
+
+#podio .gato-con-luna i {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: -12%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50%;
+  background: #f2d98c;
+  animation: aparece .6s backwards;
+}
+
+#podio .en-suelo i {
+  top: auto;
+  bottom: 0;
+}
+
+#podio .gato-suelto {
+  position: relative;
+  margin: 0 0 84px 6px;
+}
+
+#podio .confeti {
+  position: absolute;
+  inset: 0 0 76px;
+  pointer-events: none;
+}
+
+#podio .confeti i {
+  position: absolute;
+  border-radius: 1px;
+  animation: llueve 1.3s cubic-bezier(.3, 0, .6, 1) backwards;
+}
+
+#podio .botones {
+  grid-area: botones;
+  align-self: center;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 6px 0;
+}
+
+#podio button {
+  flex: 1;
+  min-height: 56px;
+  padding: 4px 6px;
+  font-size: clamp(14px, 4.4vw, 18px);
+  white-space: nowrap;
+}
+
+#podio button.fuerte {
+  flex: 1 0 100%;
+  font-size: 24px;
+}
+
+@media(min-width:900px) and (min-height:600px) {
+  #podio {
+    --mandos: 156px;
+    --lado: max(24px, (100vw - 1280px) / 2);
+    grid-template:
+      "titular torres" auto
+      "anfitrion torres" minmax(0, 1fr)
+      "botones botones" var(--mandos) / min(33vw, 424px) minmax(0, 1fr);
+    padding: 0 var(--lado);
+  }
+
+  #podio .titular {
+    padding: 44px 0 16px 32px;
+  }
+
+  #podio h1 {
+    font-size: clamp(42px, 4.7vw, 60px);
+  }
+
+  #podio h1.largo {
+    font-size: clamp(30px, 3.2vw, 42px);
+  }
+
+  #podio .titular p {
+    margin-top: 16px;
+    font-size: 24px;
+  }
+
+  #podio .anfitrion {
+    align-self: stretch;
+    position: relative;
+  }
+
+  #podio .anfitrion .crupier {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 94%;
+    max-height: 100%;
+  }
+
+  #podio .anfitrion .confeti {
+    display: block;
+    inset: 0 0 45%;
+  }
+
+  #podio .confeti {
+    inset: 16px 0 104px;
+  }
+
+  #podio li h2 {
+    font-size: 26px;
+  }
+
+  #podio li p {
+    font-size: 46px;
+  }
+
+  #podio .muchos h2 {
+    font-size: 22px;
+  }
+
+  #podio .muchos p {
+    font-size: 40px;
+  }
+
+  #podio .muchos .puesto {
+    display: inline;
+  }
+
+  #podio .gato-suelto {
+    margin-bottom: 96px;
+  }
+
+  #podio .botones {
+    gap: 14px;
+  }
+
+  #podio button {
+    flex: none;
+    padding: 8px 24px;
+    font-size: 20px;
+  }
+
+  #podio button.fuerte {
+    flex: none;
+    padding: 8px 38px;
+    font-size: 24px;
+  }
+}
+
+@keyframes cae-ficha {
+  from {
+    transform: translateY(-420px);
+    opacity: 0;
+  }
+}
+
+/* con "translate" caen rectos aunque el papel esté girado */
+@keyframes llueve {
+  from {
+    translate: 0 -100vh;
+  }
+}

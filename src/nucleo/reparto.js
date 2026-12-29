@@ -46,11 +46,11 @@ function salvarConEscudo(partida, sucesos, jugador, repetida) {
 }
 
 function perderRonda(partida, sucesos, jugador, repetida) {
-  const texto = `¡Otro ${repetida}! ${jugador.nombre} pierde ${enPuntos(puntosDeRonda(jugador))}.`;
+  const indice = partida.jugadores.indexOf(jugador), puntos = puntosDeRonda(jugador);
   jugador.mano.push(repetida);
   jugador.estado = ESTADOS.PERDIDA;
   jugador.especiales = [];
-  sucesos.repartos.set(partida.jugadores.indexOf(jugador), false);
-  sucesos.perdida = texto;
-  partida.mensaje += ` ${texto}`;
+  sucesos.repartos.set(indice, false);
+  sucesos.perdida = {jugador: indice, valor: repetida, puntos};
+  partida.mensaje += ` ¡Otro ${repetida}! ${jugador.nombre} pierde ${enPuntos(puntos)}.`;
 }

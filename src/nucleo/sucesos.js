@@ -7,7 +7,7 @@ export function crearSucesos() {
     efecto: null,            // {id, autor, objetivo, valor?, indiceCarta?, ataque?, atacante?}
     especialAplicada: false,
     plantado: null,          // índice de quien se acaba de plantar
-    perdida: null,           // texto de la burla cuando alguien repite
+    perdida: null,           // {jugador, valor, puntos} cuando alguien repite número
     ganador: null,           // índice de quien reúne siete cartas distintas
   };
 }

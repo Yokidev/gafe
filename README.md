@@ -66,7 +66,7 @@ Si te sale un número que ya tienes, pierdes los puntos de esta ronda y quedas f
 
 El juego, además, no se lo calla:
 
-![Pantalla rojiblanca de burla: Fan del Atleti, Ana pierde 20 puntos](capturas/burla.png)
+![Las dos cartas de 9 chocan sobre un estallido amarillo: ¡Otro 9! Ana pierde 20 puntos](capturas/burla.png)
 
 **Cuanto más alto es el número, más fácil es repetirlo**: hay un 1, dos 2, tres 3… y diez 10. Debajo de la mesa puedes ver qué cartas han salido (apagadas) y qué números tiene quien juega (en amarillo):
 
@@ -75,6 +75,10 @@ El juego, además, no se lo calla:
 ### 4. Fin de la ronda y de la partida
 
 La ronda termina cuando todos se han plantado o han repetido. Si nadie llega a 200, la siguiente empieza sola, con la baraja completa y mezclada, y la abre otro jugador. Si alguien llega, gana el total más alto; puede haber empate.
+
+Al final cada jugador ve sus puntos en fichas, una por cada diez, y a quien queda último le toca el gato:
+
+![Marta gana la partida: su torre de fichas lleva la corona, y en la de Ana, la más baja, se sienta el gato negro](capturas/final.png)
 
 Quien reúne siete números distintos gana la partida en ese momento, vaya como vaya el marcador:
 
@@ -145,9 +149,11 @@ Las reglas no cambian: solo el dibujo de los números. Toda la mesa juega con la
 
 **¿Se guarda la partida?** Sí, en el navegador. Puedes cerrar la página y seguir después en ese mismo navegador.
 
-**¿Cómo quito el sonido, reinicio o cambio de jugadores?** Con los botones del final de la página. Reiniciar y cambiar de jugadores piden una segunda pulsación para confirmar.
+**¿Cómo quito el sonido, reinicio, cambio de jugadores o salgo?** Con el botón **Opciones**, arriba a la derecha. Reiniciar, cambiar de jugadores y salir pierden la partida en curso, así que antes piden confirmación. Salir vuelve a la portada y conserva los nombres para la siguiente.
 
-**¿Puedo cambiar de baraja a mitad de partida?** No. Tendrías que abandonarla con **Cambiar jugadores** y pulsar **Cómo se juega** para volver a la portada, donde se elige.
+![Burbuja de opciones: sonido, cambiar jugadores, reiniciar partida y salir de la partida](capturas/opciones.png)
+
+**¿Puedo cambiar de baraja a mitad de partida?** No. Tendrías que abandonarla con **Opciones** y **Salir de la partida**, que vuelve a la portada, donde se elige.
 
 **¿Se adapta al móvil?** Sí, la mesa se ajusta a pantallas pequeñas. Lo que queda debajo de las fichas se ve difuminado; desplaza la página para leerlo:
 

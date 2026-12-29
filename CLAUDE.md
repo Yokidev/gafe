@@ -32,7 +32,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 - `src/animaciones/`: imperative Web Animations code that measures and moves elements React has already rendered.
 - `src/barajas/`: how the number cards look. Pure functions that return SVG text; `catalogo.js` is the entry point.
 - `src/sonido/`: `motor.js` plays "instruments", functions `(ctx, salida, t, ...)` that synthesise with Web Audio. It handles mute; never create an `AudioContext` elsewhere.
-- `src/ritmo.js`: durations shared between modules, in ms, and `movimientoReducido()`. `CELEBRACION` drives both the celebration and its fanfare.
+- `src/ritmo.js`: durations shared between modules, in ms, and `movimientoReducido()`. `CELEBRACION` drives both the celebration and its fanfare, and `BURLA` both the bust screen and its crash.
 
 **Rules → events → state → animation.** Functions in `nucleo/partida.js` mutate the game object they receive and return `sucesos` (see `sucesos.js`), a one-shot record of what just happened. `aplicar()` in the store runs them on a `structuredClone`, so published snapshots are never modified. `CapaEfectos` animates and plays sound whenever `sucesos` is a new object. New visual feedback therefore means adding a field to `sucesos`, not calling the interface from the rules.
 
@@ -44,6 +44,10 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Pending interaction.** `NADA_A_MEDIAS` in the store lists what a player opens before playing: the pile of specials (`montonAbierto`), the chosen one (`elegida`) and the one the dealer is explaining (`mirada`, any player's). Every rule run through `aplicar()` resets it. `avisoDe()` in `textos.js` turns it into what the dealer says.
 
+**Full-screen moments.** `Burla` (two copies of the repeated card crash) opens with `sucesos.perdida`. A game ends in one of two screens, never both: `Celebracion` for seven distinct cards (`sucesos.ganador`) or `Podio` for winning on points, which waits for the bust screen to close. `cerrarFinal()` closes or cancels either. They are not reopened when a finished game is restored. `Podio` measures its area and `torres.js` works out how thick the chips can be; its animations are CSS, so `movimiento-reducido.css` turns them off.
+
+**Options.** `Opciones`, in the header, holds sound, change players, restart and leave. Its bubble also asks for confirmation, and which view is open is local state: the store actions (`reiniciar`, `cambiarJugadores`, `salir`) run at once, so any new button that loses a game must confirm first. Once the game is over nothing is confirmed. `Pie` only shows the sound button before a game.
+
 **One-shot requests.** `foco` and `subida` in the state are objects whose identity matters: a new `{}` asks to focus the first button in `#acciones` (always the main action) or to scroll to the top.
 
 **Saved games.** The storage key keeps the old name, `sin-repetir-multi`; changing it would lose saved games. The game object is saved as JSON on every change, so it must stay serialisable (indices, not references to players). `ESTADOS`, `FASES` and special card ids are persisted, and `ESTADOS` values double as CSS classes. When the format changes, extend `migracion.js`, which already converts the original abbreviated format.
@@ -52,7 +56,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Scoring.** `plantar()` adds the round's points to `total` right away. Specials can still hit a player who has stood, so `resolverEspecial()` subtracts their points, applies the effect and adds them back. Seven distinct numbers win immediately in `anadirNumero()`, on any path that adds a number.
 
-**Start.** Before a game, `Inicio` switches between `Portada` (what the game is), `Vitrina` (choose a deck) and `Recepcion` (seats and names); the app always opens on `Portada`, and only "Cambiar jugadores" (`cambiandoJugadores` in the store) goes straight to `Recepcion`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
+**Start.** Before a game, `Inicio` switches between `Portada` (what the game is), `Vitrina` (choose a deck) and `Recepcion` (seats and names); the app always opens on `Portada`, and only "Cambiar jugadores" (`cambiandoJugadores` in the store) goes straight to `Recepcion`, while "Salir de la partida" goes back to `Portada`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
 
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 
@@ -79,5 +83,3 @@ Some rules are repeated as plain text (`claude:search` meta in `index.html`, `Po
 ### Tests
 
 Files are `pruebas/**/*.prueba.{js,jsx}`. `partidaCon()` in `ayudas.js` builds a specific situation, with `mazo` given in drawing order. `pruebas/interfaz/` covers the store and the whole app in jsdom; `simularNavegador()` stubs what jsdom lacks, so layout, real animations and sound have to be checked in the browser.
-
-An optional `src/recursos/escudo.png` replaces the drawn crest on the bust screen.

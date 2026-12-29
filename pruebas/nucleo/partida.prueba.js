@@ -28,7 +28,8 @@ test('partida: repetir pierde los puntos de la ronda', () => {
   const partida = partidaCon({jugadores: [{mano: [3, 5], total: 10}, {}], mazo: [5]});
   const {perdida} = pedirCarta(partida);
   expect([partida.jugadores[0].estado, partida.jugadores[0].total]).toEqual(['perdida', 10]);
-  expect(perdida).toEqual('¡Otro 5! J1 pierde 8 puntos.');
+  expect(perdida).toEqual({jugador: 0, valor: 5, puntos: 8});
+  expect(partida.mensaje).toContain('¡Otro 5! J1 pierde 8 puntos.');
 });
 
 test('partida: plantarse suma y conserva solo los escudos', () => {

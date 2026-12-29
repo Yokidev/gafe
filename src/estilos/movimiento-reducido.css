@@ -2,8 +2,11 @@
   .carta.nueva::after,
   .barra i,
   .ojos,
+  .burbuja,
+  .menu i::before,
   #burla,
-  #burla * {
+  #burla *,
+  #podio * {
     animation: none !important;
     transition: none !important;
   }

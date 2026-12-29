@@ -1,77 +1,174 @@
+/* Al repetir: las dos cartas iguales chocan. --aparece e --impacto llegan de ritmo.js */
 #burla {
+  --w: min(44vw, 41vh, 400px);
+  --letra: min(24vw, 25vh, 240px);
   position: fixed;
   inset: 0;
   z-index: 10;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: center;
+  background: #b32a3c;
+  animation: asoma .01s var(--aparece) backwards;
+}
+
+#burla.dos-cifras {
+  --letra: min(20.5vw, 25vh, 240px);
+}
+
+.sacudida {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 20px;
-  overflow: hidden;
-  cursor: pointer;
-  text-align: center;
-  background: repeating-linear-gradient(90deg, #cb3524 0 60px, #fff 60px 120px);
-  animation: aparece .01s calc(var(--b, 0s) + .55s) backwards, rayas 4s linear;
-}
-
-#escudo {
-  width: min(56vw, 34vh, 280px);
-  animation: cae .9s calc(var(--b, 0s) + .55s) cubic-bezier(.3, 1.5, .5, 1) backwards, llora .5s calc(var(--b, 0s) + 1.45s) ease-in-out 5 alternate;
-}
-
-#escudo img {
-  display: block;
-  width: 100%;
-}
-
-#burla div + div {
-  width: 100%;
   padding: 16px;
-  background: #272e61;
-  color: #fff;
-  animation: entra .5s calc(var(--b, 0s) + .8s) ease-out backwards;
+  animation: tiembla .4s var(--impacto) linear;
+}
+
+.estallido {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: max(122vw, 780px);
+  height: 125vh;
+  translate: -50% -50%;
+  fill: #ffd23f;
+  animation: estalla .35s calc(var(--impacto) - 20ms) ease-out backwards;
+}
+
+.estallido .sombra {
+  fill: var(--tinta);
+}
+
+.choque {
+  position: relative;
+  display: flex;
+}
+
+.choque > div {
+  animation: desde-la-izquierda .45s var(--aparece) cubic-bezier(.4, 0, .7, 1) backwards;
+}
+
+.choque > div + div {
+  margin-left: calc(var(--w) * -.14);
+  animation-name: desde-la-derecha;
+}
+
+#burla .carta {
+  translate: none;
+  rotate: -13deg;
+}
+
+#burla .choque > div + div .carta {
+  rotate: 13deg;
+}
+
+#burla strong,
+#burla .sacudida > span {
+  position: relative;
+  font-family: var(--titular);
+  font-weight: 400;
+  paint-order: stroke fill;
 }
 
 #burla strong {
-  display: block;
-  font: 400 clamp(40px, 11vw, 96px)/1.05 var(--titular);
+  margin-top: calc(var(--w) * -.08);
+  font-size: var(--letra);
+  line-height: 1;
+  white-space: nowrap;
+  -webkit-text-stroke: .13em var(--tinta);
+  animation: sella .38s calc(var(--impacto) + .23s) ease-out backwards;
 }
 
-#burla span {
-  font-size: 18px;
+#burla .sacudida > span {
+  margin-top: 6px;
+  font-size: clamp(24px, min(8.2vw, 5.5vh), 48px);
+  line-height: 1.2;
+  text-wrap: balance;
   overflow-wrap: anywhere;
+  -webkit-text-stroke: .27em var(--tinta);
+  animation: aparece .25s calc(var(--impacto) + .58s) ease-out backwards;
 }
 
-@keyframes aparece {
+@keyframes asoma {
   from {
     visibility: hidden;
   }
 }
 
-@keyframes rayas {
-  to {
-    background-position: 240px 0;
+@keyframes aparece {
+  from {
+    opacity: 0;
   }
 }
 
-@keyframes cae {
-  from {
-    transform: translateY(-100vh) rotate(-40deg);
+/* al 60 % se tocan: es el instante del impacto */
+@keyframes desde-la-izquierda {
+  0% {
+    transform: translateX(-80vw);
+  }
+
+  60% {
+    transform: translateX(calc(var(--w) * .1));
+  }
+
+  80% {
+    transform: translateX(calc(var(--w) * -.09));
   }
 }
 
-@keyframes llora {
-  from {
-    transform: rotate(-7deg);
+@keyframes desde-la-derecha {
+  0% {
+    transform: translateX(80vw);
   }
 
-  to {
-    transform: rotate(7deg);
+  60% {
+    transform: translateX(calc(var(--w) * -.1));
+  }
+
+  80% {
+    transform: translateX(calc(var(--w) * .09));
   }
 }
 
-@keyframes entra {
-  from {
-    transform: translateX(-100%);
+@keyframes estalla {
+  0% {
+    transform: scale(0);
+  }
+
+  60% {
+    transform: scale(1.14);
+  }
+}
+
+@keyframes sella {
+  0% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+
+  65% {
+    transform: scale(.93);
+    opacity: 1;
+  }
+}
+
+@keyframes tiembla {
+  20% {
+    transform: translate(-14px, 8px);
+  }
+
+  40% {
+    transform: translate(12px, -9px);
+  }
+
+  60% {
+    transform: translate(-8px, -5px);
+  }
+
+  80% {
+    transform: translate(6px, 4px);
   }
 }

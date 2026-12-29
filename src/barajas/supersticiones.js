@@ -1,5 +1,8 @@
 import {indice, rojoONegro} from './dibujo.js';
 
+// También la lleva el gato del podio
+export const CARA_DE_GATO = '<path fill="#16201c" d="M6 3l12 8c4-1 8-1 12 0l12-8v23c0 11-8 19-18 19S6 37 6 26z"/><path fill="#ffd23f" d="M10 24c4-5 9-3 11 2-4 3-9 2-11-2zM38 24c-4-5-9-3-11 2 4 3 9 2 11-2z"/><path stroke="#16201c" stroke-width="2.2" stroke-linecap="round" d="M16 21v6M32 21v6"/><path fill="#e88a98" d="M21 32h6l-3 3.5z"/><path stroke="#fbfaf6" stroke-width="1.3" stroke-linecap="round" d="M17 34L8 32M17 37l-8 2M31 34l9-2M31 37l8 2"/>';
+
 // Amuletos y malos augurios que esconden su número: tres cerillas, cuatro hojas, ocho patas, diez peldaños...
 // (viewBox 0 0 48 48)
 const AUGURIOS = {
@@ -29,7 +32,7 @@ const AUGURIOS = {
   },
   7: {
     nombre: 'Siete vidas',
-    dibujo: '<path fill="#16201c" d="M6 3l12 8c4-1 8-1 12 0l12-8v23c0 11-8 19-18 19S6 37 6 26z"/><path fill="#ffd23f" d="M10 24c4-5 9-3 11 2-4 3-9 2-11-2zM38 24c-4-5-9-3-11 2 4 3 9 2 11-2z"/><path stroke="#16201c" stroke-width="2.2" stroke-linecap="round" d="M16 21v6M32 21v6"/><path fill="#e88a98" d="M21 32h6l-3 3.5z"/><path stroke="#fbfaf6" stroke-width="1.3" stroke-linecap="round" d="M17 34L8 32M17 37l-8 2M31 34l9-2M31 37l8 2"/>',
+    dibujo: CARA_DE_GATO,
   },
   8: {
     nombre: 'Araña',

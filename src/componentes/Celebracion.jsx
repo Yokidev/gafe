@@ -3,15 +3,14 @@ import {CELEBRACION, movimientoReducido} from '../ritmo.js';
 import {animarCelebracion, poseDe} from '../animaciones/celebracion.js';
 import {fanfarria} from '../sonido/fanfarria.js';
 import {sonarCortable} from '../sonido/motor.js';
-import {useJuego} from '../aplicacion/contexto.js';
+import {BotonesDelFinal} from './BotonesDelFinal.jsx';
 import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
 import {Corona} from './Icono.jsx';
 
 // Pantalla completa para quien reúne las siete cartas. Los botones aparecen al terminar la animación
 export function Celebracion({jugador, cartas}) {
-  const {empezarPartida, volverALaMesa} = useJuego();
-  const pantalla = useRef(null), revancha = useRef(null);
+  const pantalla = useRef(null);
   const [conBotones, setConBotones] = useState(movimientoReducido);
 
   useEffect(() => sonarCortable(fanfarria), []);
@@ -26,14 +25,6 @@ export function Celebracion({jugador, cartas}) {
     };
   }, []);
 
-  useEffect(() => {
-    if (!conBotones) return;
-    revancha.current.focus();
-    const alPulsarTecla = ev => { if (ev.key === 'Escape') volverALaMesa(); };
-    addEventListener('keydown', alPulsarTecla);
-    return () => removeEventListener('keydown', alPulsarTecla);
-  }, [conBotones, volverALaMesa]);
-
   return (
     <div id="gloria" role="dialog" aria-modal="true" aria-labelledby="gloria-nombre" ref={pantalla}>
       <div className="rayos"/>
@@ -46,10 +37,7 @@ export function Celebracion({jugador, cartas}) {
       <div className="siete" aria-hidden="true">
         {jugador.mano.map((valor, i) => <Carta key={valor} valor={valor} style={{transform: poseDe(i)}}/>)}
       </div>
-      <div className="botones" style={{visibility: conBotones ? undefined : 'hidden'}}>
-        <button id="gloria-revancha" className="fuerte" ref={revancha} onClick={empezarPartida}>Revancha</button>
-        <button id="gloria-mesa" onClick={volverALaMesa}>Ver la mesa</button>
-      </div>
+      <div className="botones">{conBotones && <BotonesDelFinal/>}</div>
       <div className="fogonazo"/>
     </div>
   );
