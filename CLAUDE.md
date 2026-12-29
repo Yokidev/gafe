@@ -52,7 +52,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Scoring.** `plantar()` adds the round's points to `total` right away. Specials can still hit a player who has stood, so `resolverEspecial()` subtracts their points, applies the effect and adds them back. Seven distinct numbers win immediately in `anadirNumero()`, on any path that adds a number.
 
-**Start.** Before a game, `Inicio` switches between `Portada` (what the game is), `Vitrina` (choose a deck) and `Recepcion` (seats and names); after a game it opens on `Recepcion`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
+**Start.** Before a game, `Inicio` switches between `Portada` (what the game is), `Vitrina` (choose a deck) and `Recepcion` (seats and names); the app always opens on `Portada`, and only "Cambiar jugadores" (`cambiandoJugadores` in the store) goes straight to `Recepcion`. `conTransicion()` animates the switch with the View Transitions API: elements travel between screens when they share a `view-transition-name` in `transicion.css`, and each name must be unique on a screen.
 
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 

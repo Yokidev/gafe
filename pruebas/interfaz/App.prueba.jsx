@@ -81,11 +81,14 @@ test.each(IDS_BARAJAS)('app: se juega con la baraja %s', id => {
   expect(document.querySelector('#efectos .carta').innerHTML).toBe(dibujada(8));
 });
 
-test('app: al cambiar de jugadores se va directo a la mesa', () => {
+test('app: al cambiar de jugadores se va directo a la mesa, pero al volver a abrir sale la portada', () => {
   abrir({jugadores: [{mano: [3]}, {}]});
   pulsar('Cambiar jugadores');
   pulsar(/^Pulsa otra vez/);
   expect(boton('Repartir cartas')).toBeTruthy();
+  cleanup();
+  abrir();
+  expect(boton('Comenzar a jugar')).toBeTruthy();
 });
 
 test('app: pedir carta la muestra y pasa el turno', () => {

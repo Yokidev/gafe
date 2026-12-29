@@ -16,7 +16,7 @@ import {Presidencia} from './componentes/Presidencia.jsx';
 import {Telon} from './componentes/Telon.jsx';
 
 export function App() {
-  const {partida, sucesos, elegida, montonAbierto, mirada, baraja, confirmando, reparto, cambiandoRonda, telon, burla, celebracion, foco, subida} = useEstado();
+  const {partida, sucesos, elegida, montonAbierto, mirada, baraja, cambiandoJugadores, confirmando, reparto, cambiandoRonda, telon, burla, celebracion, foco, subida} = useEstado();
   const enConfiguracion = partida.fase === FASES.CONFIGURACION;
   const actual = partida.fase === FASES.JUGANDO ? jugadorActual(partida) : null;
   const cabeza = lideres(partida);
@@ -29,7 +29,7 @@ export function App() {
     <BarajaContext value={baraja}>
       <TramaDorso/>
       {!enConfiguracion && <Cabecera ronda={partida.ronda}/>}
-      {enConfiguracion ? <Inicio nombres={partida.nombres} yaHanJugado={partida.jugadores.length > 0}/> : (
+      {enConfiguracion ? <Inicio nombres={partida.nombres} cambiandoJugadores={cambiandoJugadores}/> : (
         <main id="mesa">
           <Presidencia mazo={partida.mazo} aviso={avisoDe(partida, {elegida, montonAbierto, mirada})}/>
           <Jugadores key={reparto} partida={partida} actual={actual} cabeza={cabeza} repartos={sucesos.repartos} mirada={mirada}/>

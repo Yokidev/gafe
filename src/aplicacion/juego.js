@@ -23,6 +23,7 @@ export function crearJuego() {
     sucesos: crearSucesos(),   // lo que acaba de pasar: un objeto nuevo en cada jugada
     ...NADA_A_MEDIAS,
     baraja: cargarBaraja(),    // con qué dibujos se ven los números
+    cambiandoJugadores: false, // si se ha dejado la mesa para sentar a otros
     confirmando: null,         // botón que espera una segunda pulsación: reiniciar | reset
     reparto: 0,                // cuántas veces se ha repartido, para estrenar los paneles en cada ronda
     cambiandoRonda: false,
@@ -205,7 +206,7 @@ export function crearJuego() {
   function cambiarJugadores() {
     if (!enFase(FASES.FINAL) && !confirmado('reset')) return;
     clearTimeout(relojRonda);
-    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {confirmando: null, cambiandoRonda: false, subida: {}});
+    aplicar(partida => { partida.fase = FASES.CONFIGURACION; }, {cambiandoJugadores: true, confirmando: null, cambiandoRonda: false, subida: {}});
   }
 
   // La primera pulsación solo pide confirmación

@@ -7,9 +7,9 @@ import {Recepcion} from './Recepcion.jsx';
 import {Vitrina} from './Vitrina.jsx';
 
 // Antes de jugar: la portada explica el juego y da paso a la vitrina de barajas y a la mesa donde se sientan los jugadores.
-// Quien vuelve de una partida ya conoce la portada y va directo a la mesa
-export function Inicio({nombres, yaHanJugado}) {
-  const [pantalla, setPantalla] = useState(yaHanJugado ? 'recepcion' : 'portada');
+// La aplicación siempre se abre en la portada; solo quien deja una partida para cambiar jugadores va directo a la mesa
+export function Inicio({nombres, cambiandoJugadores}) {
+  const [pantalla, setPantalla] = useState(cambiandoJugadores ? 'recepcion' : 'portada');
   const titulo = useRef(null), haCambiado = useRef(false);
 
   // el botón pulsado desaparece: el foco pasa al título de la pantalla nueva
