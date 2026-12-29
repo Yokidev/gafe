@@ -2,6 +2,8 @@
 
 Un juego de cartas de tentar a la suerte, parecido a Flip 7, para 1 a 6 jugadores: por turnos en el mismo dispositivo, o en línea, cada uno con el suyo. Pides cartas para sumar puntos y te plantas antes de que salga un número que ya tienes. Si repites, pierdes todo lo de la ronda.
 
+**[Jugar a Gafe](https://gafe.yokidev.workers.dev)**, en el navegador y sin instalar nada.
+
 ![Portada de Gafe, con el crupier y las tres jugadas básicas: pide, plántate y no repitas](capturas/portada.png)
 
 - [Empezar a jugar](#empezar-a-jugar)
@@ -15,7 +17,7 @@ Un juego de cartas de tentar a la suerte, parecido a Flip 7, para 1 a 6 jugadore
 
 ## Empezar a jugar
 
-Necesitas [Node.js](https://nodejs.org) 22.22.2 o posterior.
+Puedes jugar directamente en [gafe.yokidev.workers.dev](https://gafe.yokidev.workers.dev). Para tenerlo en tu ordenador necesitas [Node.js](https://nodejs.org) 22.22.2 o posterior.
 
 **En Windows**, haz doble clic en `iniciar.cmd`. La primera vez instala lo necesario y después abre el juego en el navegador. Para apagarlo, cierra la ventana negra.
 
@@ -133,7 +135,7 @@ Descarte, Robo, Carta forzada, Mitad y Cambiazo también valen contra quien ya s
 
 ## Jugar en línea
 
-Pueden jugar de 2 a 6 personas, sin crear cuentas. Para jugar desde casas distintas, el juego tiene que estar [publicado en internet](#publicarlo-en-internet).
+Pueden jugar de 2 a 6 personas, sin crear cuentas, en [gafe.yokidev.workers.dev](https://gafe.yokidev.workers.dev).
 
 1. Una persona pulsa **Multijugador en línea**, escribe su nombre y pulsa **Crear sala**.
 2. Comparte el código de cinco letras y números o el enlace, con **Invitar** o **Copiar enlace**.
