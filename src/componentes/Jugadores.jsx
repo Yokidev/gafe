@@ -4,13 +4,13 @@ import {efectosVisibles, puntosDeRonda} from '../nucleo/jugador.js';
 import {EFECTOS_ACTIVOS, textoEstado} from '../textos.js';
 import {useJuego} from '../aplicacion/contexto.js';
 import {Carta} from './Carta.jsx';
-import {Corona, Icono} from './Icono.jsx';
+import {Corona, Icono, Trazo} from './Icono.jsx';
 
 const clases = (...nombres) => nombres.filter(Boolean).join(' ') || undefined;
 
 const MAX_POR_FILA = 4;
 
-export function Jugadores({partida, actual, cabeza, repartos, mirada}) {
+export function Jugadores({partida, actual, cabeza, repartos, mirada, sala}) {
   const {jugadores, defensa, fase} = partida;
   const columnas = jugadores.length > MAX_POR_FILA ? 3 : jugadores.length;
   const enCentro = indice => indice % columnas > 0 && indice % columnas < columnas - 1;
@@ -18,24 +18,26 @@ export function Jugadores({partida, actual, cabeza, repartos, mirada}) {
     <ul id="jugadores" style={{'--columnas': columnas}}>
       {jugadores.map((jugador, i) => (
         <Asiento key={i} indice={i} jugador={jugador} mirada={mirada?.jugador === i ? mirada.indice : null} fase={fase} tieneTurno={jugador === actual} vaGanando={cabeza.includes(jugador)} enCentro={enCentro(i)}
-          defiende={defensa?.indiceRival === i} recibeNumero={repartos.get(i) === false} recibeEspecial={repartos.get(i) === true}/>
+          defiende={defensa?.indiceRival === i} recibeNumero={repartos.get(i) === false} recibeEspecial={repartos.get(i) === true} sala={sala} asiento={sala?.asientos[i]}/>
       ))}
     </ul>
   );
 }
 
-function Asiento({indice, jugador, mirada, fase, tieneTurno, vaGanando, enCentro, defiende, recibeNumero, recibeEspecial}) {
+function Asiento({indice, jugador, mirada, fase, tieneTurno, vaGanando, enCentro, defiende, recibeNumero, recibeEspecial, sala, asiento}) {
   const efectos = efectosVisibles(jugador);
   const tiene = id => efectos.some(efecto => efecto.id === id);
+  const esTu = sala?.tu === indice, ausente = asiento && !asiento.conectado;
   const enJuego = jugador.estado === ESTADOS.JUEGA && fase === FASES.JUGANDO ? puntosDeRonda(jugador) : 0;
   return (
-    <li className={clases(jugador.estado, tieneTurno && 'activo', enCentro && 'centro', defiende && 'defiende', tiene('escudo') && 'escudado', tiene('siesta') && 'dormido')}>
+    <li className={clases(jugador.estado, tieneTurno && 'activo', enCentro && 'centro', defiende && 'defiende', tiene('escudo') && 'escudado', tiene('siesta') && 'dormido', ausente && 'ausente')}>
       <Guardadas indice={indice} jugador={jugador} mirada={mirada} recibe={recibeEspecial}/>
       <Mano jugador={jugador} recibe={recibeNumero}/>
       <div className="fx">{efectos.map(({id, de}, i) => <span key={i}><Icono id={id}/><b>{EFECTOS_ACTIVOS[id]}</b>{de && <small>por {de}</small>}</span>)}</div>
       <Tramos cartas={new Set(jugador.mano).size}/>
-      <h2 title={jugador.nombre}>{jugador.nombre}</h2>
-      <p className="est">{textoEstado(jugador, {fase, tieneTurno})}</p>
+      <h2 title={jugador.nombre} className={clases(esTu && 'tu')}><span>{jugador.nombre}</span>{esTu && <small> (tú)</small>}</h2>
+      {ausente && <p className="sin-conexion"><Trazo nombre="sinConexion"/>{asiento.fuera ? 'Ha salido' : 'Sin conexión'}</p>}
+      <p className="est">{textoEstado(jugador, {fase, tieneTurno, esAjeno: sala !== null && !esTu})}</p>
       <span className="total num" role="img" aria-label={`Total: ${jugador.total}${vaGanando ? ', va ganando' : ''}`}>{vaGanando && <Corona/>}{jugador.total}</span>
       <Barra total={jugador.total} enJuego={enJuego}/>
     </li>

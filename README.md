@@ -1,14 +1,16 @@
 # Gafe
 
-Un juego de cartas de tentar a la suerte, parecido a Flip 7, para 1 a 6 jugadores que se turnan en el mismo dispositivo. Pides cartas para sumar puntos y te plantas antes de que salga un número que ya tienes. Si repites, pierdes todo lo de la ronda.
+Un juego de cartas de tentar a la suerte, parecido a Flip 7, para 1 a 6 jugadores: por turnos en el mismo dispositivo, o en línea, cada uno con el suyo. Pides cartas para sumar puntos y te plantas antes de que salga un número que ya tienes. Si repites, pierdes todo lo de la ronda.
 
 ![Portada de Gafe, con el crupier y las tres jugadas básicas: pide, plántate y no repitas](capturas/portada.png)
 
 - [Empezar a jugar](#empezar-a-jugar)
 - [Cómo se juega](#cómo-se-juega)
 - [Cartas especiales](#cartas-especiales)
+- [Jugar en línea](#jugar-en-línea)
 - [Elegir baraja](#elegir-baraja)
 - [Preguntas frecuentes](#preguntas-frecuentes)
+- [Publicarlo en internet](#publicarlo-en-internet)
 - [Desarrollo](#desarrollo)
 
 ## Empezar a jugar
@@ -32,7 +34,11 @@ Abre la dirección que aparece en la terminal, normalmente `http://localhost:517
 
 ### 1. Sentad a los jugadores
 
-Pulsa **Comenzar a jugar**, escribe un nombre en cada asiento (hasta 20 letras) y añade los que falten con **Sentar a otro jugador**. Después, **Repartir cartas**: el crupier da una primera carta a cada uno.
+Pulsa **Comenzar a jugar** y elige **Local** para compartir un dispositivo, o **Multijugador en línea** para que [cada uno use el suyo](#jugar-en-línea).
+
+![La portada pregunta dónde jugáis: Local o Multijugador en línea](capturas/modos.png)
+
+En local, escribe un nombre en cada asiento (hasta 20 letras) y añade los que falten con **Sentar a otro jugador**. Después, **Repartir cartas**: el crupier da una primera carta a cada uno.
 
 ![Mesa con Ana, Luis y Marta sentados y tres asientos libres](capturas/jugadores.png)
 
@@ -125,6 +131,29 @@ Descarte, Robo, Carta forzada, Mitad y Cambiazo también valen contra quien ya s
 
 ![Ana quiere usar Mitad contra Luis, que puede protegerse o dejarla pasar](capturas/defensa.png)
 
+## Jugar en línea
+
+Pueden jugar de 2 a 6 personas, sin crear cuentas. Para jugar desde casas distintas, el juego tiene que estar [publicado en internet](#publicarlo-en-internet).
+
+1. Una persona pulsa **Multijugador en línea**, escribe su nombre y pulsa **Crear sala**.
+2. Comparte el código de cinco letras y números o el enlace, con **Invitar** o **Copiar enlace**.
+3. Los demás escriben su nombre y el código. Con el enlace, solo el nombre.
+4. Cuando estáis todos, quien creó la sala pulsa **Repartir cartas**. Desde ese momento ya no entra nadie más.
+
+![Sala de espera con el código, Ana, Luis y Marta sentados y tres asientos libres](capturas/sala.png)
+
+Las reglas son las mismas. Las fichas para jugar solo le salen a quien tiene el turno; los demás ven a quién se espera y cuánto le queda:
+
+![La mesa vista por Luis: a Ana le quedan 41 segundos](capturas/en-linea.png)
+
+- **Cada turno dura 45 segundos.** Si se acaban, te plantas automáticamente, o pides carta si aún no tienes números. Si te estaban atacando y tienes un Escudo, se gasta para protegerte.
+- **Si se te corta la conexión o cierras la página**, vuelve a abrir el enlace en el mismo navegador y recuperas tu asiento. Mientras tanto, tus turnos se resuelven solos.
+- **Lo que descubre Vidente solo lo ve quien la usa.**
+- **La baraja y el sonido los elige cada uno** para su pantalla.
+- **La revancha la da quien creó la sala.** Si se va, pasa a hacerlo el siguiente.
+
+La sala se borra tras 24 horas sin actividad.
+
 ## Elegir baraja
 
 En la portada, pulsa **Baraja** y toca un nombre para ver sus diez cartas. El botón de abajo te devuelve a la portada con la baraja elegida.
@@ -141,15 +170,15 @@ En la portada, pulsa **Baraja** y toca un nombre para ver sus diez cartas. El bo
 | Supersticiones | Un amuleto o un mal presagio en cada carta |
 | Clásica | Solo el número, en rojo o negro |
 
-Las reglas no cambian: solo el dibujo de los números. Toda la mesa juega con la misma baraja, y el navegador la recuerda para las siguientes partidas.
+Las reglas no cambian: solo el dibujo de los números. En local, toda la mesa juega con la misma baraja; en línea, cada uno ve la suya. El navegador la recuerda para las siguientes partidas.
 
 ## Preguntas frecuentes
 
-**¿Se puede jugar solo?** Sí. Intentas llegar a 200 en las menos rondas posibles, y la baraja solo incluye las especiales que no necesitan un rival.
+**¿Se puede jugar solo?** Sí, en local. Intentas llegar a 200 en las menos rondas posibles, y la baraja solo incluye las especiales que no necesitan un rival.
 
-**¿Se guarda la partida?** Sí, en el navegador. Puedes cerrar la página y seguir después en ese mismo navegador.
+**¿Se guarda la partida?** Sí, en el navegador. Puedes cerrar la página y seguir después en ese mismo navegador. Jugar en línea no borra la partida local que tengas a medias.
 
-**¿Cómo quito el sonido, reinicio, cambio de jugadores o salgo?** Con el botón **Opciones**, arriba a la derecha. Reiniciar, cambiar de jugadores y salir pierden la partida en curso, así que antes piden confirmación. Salir vuelve a la portada y conserva los nombres para la siguiente.
+**¿Cómo quito el sonido, reinicio, cambio de jugadores o salgo?** Con el botón **Opciones**, arriba a la derecha. Reiniciar, cambiar de jugadores y salir pierden la partida en curso, así que antes piden confirmación. Salir vuelve a la portada y conserva los nombres para la siguiente. En línea solo están el sonido y salir, y los demás siguen sin ti.
 
 ![Burbuja de opciones: sonido, cambiar jugadores, reiniciar partida y salir de la partida](capturas/opciones.png)
 
@@ -159,31 +188,44 @@ Las reglas no cambian: solo el dibujo de los números. Toda la mesa juega con la
 
 <img src="capturas/movil.png" alt="La mesa en la pantalla de un móvil" width="280">
 
+## Publicarlo en internet
+
+Con `npm run dev` las salas funcionan solo en tu ordenador. Para jugar con otras personas hay que publicar el juego en [Cloudflare](https://www.cloudflare.com), que aloja la web y las salas. Basta con el plan gratuito.
+
+1. Crea una cuenta en Cloudflare.
+2. Desde la carpeta del proyecto, inicia sesión con `npx cf auth login`. Se abre el navegador para que des permiso.
+3. Publica con `npm run deploy`. Al terminar muestra la dirección del juego.
+
+Cualquiera que conozca la dirección podrá abrirla. Para actualizar el juego, repite el tercer paso.
+
+El plan gratuito tiene un límite diario de uso. Si se supera, el modo en línea deja de funcionar hasta el día siguiente.
+
 ## Desarrollo
 
-Está hecho con React 19 y Vite, en JavaScript y sin servidor propio. Lo único que carga de internet son las tipografías de Google Fonts.
+Está hecho con React 19 y Vite, en JavaScript. El modo local no necesita servidor; las salas en línea funcionan sobre Cloudflare Workers y Durable Objects, y aplican las mismas reglas que el modo local. Lo único que carga de internet son las tipografías de Google Fonts.
 
 | Comando | Para qué sirve |
 | --- | --- |
-| `npm run dev` | Servidor de desarrollo |
+| `npm run dev` | Servidor de desarrollo, con las salas en línea |
 | `npm test` | Todas las pruebas, una vez |
 | `npm run test:watch` | Pruebas que se repiten al guardar |
 | `npm run lint` | Revisión del código con ESLint |
-| `npm run build` | Versión para publicar, en `dist/` |
-| `npm run preview` | Ver en local la versión de `dist/` |
-
-El contenido de `dist/` se puede subir a cualquier carpeta de un servidor web estático.
+| `npm run build` | Versión para publicar, en `.cloudflare/output/` |
+| `npm run preview` | Ver en local la versión para publicar |
+| `npm run deploy` | Publicar en Cloudflare |
 
 ```text
 src/
 ├── nucleo/        reglas del juego, sin interfaz
 ├── barajas/       dibujo de los números en cada baraja
-├── aplicacion/    estado de la partida, turnos y guardado
+├── aplicacion/    estado de la partida, local o en línea, y guardado
 ├── componentes/   pantallas y piezas de React
 ├── animaciones/   movimiento de cartas y efectos
 ├── sonido/        sonidos generados con Web Audio
+├── red/           conexión y mensajes con las salas en línea
 └── estilos/       un archivo CSS por componente
-pruebas/           pruebas de las reglas y de la interfaz
+servidor/          salas del modo en línea
+pruebas/           pruebas de las reglas, las salas y la interfaz
 capturas/          imágenes de este documento
 ```
 

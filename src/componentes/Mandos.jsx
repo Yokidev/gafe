@@ -4,6 +4,8 @@ import {ESPECIALES, OBJETIVOS} from '../nucleo/especiales.js';
 import {objetivosDe} from '../nucleo/efectos.js';
 import {puntosDeRonda} from '../nucleo/jugador.js';
 import {useJuego} from '../aplicacion/contexto.js';
+import {nombreDe, textoRevanchaAjena} from '../textos.js';
+import {CuentaAtras} from './CuentaAtras.jsx';
 import {Ficha} from './Ficha.jsx';
 import {Aspa, Icono} from './Icono.jsx';
 
@@ -12,8 +14,9 @@ function medirFichas(seccion) {
   document.documentElement.style.setProperty('--alto-fichas', `${seccion.offsetHeight}px`);
 }
 
-// Lo que puede hacer ahora quien tiene el turno, en fichas sobre el borde de la mesa
-export function Mandos({partida, actual, elegida, montonAbierto, foco}) {
+// Lo que puede hacer ahora quien tiene el turno, en fichas sobre el borde de la mesa. En una sala, si no le toca a quien
+// mira, en su lugar se ve a quién se espera
+export function Mandos({partida, actual, elegida, montonAbierto, foco, sala, leToca}) {
   const seccion = useRef(null);
 
   // las fichas cambian con casi cada jugada, así que se miden siempre
@@ -25,15 +28,33 @@ export function Mandos({partida, actual, elegida, montonAbierto, foco}) {
     return () => removeEventListener('resize', alCambiarTamano);
   }, []);
 
-  // el primer botón de las acciones es siempre el principal
+  // el primer botón de las acciones es siempre el principal. En línea el turno llega solo, y no debe cerrar las opciones
   useEffect(() => {
-    if (foco) seccion.current.querySelector('#acciones button').focus({preventScroll: true});
+    if (foco && !document.querySelector('#opciones .burbuja')) seccion.current.querySelector('#acciones button')?.focus({preventScroll: true});
   }, [foco]);
 
   return (
     <section id="mandos" aria-label="Turno" ref={seccion}>
-      <Opciones partida={partida} actual={actual} idElegida={actual?.especiales[elegida]} montonAbierto={montonAbierto}/>
+      {sala && leToca !== sala.tu ? <Espera partida={partida} leToca={leToca} sala={sala}/> : (
+        <>
+          {sala?.vence && <p className="te-quedan">Te quedan <b><CuentaAtras vence={sala.vence}/></b> segundos</p>}
+          <Opciones partida={partida} actual={actual} idElegida={actual?.especiales[elegida]} montonAbierto={montonAbierto}/>
+        </>
+      )}
     </section>
+  );
+}
+
+function Espera({partida, leToca, sala}) {
+  if (partida.fase === FASES.FINAL) {
+    return sala.tu === sala.anfitrion ? <EntreRondas fase={partida.fase}/> : <p className="se-espera">{textoRevanchaAjena(sala)}</p>;
+  }
+  if (leToca < 0) return <p className="se-espera">Ahora se reparte otra ronda</p>;
+  return (
+    <div className="ficha oscura grande cuenta">
+      <span className="disco">{sala.vence ? <><b><CuentaAtras vence={sala.vence}/></b><small>segundos</small></> : '…'}</span>
+      <span className="pie">{partida.defensa ? 'Decide' : 'Le toca a'} {nombreDe(partida, leToca)}</span>
+    </div>
   );
 }
 

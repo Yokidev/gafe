@@ -31,6 +31,7 @@ test('doble: multiplica los puntos al plantarse', () => {
 test('vidente: anuncia la próxima carta sin sacarla', () => {
   const partida = partidaCon({jugadores: [{especiales: ['vidente']}], mazo: [9, 1]});
   expect(usarEspecial(partida, 0, 0).efecto.valor).toEqual(9);
+  expect([partida.mensaje, partida.revelacion]).toEqual(['J1 usa Vidente.', ' La próxima carta es un 9.']);
   expect(partida.mazo.length).toEqual(2);
 });
 

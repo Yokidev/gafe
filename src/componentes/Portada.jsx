@@ -1,3 +1,4 @@
+import {useEffect, useRef, useState} from 'react';
 import {CARTAS_EN_TOTAL} from '../nucleo/baraja.js';
 import {PUNTOS_META} from '../nucleo/reglas.js';
 import {BARAJAS} from '../barajas/catalogo.js';
@@ -5,6 +6,7 @@ import {useBaraja} from '../aplicacion/contexto.js';
 import {NOMBRE_JUEGO} from '../textos.js';
 import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
+import {Trazo} from './Icono.jsx';
 
 const JUGADAS = [
   {
@@ -30,7 +32,8 @@ const JUGADAS = [
 const DE_MUESTRA = [4, 6, 9];
 
 // Explica el juego con tres manos de ejemplo, dibujadas con la baraja elegida
-export function Portada({titulo, alComenzar, alCambiarBaraja}) {
+export function Portada({titulo, alJugarAqui, alJugarEnLinea, alCambiarBaraja}) {
+  const [desplegada, setDesplegada] = useState(false);
   const {nombre} = BARAJAS[useBaraja()];
   return (
     <main id="portada">
@@ -44,12 +47,32 @@ export function Portada({titulo, alComenzar, alCambiarBaraja}) {
       <ol id="jugadas">
         {JUGADAS.map(jugada => <Jugada key={jugada.titulo} {...jugada}/>)}
       </ol>
-      <button id="cambiar-baraja" onClick={alCambiarBaraja}>
-        <span className="mano" aria-hidden="true">{DE_MUESTRA.map(valor => <Carta key={valor} valor={valor}/>)}</span>
-        <span>Baraja: {nombre}</span> <u>Cambiar</u>
-      </button>
-      <button id="comenzar" className="fuerte" onClick={alComenzar}>Comenzar a jugar</button>
+      {desplegada ? <Modos alJugarAqui={alJugarAqui} alJugarEnLinea={alJugarEnLinea} alPlegar={() => setDesplegada(false)}/> : (
+        <>
+          <button id="cambiar-baraja" onClick={alCambiarBaraja}>
+            <span className="mano" aria-hidden="true">{DE_MUESTRA.map(valor => <Carta key={valor} valor={valor}/>)}</span>
+            <span>Baraja: {nombre}</span> <u>Cambiar</u>
+          </button>
+          <button id="comenzar" className="fuerte" onClick={() => setDesplegada(true)}>Comenzar a jugar</button>
+        </>
+      )}
     </main>
+  );
+}
+
+// En lo que se despliega "Comenzar a jugar"
+function Modos({alJugarAqui, alJugarEnLinea, alPlegar}) {
+  const primero = useRef(null);
+
+  useEffect(() => primero.current.focus({preventScroll: true}), []);
+
+  return (
+    <section id="modos" aria-labelledby="donde" onKeyDown={ev => { if (ev.key === 'Escape') alPlegar(); }}>
+      <h2 id="donde">¿Dónde jugáis?</h2>
+      <button className="fuerte" ref={primero} onClick={alJugarAqui}><Trazo nombre="local"/><span>Local <small>Todos en este dispositivo</small></span></button>
+      <button onClick={alJugarEnLinea}><Trazo nombre="enLinea"/><span>Multijugador en línea <small>Cada uno con el suyo</small></span></button>
+      <button className="enlace" onClick={alPlegar}>Volver</button>
+    </section>
   );
 }
 

@@ -4,6 +4,7 @@ import {restaurarPartida} from '../nucleo/migracion.js';
 // el nombre antiguo del juego: cambiarlo perdería las partidas guardadas
 const CLAVE = 'sin-repetir-multi';
 const CLAVE_BARAJA = 'gafe-baraja';
+const CLAVE_ASIENTO = 'gafe-asiento';
 
 export function guardarPartida(partida) {
   try {
@@ -32,5 +33,20 @@ export function cargarBaraja() {
     return Object.hasOwn(BARAJAS, baraja) ? baraja : BARAJA_INICIAL;
   } catch {
     return BARAJA_INICIAL;
+  }
+}
+
+// El último asiento en línea: {codigo, nombre, ficha}. Al salir de la sala solo se recuerda el nombre
+export function guardarAsiento(asiento) {
+  try {
+    localStorage.setItem(CLAVE_ASIENTO, JSON.stringify(asiento));
+  } catch {}
+}
+
+export function cargarAsiento() {
+  try {
+    return JSON.parse(localStorage.getItem(CLAVE_ASIENTO)) ?? {};
+  } catch {
+    return {};
   }
 }

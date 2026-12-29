@@ -1,17 +1,10 @@
 import {StrictMode} from 'react';
 import {createRoot} from 'react-dom/client';
-import {App} from './App.jsx';
-import {JuegoContext} from './aplicacion/contexto.js';
-import {crearJuego} from './aplicacion/juego.js';
+import {Raiz} from './Raiz.jsx';
+import {crearModos} from './aplicacion/modos.js';
 import './estilos/principal.css';
 
-const juego = crearJuego();
-juego.iniciar();
+const modos = crearModos();
+modos.iniciar();
 
-createRoot(document.getElementById('raiz')).render(
-  <StrictMode>
-    <JuegoContext value={juego}>
-      <App/>
-    </JuegoContext>
-  </StrictMode>,
-);
+createRoot(document.getElementById('raiz')).render(<StrictMode><Raiz modos={modos}/></StrictMode>);

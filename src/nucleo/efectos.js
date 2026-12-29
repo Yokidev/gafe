@@ -26,7 +26,7 @@ const EFECTOS = {
       const carta = proximaCarta(partida.mazo);
       const descripcion = esEspecial(carta) ? `la especial ${ESPECIALES[carta].nombre}` : `un ${carta}`;
       sucesos.efecto.valor = carta;
-      partida.mensaje += ` La próxima carta es ${descripcion}.`;
+      partida.revelacion = ` La próxima carta es ${descripcion}.`;
     },
   },
   segura: {

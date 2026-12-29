@@ -15,7 +15,7 @@ const TITULAR_LARGO = 34;
 const alAcabar = fichas => fichas * PODIO.entreFichas + PODIO.caida;
 
 // Final de una partida ganada por puntos: una torre de fichas por jugador, y el gato para quien queda último
-export function Podio({partida: {jugadores, ronda, mazo}}) {
+export function Podio({partida: {jugadores, ronda, mazo}, sala}) {
   const puestos = clasificar(jugadores), {titular, detalle} = textoPodio(puestos, ronda);
   const zona = useRef(null);
   const [tamano, setTamano] = useState(null);
@@ -39,7 +39,7 @@ export function Podio({partida: {jugadores, ronda, mazo}}) {
         <Confeti cuantos={60} desde={fin}/>
         {tamano && <Torres puestos={puestos} medidas={medirTorres(puestos, tamano)} fin={fin}/>}
       </div>
-      <div className="botones"><BotonesDelFinal conCambio/></div>
+      <div className="botones"><BotonesDelFinal conCambio sala={sala}/></div>
     </div>
   );
 }

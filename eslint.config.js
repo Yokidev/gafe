@@ -13,8 +13,20 @@ const soloReglas = {
   },
 };
 
+// Las salas usan las reglas y el protocolo, pero no saben nada de la interfaz. sala.js, además, no conoce Cloudflare ni la hora
+const soloServidor = {
+  files: ['servidor/**'],
+  languageOptions: {globals: globals.serviceworker},
+  rules: {'no-restricted-imports': ['error', {patterns: ['react*', '**/componentes/**', '**/aplicacion/**', '**/animaciones/**', '**/sonido/**']}]},
+};
+const salaPura = {
+  files: ['servidor/sala.js'],
+  languageOptions: {globals: globals['shared-node-browser']},
+  rules: {'no-restricted-globals': ['error', 'setTimeout', 'setInterval', 'console', 'fetch', 'Date', 'crypto']},
+};
+
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', '.wrangler', '.cloudflare']),
   js.configs.recommended,
   hooks.configs.flat.recommended,
   {
@@ -22,5 +34,9 @@ export default defineConfig([
     rules: {'no-empty': ['error', {allowEmptyCatch: true}]},
   },
   {files: ['src/!(nucleo)/**', 'src/*', 'pruebas/**'], languageOptions: {globals: globals.browser}},
+  {files: ['*.config.js'], languageOptions: {globals: globals.node}},
   soloReglas,
+  soloServidor,
+  salaPura,
+  {files: ['servidor/SalaDurable.js'], languageOptions: {globals: {WebSocketPair: 'readonly', WebSocketRequestResponsePair: 'readonly'}}},
 ]);

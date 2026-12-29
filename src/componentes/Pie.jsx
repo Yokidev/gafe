@@ -1,11 +1,11 @@
-import {FASES, VALORES} from '../nucleo/reglas.js';
+import {VALORES} from '../nucleo/reglas.js';
 import {ESPECIALES, IDS_ESPECIALES} from '../nucleo/especiales.js';
 import {useJuego} from '../aplicacion/contexto.js';
 import {Icono, Trazo} from './Icono.jsx';
 
-export function Pie({partida, actual}) {
+export function Pie({partida, actual, enConfiguracion}) {
   const juego = useJuego();
-  const {fase, mazo, mudo} = partida, enConfiguracion = fase === FASES.CONFIGURACION;
+  const {mazo, mudo} = partida;
   return (
     <footer>
       <Baraja mazo={enConfiguracion ? null : mazo} mano={actual?.mano ?? []}/>

@@ -78,6 +78,7 @@ const ANIMACIONES = {
   vidente({baraja, dibujo, valor}) {   // el ojo se abre y la próxima carta asoma del mazo
     const [mx, my] = puntoDelMazo();
     mover(dibujo, [{transform: 'scaleY(.05)'}, {transform: 'none', offset: .3}, {transform: 'translateX(-9px)', offset: .5}, {transform: 'translateX(9px)', offset: .75}, {transform: 'none'}], 1500, 250);
+    if (valor === undefined) return;   // en línea, solo la ve quien usa la carta
     mover(ponerNaipe(baraja, valor, mx + 50, my - 40), [{transform: 'translate(-60px,20px) scale(0,1)'}, {transform: 'translate(0,0) scale(1.25)', offset: .2}, {transform: 'translate(0,0) scale(1.25)', offset: .85}, {transform: 'translate(-60px,20px) scale(0,1)'}], 1900, 350);
   },
   segura({dibujo, panel}) {   // sello de aprobado y onda verde

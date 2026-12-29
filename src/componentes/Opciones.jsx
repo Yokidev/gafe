@@ -9,7 +9,7 @@ const MENU = 'menu';
 
 // Lo que no es jugar: sonido, jugadores, reiniciar y salir. Lo que hace perder la partida se confirma en la misma burbuja,
 // así que "vista" es CERRADA, MENU o la acción de juego.js que espera confirmación
-export function Opciones({partida}) {
+export function Opciones({partida, enLinea}) {
   const juego = useJuego();
   const [vista, setVista] = useState(CERRADA);
   const zona = useRef(null), boton = useRef(null);
@@ -49,12 +49,12 @@ export function Opciones({partida}) {
         <div className="burbuja menu">
           <button role="switch" aria-checked={!partida.mudo} onClick={juego.alternarSonido}><Trazo nombre={partida.mudo ? 'mudo' : 'sonido'}/>Sonido<i/></button>
           <hr/>
-          <button onClick={() => pedir('cambiarJugadores')}><Trazo nombre="jugadores"/>Cambiar jugadores</button>
-          {!enFinal && <button onClick={() => pedir('reiniciar')}><Trazo nombre="reiniciar"/>Reiniciar partida</button>}
+          {!enLinea && <button onClick={() => pedir('cambiarJugadores')}><Trazo nombre="jugadores"/>Cambiar jugadores</button>}
+          {!enLinea && !enFinal && <button onClick={() => pedir('reiniciar')}><Trazo nombre="reiniciar"/>Reiniciar partida</button>}
           <button onClick={() => pedir('salir')}><Trazo nombre="salir"/>Salir de la partida</button>
         </div>
       )}
-      {abierta && vista !== MENU && <Confirmacion {...textoConfirmacion(vista, partida)} alAceptar={() => hacer(vista)} alCancelar={volver}/>}
+      {abierta && vista !== MENU && <Confirmacion {...textoConfirmacion(vista, partida, enLinea)} alAceptar={() => hacer(vista)} alCancelar={volver}/>}
     </div>
   );
 }

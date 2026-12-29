@@ -5,6 +5,10 @@ export const VER_RESULTADO = 1800;         // de fin de ronda al cambio automát
 export const ESPERA_EFECTO = 650;          // lo que espera la carta a que se vea la especial
 export const VUELO_CARTA = 500;
 
+// En línea: lo que hay para jugar, y lo que se ve cada jugada si llegan varias seguidas
+export const PLAZO_TURNO = 45_000;
+export const ENTRE_JUGADAS = 700;
+
 // Al repetir: las dos cartas chocan "impacto" ms después de aparecer la pantalla, y entonces suena el golpe
 export const BURLA = {aparece: 550, impacto: 270, dura: 3950, reintento: 900};
 

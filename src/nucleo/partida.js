@@ -20,12 +20,24 @@ export function crearPartida() {
     ronda: 1,
     turno: 0,
     mensaje: '',
+    revelacion: '',  // lo que Vidente enseña a quien tiene el turno; el resto del mensaje es para todos
     defensa: null,   // {indiceCarta, indiceRival} mientras un rival decide si gasta su Escudo
     mudo: false,
   };
 }
 
 export const jugadorActual = partida => partida.jugadores[partida.turno];
+
+// Índice de quien tiene que hacer algo ahora: quien tiene el turno o quien puede gastar su Escudo. -1 si nadie
+export function aQuienLeToca({fase, defensa, turno}) {
+  if (fase !== FASES.JUGANDO) return -1;
+  return defensa ? defensa.indiceRival : turno;
+}
+
+// Cada jugada empieza un mensaje nuevo; lo que ocurra después se le añade
+function anunciar(partida, mensaje) {
+  Object.assign(partida, {mensaje, revelacion: ''});
+}
 
 export function empezarPartida(partida) {
   partida.jugadores = partida.nombres.map((nombre, i) => crearJugador(nombre.trim() || `Jugador ${i + 1}`));
@@ -46,13 +58,13 @@ export function iniciarRonda(partida) {
   });
   // primera carta para todos, empezando por quien abre la ronda
   jugadores.forEach((_, i) => recibirCarta(partida, sucesos, jugadores[(partida.turno + i) % jugadores.length]));
-  partida.mensaje = 'Primera carta repartida.';
+  anunciar(partida, 'Primera carta repartida.');
   return sucesos;
 }
 
 export function pedirCarta(partida) {
   const sucesos = crearSucesos();
-  partida.mensaje = '';
+  anunciar(partida, '');
   recibirCarta(partida, sucesos, jugadorActual(partida));
   if (sucesos.repartos.get(partida.turno) === true) partida.mensaje += ' Termina su turno; podrá usarla en el próximo.';
   if (partida.fase !== FASES.FINAL) pasarTurno(partida);
@@ -63,7 +75,7 @@ export function plantarse(partida) {
   const sucesos = crearSucesos(), jugador = jugadorActual(partida);
   sucesos.plantado = partida.turno;
   plantar(jugador);
-  partida.mensaje = `${jugador.nombre} se planta con ${enPuntos(puntosDeRonda(jugador))}.`;
+  anunciar(partida, `${jugador.nombre} se planta con ${enPuntos(puntosDeRonda(jugador))}.`);
   pasarTurno(partida);
   return sucesos;
 }
@@ -104,7 +116,7 @@ function bloquearEspecial(partida, indiceCarta, indiceRival) {
   const [id] = yo.especiales.splice(indiceCarta, 1);
   if (tieneEfecto(rival, 'escudo')) gastarEfecto(rival, 'escudo');
   else quitarCarta(rival.especiales, 'escudo');
-  partida.mensaje = `${yo.nombre} usa ${ESPECIALES[id].nombre}, pero ${rival.nombre} se protege con su Escudo.`;
+  anunciar(partida, `${yo.nombre} usa ${ESPECIALES[id].nombre}, pero ${rival.nombre} se protege con su Escudo.`);
   sucesos.efecto = {id: 'escudo', autor: indiceRival, objetivo: indiceRival, ataque: id, atacante: partida.turno};
   return sucesos;
 }
@@ -112,7 +124,7 @@ function bloquearEspecial(partida, indiceCarta, indiceRival) {
 function resolverEspecial(partida, indiceCarta, indiceRival) {
   const sucesos = crearSucesos(), yo = jugadorActual(partida), rival = partida.jugadores[indiceRival];
   const [id] = yo.especiales.splice(indiceCarta, 1);
-  partida.mensaje = `${yo.nombre} usa ${ESPECIALES[id].nombre}${rival === yo ? '' : ` contra ${rival.nombre}`}.`;
+  anunciar(partida, `${yo.nombre} usa ${ESPECIALES[id].nombre}${rival === yo ? '' : ` contra ${rival.nombre}`}.`);
   sucesos.especialAplicada = true;
   sucesos.efecto = {id, autor: partida.turno, objetivo: indiceRival};
   // los puntos de quien ya se plantó se vuelven a contar tras el efecto

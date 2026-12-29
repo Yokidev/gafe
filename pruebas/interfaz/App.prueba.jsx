@@ -2,9 +2,8 @@
 import {StrictMode} from 'react';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {afterEach, beforeEach, expect, test, vi} from 'vitest';
-import {App} from '../../src/App.jsx';
-import {JuegoContext} from '../../src/aplicacion/contexto.js';
-import {crearJuego} from '../../src/aplicacion/juego.js';
+import {Raiz} from '../../src/Raiz.jsx';
+import {crearModos} from '../../src/aplicacion/modos.js';
 import {IDS_BARAJAS, dibujarCarta} from '../../src/barajas/catalogo.js';
 import {IDS_ESPECIALES} from '../../src/nucleo/especiales.js';
 import {CELEBRACION, VER_RESULTADO} from '../../src/ritmo.js';
@@ -13,9 +12,9 @@ import {guardar, simularNavegador} from './navegador.js';
 
 function abrir(situacion) {
   if (situacion) guardar(partidaCon(situacion));
-  const juego = crearJuego();
-  juego.iniciar();
-  render(<StrictMode><JuegoContext value={juego}><App/></JuegoContext></StrictMode>);
+  const modos = crearModos();
+  modos.iniciar();
+  render(<StrictMode><Raiz modos={modos}/></StrictMode>);
 }
 
 const boton = name => screen.getByRole('button', {name});
@@ -37,6 +36,8 @@ afterEach(() => {
 test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
   abrir();
   pulsar('Comenzar a jugar');
+  expect(document.activeElement).toBe(boton(/^Local/));
+  pulsar(/^Local/);
   fireEvent.click(screen.getAllByRole('button', {name: 'Sentar a otro jugador'})[0]);
   const nuevo = screen.getByLabelText('Jugador 3');
   expect(document.activeElement).toBe(nuevo);
@@ -50,6 +51,7 @@ test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
 test('app: la portada lleva a la mesa y se puede volver a ella', () => {
   abrir();
   pulsar('Comenzar a jugar');
+  pulsar(/^Local/);
   expect(document.activeElement).toBe(screen.getByRole('heading', {name: 'Gafe'}));
   expect(screen.getAllByRole('textbox')).toHaveLength(2);
   pulsar('Cómo se juega');

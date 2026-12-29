@@ -1,6 +1,7 @@
 export const PUNTOS_META = 200;
 export const CARTAS_PARA_GANAR = 7;
 export const MAX_JUGADORES = 6;
+export const MIN_EN_LINEA = 2;
 export const LARGO_NOMBRE = 20;   // cabe «María de los Ángeles», de los nombres de pila más largos en uso
 export const COPIAS_POR_ESPECIAL = 2;
 

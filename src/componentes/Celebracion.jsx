@@ -9,7 +9,7 @@ import {Crupier} from './Crupier.jsx';
 import {Corona} from './Icono.jsx';
 
 // Pantalla completa para quien reúne las siete cartas. Los botones aparecen al terminar la animación
-export function Celebracion({jugador, cartas}) {
+export function Celebracion({jugador, cartas, sala}) {
   const pantalla = useRef(null);
   const [conBotones, setConBotones] = useState(movimientoReducido);
 
@@ -37,7 +37,7 @@ export function Celebracion({jugador, cartas}) {
       <div className="siete" aria-hidden="true">
         {jugador.mano.map((valor, i) => <Carta key={valor} valor={valor} style={{transform: poseDe(i)}}/>)}
       </div>
-      <div className="botones">{conBotones && <BotonesDelFinal/>}</div>
+      <div className="botones">{conBotones && <BotonesDelFinal conCambio={sala !== null} sala={sala}/>}</div>
       <div className="fogonazo"/>
     </div>
   );

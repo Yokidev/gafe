@@ -1,13 +1,16 @@
 import {useEffect, useRef} from 'react';
 import {useJuego} from '../aplicacion/contexto.js';
+import {textoRevanchaAjena} from '../textos.js';
 
-// Lo que se puede hacer al acabar la partida. Al aparecer, el foco va a la revancha, y Escape vuelve a la mesa
-export function BotonesDelFinal({conCambio}) {
+// Lo que se puede hacer al acabar la partida. Al aparecer, el foco va al primer botón, y Escape vuelve a la mesa.
+// En una sala, la revancha y quién se sienta los decide quien reparte
+export function BotonesDelFinal({conCambio, sala}) {
+  const manda = !sala || sala.tu === sala.anfitrion;
   const {empezarPartida, cambiarJugadores, volverALaMesa} = useJuego();
-  const revancha = useRef(null);
+  const principal = useRef(null);
 
   useEffect(() => {
-    revancha.current.focus({preventScroll: true});
+    principal.current.focus({preventScroll: true});
     const alPulsarTecla = ev => { if (ev.key === 'Escape') volverALaMesa(); };
     addEventListener('keydown', alPulsarTecla);
     return () => removeEventListener('keydown', alPulsarTecla);
@@ -15,9 +18,10 @@ export function BotonesDelFinal({conCambio}) {
 
   return (
     <>
-      <button id="revancha" className="fuerte" ref={revancha} onClick={empezarPartida}>Revancha</button>{' '}
-      {conCambio && <button onClick={cambiarJugadores}>Cambiar jugadores</button>}{' '}
-      <button onClick={volverALaMesa}>Ver la mesa</button>
+      {manda && <button id="revancha" className="fuerte" ref={principal} onClick={empezarPartida}>Revancha</button>}{' '}
+      {manda && conCambio && <button onClick={cambiarJugadores}>{sala ? 'Volver a la sala' : 'Cambiar jugadores'}</button>}{' '}
+      {!manda && <p>{textoRevanchaAjena(sala)}</p>}
+      <button ref={manda ? undefined : principal} onClick={volverALaMesa}>Ver la mesa</button>
     </>
   );
 }
