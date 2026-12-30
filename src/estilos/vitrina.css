@@ -102,7 +102,7 @@
   align-items: center;
   gap: 14px;
   margin: 0 auto calc(16px - clamp(28px, 4.5vh, 44px));
-  padding: 6px 20px 6px 12px;
+  padding: 6px 12px;
   border-color: #b8954e;
   background: var(--asiento);
   font: 400 18px var(--texto);
@@ -118,7 +118,9 @@
   margin-left: -14px;
 }
 
-#cambiar-baraja u {
+#cambiar-baraja .cambiar {
+  padding: 5px 14px;
+  border: 1px solid #b8954e;
+  border-radius: 20px;
   color: var(--laton);
-  text-underline-offset: 4px;
 }

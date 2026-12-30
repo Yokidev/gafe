@@ -58,7 +58,7 @@ header {
   flex-wrap: wrap;
   align-items: center;
   gap: 2px 22px;
-  padding-block: 10px;
+  padding-block: 5px;
 }
 
 h1 {

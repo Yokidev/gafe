@@ -39,7 +39,7 @@ export function Podio({partida: {jugadores, ronda, mazo}, sala}) {
         <Confeti cuantos={60} desde={fin}/>
         {tamano && <Torres puestos={puestos} medidas={medirTorres(puestos, tamano)} fin={fin}/>}
       </div>
-      <div className="botones"><BotonesDelFinal conCambio sala={sala}/></div>
+      <div className="botones"><BotonesDelFinal sala={sala}/></div>
     </div>
   );
 }

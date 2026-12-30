@@ -78,6 +78,7 @@
   display: block;
   margin-top: 10px;
   font: 400 clamp(22px, 5vw, 42px)/1.1 var(--titular);
+  text-wrap: balance;
 }
 
 #gloria .siete {
@@ -94,6 +95,11 @@
 }
 
 #gloria .botones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   min-height: 64px;
   width: 100%;
 }

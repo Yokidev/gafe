@@ -71,7 +71,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Motion.** Every JS animation must check `movimientoReducido()`; the game has to work without animations.
 
-**Styles.** Global CSS. Colours and fonts are variables in `estilos/base.css`. The look is a casino table: `Presidencia` (dealer and message) sticks to the top, `Mandos` (casino chips, `Ficha`) floats over the bottom rim without a bar, `.velo` blurs the seats under the chips (inside `#mesa` so the rim stays sharp; its height comes from `--alto-fichas`, measured by `Mandos`), and each player is a seat. Hands overlap as much as the seat needs, computed in `cartas.css` from `--cartas`. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
+**Styles.** Global CSS. Colours and fonts are variables in `estilos/base.css`. The look is a casino table: `Presidencia` (dealer and message) sticks to the top, `Mandos` (casino chips, `Ficha`) floats over the bottom rim without a bar, `.velo` blurs the seats under the chips (inside `#mesa` so the rim stays sharp; its height comes from `--alto-fichas`, measured by `Mandos`), and each player is a seat. On a landscape phone `apaisado.css` turns `Mandos` into a column to the right of the table. Hands overlap as much as the seat needs, computed in `cartas.css` from `--cartas`. `estilos/principal.css` imports one file per component. Import order matters: some rules of equal specificity are resolved by position.
 
 ### Adding a special card
 

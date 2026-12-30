@@ -37,7 +37,7 @@ function Asiento({indice, jugador, mirada, fase, tieneTurno, vaGanando, enCentro
       <Tramos cartas={new Set(jugador.mano).size}/>
       <h2 title={jugador.nombre} className={clases(esTu && 'tu')}><span>{jugador.nombre}</span>{esTu && <small> (tú)</small>}</h2>
       {ausente && <p className="sin-conexion"><Trazo nombre="sinConexion"/>{asiento.fuera ? 'Ha salido' : 'Sin conexión'}</p>}
-      <p className="est">{textoEstado(jugador, {fase, tieneTurno, esAjeno: sala !== null && !esTu})}</p>
+      <p className="est">{textoEstado(jugador, fase)}</p>
       <span className="total num" role="img" aria-label={`Total: ${jugador.total}${vaGanando ? ', va ganando' : ''}`}>{vaGanando && <Corona/>}{jugador.total}</span>
       <Barra total={jugador.total} enJuego={enJuego}/>
     </li>

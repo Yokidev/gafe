@@ -2,6 +2,7 @@ import {useEffect, useRef, useState} from 'react';
 import {FASES} from '../nucleo/reglas.js';
 import {useJuego} from '../aplicacion/contexto.js';
 import {textoConfirmacion} from '../textos.js';
+import {Ficha} from './Ficha.jsx';
 import {Trazo} from './Icono.jsx';
 
 const CERRADA = null;
@@ -44,7 +45,7 @@ export function Opciones({partida, enLinea}) {
 
   return (
     <div id="opciones" ref={zona}>
-      <button className="pastilla" ref={boton} aria-expanded={abierta} onClick={() => setVista(abierta ? CERRADA : MENU)}><Trazo nombre="opciones"/>Opciones</button>
+      <Ficha tipo="menuda oscura" pie="Opciones" ref={boton} aria-expanded={abierta} onClick={() => setVista(abierta ? CERRADA : MENU)}><Trazo nombre="opciones"/></Ficha>
       {vista === MENU && (
         <div className="burbuja menu">
           <button role="switch" aria-checked={!partida.mudo} onClick={juego.alternarSonido}><Trazo nombre={partida.mudo ? 'mudo' : 'sonido'}/>Sonido<i/></button>

@@ -94,13 +94,13 @@ export function textoPodio(puestos, ronda) {
   };
 }
 
-export function textoEstado(jugador, {fase, tieneTurno, esAjeno}) {
+export function textoEstado(jugador, fase) {
   const puntos = puntosDeRonda(jugador);
-  if (jugador.estado === ESTADOS.PERDIDA) return 'Ha repetido: 0 puntos esta ronda';
+  if (jugador.estado === ESTADOS.PERDIDA) return 'Ha repetido: 0';
   if (jugador.estado === ESTADOS.PLANTADO) return `Se ha plantado: +${puntos}`;
   if (jugador.estado === ESTADOS.SIETE) return `Siete distintas: gana la partida (+${puntos})`;
   if (fase === FASES.FINAL) return 'La partida acaba sin sumar esta ronda';
-  return `${tieneTurno ? esAjeno ? 'Le toca. ' : 'Te toca. ' : ''}En juego: ${enPuntos(puntos)}`;
+  return `En juego: ${puntos}`;
 }
 
 export function textoClasificacion({jugadores}, cabeza) {
@@ -112,7 +112,7 @@ export function textoClasificacion({jugadores}, cabeza) {
 
 export function textoQuedan(mazo) {
   const especiales = mazo.filter(esEspecial).length;
-  return `${mazo.length === 1 ? 'Queda 1 carta' : `Quedan ${mazo.length} cartas`}, ${especiales} de ellas ${especiales === 1 ? 'especial' : 'especiales'}`;
+  return `${mazo.length === 1 ? 'Queda 1 carta' : `Quedan ${mazo.length} cartas`}, ${especiales || 'ninguna'} ${especiales > 1 ? 'especiales' : 'especial'}`;
 }
 
 // Partidas en línea

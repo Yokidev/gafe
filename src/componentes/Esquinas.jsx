@@ -9,7 +9,7 @@ export function Esquinas({mudo, salida, alSalir}) {
   return (
     <div className="esquinas">
       {salida && <FichaDeVolver onClick={alSalir}>{salida}</FichaDeVolver>}
-      <Ficha tipo={mudo ? 'menuda oscura sonido' : 'menuda oro sonido'} type="button" role="switch" aria-checked={!mudo} aria-label="Sonido" onClick={alternarSonido}><Trazo nombre={mudo ? 'mudo' : 'sonido'}/></Ficha>
+      <Ficha tipo={mudo ? 'menuda oscura sonido' : 'menuda oscura sonido suena'} type="button" role="switch" aria-checked={!mudo} aria-label="Sonido" onClick={alternarSonido}><Trazo nombre={mudo ? 'mudo' : 'sonido'}/></Ficha>
     </div>
   );
 }

@@ -1,0 +1,185 @@
+/* Móvil en horizontal: sin alto para que las fichas floten sobre la mesa, van en una columna a su derecha */
+@media(max-height:500px) and (orientation:landscape) {
+  #mesa:has(~ #mandos) {
+    width: calc(100% - 134px - clamp(8px, 2vw, 24px));
+    margin-right: 134px;
+    padding: 0 20px 20px;
+    border-radius: 28px;
+  }
+
+  #mandos {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    bottom: 8px;
+    width: 134px;
+    margin: 0;
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  #mandos ~ footer {
+    padding-right: 150px;
+  }
+
+  .velo {
+    display: none;
+  }
+
+  #presidencia {
+    margin: 12px 0 4px;
+    padding: 0 0 4px;
+  }
+
+  #presidencia .crupier {
+    width: 64px;
+  }
+
+  #aviso {
+    min-height: 0;
+  }
+
+  #jugadores {
+    grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #jugadores > li {
+    padding: 8px 6px;
+    scroll-margin: 90px 0 16px;
+  }
+
+  #jugadores .est {
+    font-size: 14px;
+  }
+
+  #jugadores > li.centro {
+    margin-top: 0;
+  }
+
+  #jugadores > li:last-child:nth-child(odd):not(:only-child) {
+    grid-column: auto;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  /* --- fichas --- */
+  #mandos .ficha,
+  #mandos .oscura:not(.grande) {
+    --d: 52px;
+    gap: 4px;
+    translate: none;
+  }
+
+  #mandos .ficha.grande {
+    --d: 82px;
+  }
+
+  #mandos .disco {
+    font-size: 22px;
+  }
+
+  #mandos .texto .disco {
+    font-size: 15px;
+  }
+
+  #mandos .apilada .pie {
+    margin-top: 12px;
+  }
+
+  #mandos .cuenta .pie {
+    white-space: normal;
+  }
+
+  #mandos .cuenta small {
+    font-size: 12px;
+  }
+
+  .te-quedan {
+    padding: 0;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .fichas.turno {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  #pedir {
+    order: -1;
+  }
+
+  /* las que se eligen salen junto a la columna, sobre el borde de abajo de la mesa */
+  #especiales,
+  #acciones:has(.objetivo) {
+    position: absolute;
+    right: 134px;
+    bottom: 0;
+    width: max-content;
+    max-width: calc(100vw - 160px);
+    padding: 10px 14px;
+    border: 1px solid #b8954e;
+    border-radius: 16px;
+    background: var(--sala);
+    pointer-events: auto;
+  }
+
+  #mandos .objetivo {
+    --d: 72px;
+  }
+
+  #mandos .objetivo .disco {
+    font-size: 16px;
+  }
+
+  /* --- final de siete cartas: que quepan los botones --- */
+  #gloria {
+    gap: 10px;
+    padding: 8px;
+  }
+
+  #gloria .titulo .corona {
+    width: 48px;
+  }
+
+  #gloria strong {
+    font-size: 46px;
+    -webkit-text-stroke-width: 8px;
+  }
+
+  #gloria .titulo span {
+    margin-top: 4px;
+    font-size: 22px;
+  }
+
+  #gloria .siete {
+    --w: 58px;
+  }
+
+  #gloria .botones {
+    min-height: 48px;
+  }
+
+  #gloria button {
+    min-height: 48px;
+  }
+}
+
+/* los más bajos: en línea se suma la cuenta atrás y la columna no cabría */
+@media(max-height:380px) and (orientation:landscape) {
+  #mandos .ficha,
+  #mandos .oscura:not(.grande) {
+    --d: 48px;
+  }
+
+  #mandos .ficha.grande:not(.cuenta) {
+    --d: 72px;
+  }
+
+  #mandos .objetivo {
+    --d: 66px;
+  }
+}

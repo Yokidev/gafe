@@ -72,6 +72,11 @@
   margin-left: auto;
 }
 
+.sonido.suena {
+  --cara: var(--laton);
+  --canto: var(--laton);
+}
+
 /* en la sala de espera, y en la recepción si es estrecha, no caben a los lados: van en su propia fila */
 .sala .esquinas {
   position: static;

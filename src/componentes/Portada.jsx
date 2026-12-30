@@ -53,7 +53,7 @@ export function Portada({mudo, titulo, alJugarAqui, alJugarEnLinea, alCambiarBar
         <>
           <button id="cambiar-baraja" onClick={alCambiarBaraja}>
             <span className="mano" aria-hidden="true">{DE_MUESTRA.map(valor => <Carta key={valor} valor={valor}/>)}</span>
-            <span>Baraja: {nombre}</span> <u>Cambiar</u>
+            <span>Baraja: {nombre}</span> <span className="cambiar">Cambiar</span>
           </button>
           <button id="comenzar" className="fuerte" onClick={() => setDesplegada(true)}>Comenzar a jugar</button>
         </>

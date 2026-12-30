@@ -93,7 +93,7 @@
 }
 
 .texto .disco {
-  font-size: 23px;
+  font-size: 20px;
 }
 
 #especiales .ficha {
@@ -129,7 +129,7 @@
   font-size: .66em;
 }
 
-#acciones .oscura {
+#mandos .oscura:not(.grande) {
   --d: 72px;
 }
 
@@ -201,7 +201,7 @@
   }
 
   .texto .disco {
-    font-size: 20px;
+    font-size: 17px;
   }
 
   #especiales .ficha {
@@ -216,7 +216,7 @@
     font-size: 18px;
   }
 
-  #acciones .oscura {
+  #mandos .oscura:not(.grande) {
     --d: 62px;
   }
 

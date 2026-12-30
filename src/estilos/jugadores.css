@@ -23,6 +23,15 @@
   grid-column: 1/-1;
 }
 
+/* de dos en dos, el que queda suelto va en el centro */
+@media(max-width:859px) {
+  #jugadores > li:last-child:nth-child(odd):not(:only-child) {
+    grid-column: 1/-1;
+    justify-self: center;
+    width: calc(50% - 6px);
+  }
+}
+
 @media(min-width:860px) {
   #jugadores {
     grid-template-columns: repeat(var(--columnas), minmax(0, 1fr));

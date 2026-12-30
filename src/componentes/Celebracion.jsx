@@ -37,7 +37,7 @@ export function Celebracion({jugador, cartas, sala}) {
       <div className="siete" aria-hidden="true">
         {jugador.mano.map((valor, i) => <Carta key={valor} valor={valor} style={{transform: poseDe(i)}}/>)}
       </div>
-      <div className="botones">{conBotones && <BotonesDelFinal conCambio={sala !== null} sala={sala}/>}</div>
+      <div className="botones">{conBotones && <BotonesDelFinal sala={sala}/>}</div>
       <div className="fogonazo"/>
     </div>
   );
