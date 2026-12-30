@@ -1,50 +1,94 @@
 footer {
   background: var(--sala);
-  padding: 28px 16px 24px;
+  padding: 36px 16px 40px;
 }
 
 footer > * {
-  max-width: 640px;
+  max-width: 1040px;
   margin: 0 auto;
 }
 
+footer h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  color: var(--laton);
+}
+
+footer h3 {
+  margin: 0;
+  font: 400 22px/1.2 var(--titular);
+}
+
+footer p {
+  margin-block: 6px 0;
+  color: var(--suave);
+  text-wrap: pretty;
+}
+
+/* Bandeja de madera con una torre de fichas por número */
 #baraja {
   display: grid;
   grid-template-columns: repeat(10, minmax(0, 1fr));
-  gap: 6px;
-  align-items: end;
+  gap: clamp(4px, 1vw, 12px);
+  margin-top: 22px;
+  padding: clamp(10px, 1.6vw, 18px) clamp(8px, 1.8vw, 20px) 14px;
+  border: 1px solid #b8954e;
+  border-radius: 14px;
+  background: var(--madera) repeating-linear-gradient(1deg, #ffffff08 0 2px, transparent 2px 9px);
+  box-shadow: 0 10px 20px #0007;
 }
 
-#baraja div {
+#baraja > div {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 8px;
   text-align: center;
 }
 
+#baraja .hueco {
+  --canto: var(--papel);
+  --muesca: #8a1c3c;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  padding: clamp(3px, .7vw, 8px);
+  border-radius: 8px;
+  background: #26140b;
+  box-shadow: inset 0 4px 8px #000a;
+}
+
 #baraja i {
-  height: 8px;
-  border-radius: 2px;
-  background: var(--papel);
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--muesca) 0 9%, var(--canto) 9% 40%, var(--muesca) 40% 60%, var(--canto) 60% 91%, var(--muesca) 91%);
+  box-shadow: inset 0 -2px #0003;
 }
 
 #baraja .tengo {
   color: var(--laton);
 }
 
-#baraja .tengo i {
-  background: var(--laton);
+#baraja .tengo .hueco {
+  --canto: var(--laton);
+  --muesca: #7a4a1e;
 }
 
 #baraja i.fuera {
-  background: #ffffff30;
+  border: 1px dashed #a98a72;
+  background: none;
+  box-shadow: none;
 }
 
 #baraja .num {
-  font-size: 18px;
+  font-size: 22px;
+  line-height: 1;
 }
 
-footer p {
-  margin: 8px auto 0;
-  font-size: 14px;
+.reglas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 20px 36px;
+  margin-top: 30px;
 }

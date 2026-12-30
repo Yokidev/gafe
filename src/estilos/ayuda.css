@@ -1,36 +1,123 @@
-details {
-  margin-top: 8px !important;
-  font-size: 15px;
-}
-
-summary {
-  cursor: pointer;
-  min-height: 44px;
+/* Guía de las cartas especiales, plegada en el pie */
+#ver-guia {
   display: flex;
   align-items: center;
-  font-weight: 500;
-  text-decoration: underline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 68px;
+  margin-top: 30px;
+  padding: 8px 20px;
+  border-color: #b8954e;
+  background: var(--asiento);
+  color: var(--laton);
+  font-size: 24px;
+  line-height: 1.2;
+  text-align: left;
+}
+
+#ver-guia small {
+  display: block;
+  color: var(--suave);
+  font: 400 16px/1.35 var(--texto);
+}
+
+#ver-guia .trazo {
+  transition: rotate .2s;
+}
+
+#ver-guia[aria-expanded=true] .trazo {
+  rotate: 180deg;
 }
 
 #guia {
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  padding-top: 24px;
+}
+
+#guia .las-diez {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  align-items: start;
+  gap: 18px 6px;
 }
 
-#guia li {
-  display: flex;
-  gap: 10px;
+#guia .ficha {
+  --d: 64px;
+  gap: 18px;
+  padding-inline: 0;
 }
 
-#guia li {
-  align-items: center;
+#guia .disco {
+  border-width: 5px;
 }
 
-#guia .ico {
-  padding: 4px;
-  border-radius: 9px;
-  background: var(--papel);
+#guia .pie {
+  padding: 2px 5px;
+  background: none;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+/* la elegida: más grande, con un aro separado de la ficha y el nombre sobre dorado */
+#guia .elegida .disco {
+  scale: 1.1;
+  box-shadow: 0 0 0 3px var(--fondo), 0 0 0 6px var(--sala), 0 0 0 10px var(--laton), 0 10px 20px #0009;
+}
+
+#guia .elegida .pie {
+  background: var(--laton);
+  color: var(--tinta);
+}
+
+#guia .explicada {
+  margin-top: 22px;
+}
+
+#guia .explicada h3 {
+  font-size: 24px;
+  color: var(--laton);
+}
+
+#guia .explicada p {
+  font-size: 18px;
+  color: var(--papel);
+}
+
+#guia .notas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 8px 36px;
+  margin-top: 16px;
+  font-size: 16px;
+}
+
+@media(max-width:799px) {
+  #guia .las-diez {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media(max-width:479px) {
+  #guia .ficha {
+    --d: 56px;
+  }
+
+  #guia .elegida .disco {
+    scale: none;
+    box-shadow: 0 0 0 3px var(--fondo), 0 0 0 5px var(--sala), 0 0 0 8px var(--laton);
+  }
+
+  #guia .pie {
+    padding-inline: 3px;
+  }
+}
+
+@media(max-width:359px) {
+  #guia .ficha {
+    --d: 46px;
+  }
+
+  #guia .pie {
+    font-size: 13px;
+  }
 }

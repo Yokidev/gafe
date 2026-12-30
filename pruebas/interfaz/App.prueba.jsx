@@ -44,7 +44,7 @@ test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
   fireEvent.change(nuevo, {target: {value: '<b>Eva</b>'}});
   pulsar('Quitar jugador 1');
   pulsar('Repartir cartas');
-  expect(screen.getAllByRole('heading', {level: 2}).map(h => h.textContent)).toEqual(['Jugador 1', '<b>Eva</b>']);
+  expect([...document.querySelectorAll('#jugadores h2')].map(h => h.textContent)).toEqual(['Jugador 1', '<b>Eva</b>']);
   expect(document.activeElement).toBe(boton('Pedir carta'));
 });
 
@@ -61,6 +61,18 @@ test('app: el sonido se quita desde cualquier pantalla de antes de jugar', () =>
   pulsar(/^Local/);
   fireEvent.click(sonido());
   expect(sonido().getAttribute('aria-checked')).toBe('true');
+});
+
+test('app: la guía de especiales está plegada y explica la que se toca', () => {
+  abrir();
+  expect(screen.queryByRole('button', {name: 'Vidente'})).toBeNull();
+  pulsar(/^Cartas especiales/);
+  expect(boton('Vidente').getAttribute('aria-pressed')).toBe('false');
+  pulsar('Vidente');
+  expect(boton('Vidente').getAttribute('aria-pressed')).toBe('true');
+  expect(screen.getByText('Descubre cuál es la próxima carta de la baraja.')).toBeTruthy();
+  pulsar(/^Cartas especiales/);
+  expect(screen.queryByRole('button', {name: 'Vidente'})).toBeNull();
 });
 
 test('app: la portada lleva a la mesa y se puede volver a ella', () => {

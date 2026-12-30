@@ -76,9 +76,9 @@ El juego, además, no se lo calla:
 
 ![Las dos cartas de 9 chocan sobre un estallido amarillo: ¡Otro 9! Ana pierde 20 puntos](capturas/burla.png)
 
-**Cuanto más alto es el número, más fácil es repetirlo**: hay un 1, dos 2, tres 3… y diez 10. Debajo de la mesa puedes ver qué cartas han salido (apagadas) y qué números tiene quien juega (en amarillo):
+**Cuanto más alto es el número, más fácil es repetirlo**: hay un 1, dos 2, tres 3… y diez 10. Debajo de la mesa puedes ver qué cartas han salido (los huecos punteados) y qué números tiene quien juega (en dorado):
 
-![Recuento de la baraja, con una columna por número del 1 al 10](capturas/baraja.png)
+![Recuento de la baraja, con una torre de fichas por número del 1 al 10](capturas/baraja.png)
 
 ### 4. Fin de la ronda y de la partida
 
