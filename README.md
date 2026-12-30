@@ -96,7 +96,7 @@ Quien reúne siete números distintos gana la partida en ese momento, vaya como 
 
 Hay diez tipos, dos cartas de cada uno, mezcladas con los números.
 
-![Lista de las diez cartas especiales con su dibujo y su efecto](capturas/especiales.png)
+![Las diez cartas especiales en fichas, con la explicación del Escudo debajo](capturas/especiales.png)
 
 | Carta | Para quién | Qué hace |
 | --- | --- | --- |
@@ -186,7 +186,7 @@ Las reglas no cambian: solo el dibujo de los números. En local, toda la mesa ju
 
 **¿Puedo cambiar de baraja a mitad de partida?** No. Tendrías que abandonarla con **Opciones** y **Salir de la partida**, que vuelve a la portada, donde se elige.
 
-**¿Se adapta al móvil?** Sí, la mesa se ajusta a pantallas pequeñas. Lo que queda debajo de las fichas se ve difuminado; desplaza la página para leerlo:
+**¿Se adapta al móvil?** Sí, la mesa se ajusta a pantallas pequeñas. Lo que queda debajo de las fichas se ve difuminado; desplaza la página para leerlo. En horizontal, las fichas van a la derecha de la mesa:
 
 <img src="capturas/movil.png" alt="La mesa en la pantalla de un móvil" width="280">
 

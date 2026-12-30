@@ -8,7 +8,7 @@
   padding: 0 clamp(14px, 4vw, 56px) 150px;
   border: clamp(6px, 1vw, 10px) solid var(--madera);
   border-radius: 28px 28px min(280px, 20vw) min(280px, 20vw);
-  outline: 1px solid #b8954e;
+  outline: 1px solid var(--filete);
   outline-offset: calc(-8px - clamp(6px, 1vw, 10px));
   background: var(--tapete);
 }

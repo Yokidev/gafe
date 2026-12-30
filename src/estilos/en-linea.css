@@ -86,7 +86,7 @@
   flex: 1 1 280px;
   max-width: 420px;
   padding: 20px;
-  border: 1px solid #b8954e;
+  border: 1px solid var(--filete);
   border-radius: 16px;
   background: var(--asiento);
   display: flex;

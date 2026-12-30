@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- el gato negro del final, en una ficha dorada -->
+  <circle cx="32" cy="32" r="32" fill="#e3c27a"/>
+  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#4a2c1c" stroke-width="6" stroke-dasharray="11.19 11.19" transform="rotate(11.25 32 32)"/>
+  <g transform="translate(3.2 3.7) scale(.9)">
+    <path fill="#16201c" d="M15 13 27 21Q32 19.5 37 21L49 13Q51.5 25 50 34C49 45 41 51 32 51S15 45 14 34Q12.5 25 15 13Z"/>
+    <ellipse cx="24.5" cy="34" rx="4.5" ry="5" fill="#f4d27c"/>
+    <ellipse cx="39.5" cy="34" rx="4.5" ry="5" fill="#f4d27c"/>
+    <path stroke="#16201c" stroke-width="2.2" stroke-linecap="round" d="M24.5 31v6M39.5 31v6"/>
+  </g>
+</svg>

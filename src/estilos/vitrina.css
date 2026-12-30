@@ -8,7 +8,7 @@
   max-width: 100%;
   margin: 0 auto;
   padding: 5px;
-  border: 1px solid #b8954e;
+  border: 1px solid var(--filete);
   border-radius: 34px;
   background: var(--sala);
 }
@@ -103,7 +103,7 @@
   gap: 14px;
   margin: 0 auto calc(16px - clamp(28px, 4.5vh, 44px));
   padding: 6px 12px;
-  border-color: #b8954e;
+  border-color: var(--filete);
   background: var(--asiento);
   font: 400 18px var(--texto);
 }
@@ -120,7 +120,7 @@
 
 #cambiar-baraja .cambiar {
   padding: 5px 14px;
-  border: 1px solid #b8954e;
+  border: 1px solid var(--filete);
   border-radius: 20px;
   color: var(--laton);
 }

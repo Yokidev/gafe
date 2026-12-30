@@ -8,7 +8,7 @@
   min-height: 68px;
   margin-top: 30px;
   padding: 8px 20px;
-  border-color: #b8954e;
+  border-color: var(--filete);
   background: var(--asiento);
   color: var(--laton);
   font-size: 24px;

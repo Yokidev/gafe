@@ -5,6 +5,8 @@
   --asiento: #0f3129;
   --madera: #4a2c1c;
   --laton: #e3c27a;
+  --filete: #b8954e;   /* latón apagado de los bordes finos */
+  --vacio: #86a899;    /* contorno de lo que falta por llenar */
   --dorso: #64102a;
   --papel: #fbfaf6;
   --tinta: #16201c;

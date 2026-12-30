@@ -64,12 +64,13 @@
 
 .tramos i {
   width: 14px;
-  height: 5px;
+  height: 6px;
+  border: 1px solid var(--vacio);
   border-radius: 1px;
-  background: #4a7566;
 }
 
 .tramos .lleno {
+  border-color: var(--laton);
   background: var(--laton);
 }
 
@@ -103,11 +104,11 @@
 .barra {
   display: flex;
   width: min(100%, 128px);
-  height: 5px;
+  height: 7px;
   margin-top: 8px;
+  border: 1px solid var(--vacio);
   border-radius: 1px;
   overflow: hidden;
-  background: #4a7566;
 }
 
 .barra i {
