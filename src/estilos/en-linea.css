@@ -14,15 +14,40 @@
   animation: brota .2s ease-out;
 }
 
-#modos h2 {
+#modos .donde {
   grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+#modos .donde .ficha {
+  justify-self: start;
+}
+
+#modos h2 {
   margin: 0;
   font-size: 26px;
   line-height: 1.2;
   text-align: center;
 }
 
-#modos button:not(.enlace) {
+@media(max-width:359px) {
+  #modos .donde {
+    gap: 8px;
+  }
+
+  #modos .donde .ficha {
+    gap: 8px;
+  }
+
+  #modos h2 {
+    font-size: 22px;
+  }
+}
+
+#modos button:not(.ficha) {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -33,7 +58,7 @@
   text-align: left;
 }
 
-#modos .trazo {
+#modos button:not(.ficha) .trazo {
   width: 34px;
   height: 34px;
 }
@@ -41,11 +66,6 @@
 #modos small {
   display: block;
   font: 400 16px/1.35 var(--texto);
-}
-
-#modos .enlace {
-  grid-column: 1/-1;
-  margin-top: 0;
 }
 
 /* Crear una sala o entrar en una */
@@ -107,7 +127,7 @@
   flex-direction: column;
   align-items: center;
   gap: clamp(20px, 3.4vh, 30px);
-  padding-top: 34px;
+  padding-top: 20px;
 }
 
 .oculto {

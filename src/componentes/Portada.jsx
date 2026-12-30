@@ -6,6 +6,7 @@ import {useBaraja} from '../aplicacion/contexto.js';
 import {NOMBRE_JUEGO} from '../textos.js';
 import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
+import {Esquinas, FichaDeVolver} from './Esquinas.jsx';
 import {Trazo} from './Icono.jsx';
 
 const JUGADAS = [
@@ -32,11 +33,12 @@ const JUGADAS = [
 const DE_MUESTRA = [4, 6, 9];
 
 // Explica el juego con tres manos de ejemplo, dibujadas con la baraja elegida
-export function Portada({titulo, alJugarAqui, alJugarEnLinea, alCambiarBaraja}) {
+export function Portada({mudo, titulo, alJugarAqui, alJugarEnLinea, alCambiarBaraja}) {
   const [desplegada, setDesplegada] = useState(false);
   const {nombre} = BARAJAS[useBaraja()];
   return (
     <main id="portada">
+      <Esquinas mudo={mudo}/>
       <div className="bienvenida">
         <Crupier cartas={CARTAS_EN_TOTAL}/>
         <div className="rotulo">
@@ -68,10 +70,12 @@ function Modos({alJugarAqui, alJugarEnLinea, alPlegar}) {
 
   return (
     <section id="modos" aria-labelledby="donde" onKeyDown={ev => { if (ev.key === 'Escape') alPlegar(); }}>
-      <h2 id="donde">¿Dónde jugáis?</h2>
+      <div className="donde">
+        <FichaDeVolver onClick={alPlegar}>Volver</FichaDeVolver>
+        <h2 id="donde">¿Dónde jugáis?</h2>
+      </div>
       <button className="fuerte" ref={primero} onClick={alJugarAqui}><Trazo nombre="local"/><span>Local <small>Todos en este dispositivo</small></span></button>
       <button onClick={alJugarEnLinea}><Trazo nombre="enLinea"/><span>Multijugador en línea <small>Cada uno con el suyo</small></span></button>
-      <button className="enlace" onClick={alPlegar}>Volver</button>
     </section>
   );
 }

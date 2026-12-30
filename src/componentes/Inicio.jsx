@@ -11,7 +11,7 @@ import {Vitrina} from './Vitrina.jsx';
 // Antes de jugar: la portada explica el juego y da paso a la vitrina de barajas, a la mesa donde se sientan los jugadores
 // y a las salas en línea. La aplicación se abre en la portada, salvo con un enlace de invitación, que lleva a la sala;
 // y quien deja una partida para cambiar jugadores va directo a la mesa
-export function Inicio({nombres, cambiandoJugadores}) {
+export function Inicio({nombres, cambiandoJugadores, mudo}) {
   const {invitacion} = useModos();
   const {rechazarInvitacion} = useAccionesDeModos();
   const [pantalla, setPantalla] = useState(primeraPantalla({invitacion, cambiandoJugadores}));
@@ -31,10 +31,10 @@ export function Inicio({nombres, cambiandoJugadores}) {
     });
   }
 
-  if (pantalla === 'vitrina') return <Vitrina titulo={titulo} alVolver={() => irA('portada')}/>;
-  if (pantalla === 'sala') return <EntrarEnSala titulo={titulo} alVolver={() => { rechazarInvitacion(); irA('portada'); }}/>;
-  if (pantalla === 'recepcion') return <Recepcion titulo={titulo} nombres={nombres} alVolver={() => irA('portada')}/>;
-  return <Portada titulo={titulo} alJugarAqui={() => irA('recepcion')} alJugarEnLinea={() => irA('sala')} alCambiarBaraja={() => irA('vitrina')}/>;
+  if (pantalla === 'vitrina') return <Vitrina mudo={mudo} titulo={titulo} alVolver={() => irA('portada')}/>;
+  if (pantalla === 'sala') return <EntrarEnSala mudo={mudo} titulo={titulo} alVolver={() => { rechazarInvitacion(); irA('portada'); }}/>;
+  if (pantalla === 'recepcion') return <Recepcion mudo={mudo} titulo={titulo} nombres={nombres} alVolver={() => irA('portada')}/>;
+  return <Portada mudo={mudo} titulo={titulo} alJugarAqui={() => irA('recepcion')} alJugarEnLinea={() => irA('sala')} alCambiarBaraja={() => irA('vitrina')}/>;
 }
 
 function primeraPantalla({invitacion, cambiandoJugadores}) {

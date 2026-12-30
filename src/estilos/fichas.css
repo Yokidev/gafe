@@ -137,6 +137,29 @@
   --d: 84px;
 }
 
+/* las de volver y sonido: con un icono y el rótulo al lado */
+.ficha.menuda {
+  --d: 56px;
+  flex-direction: row;
+  gap: 14px;
+}
+
+.menuda .disco {
+  border-width: 5px;
+}
+
+.menuda .trazo {
+  width: 26px;
+  height: 26px;
+}
+
+.menuda .pie {
+  padding: 0;
+  background: none;
+  color: var(--laton);
+  font: 400 20px/1.1 var(--titular);
+}
+
 .elegida .disco,
 .ficha:hover .disco {
   box-shadow: 0 0 0 3px var(--fondo), 0 0 0 7px var(--laton), 0 10px 20px #0009;

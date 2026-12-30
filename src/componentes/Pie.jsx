@@ -1,19 +1,13 @@
 import {VALORES} from '../nucleo/reglas.js';
 import {ESPECIALES, IDS_ESPECIALES} from '../nucleo/especiales.js';
-import {useJuego} from '../aplicacion/contexto.js';
-import {Icono, Trazo} from './Icono.jsx';
+import {Icono} from './Icono.jsx';
 
 export function Pie({partida, actual, enConfiguracion}) {
-  const juego = useJuego();
-  const {mazo, mudo} = partida;
   return (
     <footer>
-      <Baraja mazo={enConfiguracion ? null : mazo} mano={actual?.mano ?? []}/>
+      <Baraja mazo={enConfiguracion ? null : partida.mazo} mano={actual?.mano ?? []}/>
       <p>Hay un 1, dos 2, tres 3… y diez 10. Cada carta suma su valor; si repites uno de tus números, pierdes los puntos de la ronda. Con siete cartas distintas en una ronda ganas la partida. En amarillo, los números que ya tiene quien juega ahora. La baraja se mezcla entera en cada ronda y el crupier reparte una primera carta a cada jugador.</p>
       <Guia/>
-      {enConfiguracion && (   // durante la partida está en las opciones de la cabecera
-        <button id="sonido" className="pastilla" onClick={juego.alternarSonido}><Trazo nombre={mudo ? 'mudo' : 'sonido'}/>{mudo ? 'Activar sonido' : 'Quitar sonido'}</button>
-      )}
     </footer>
   );
 }

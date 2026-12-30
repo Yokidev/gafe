@@ -4,9 +4,10 @@ import {LARGO_NOMBRE, MAX_JUGADORES} from '../nucleo/reglas.js';
 import {useJuego} from '../aplicacion/contexto.js';
 import {NOMBRE_JUEGO} from '../textos.js';
 import {Crupier} from './Crupier.jsx';
+import {Esquinas} from './Esquinas.jsx';
 
 // La mesa antes de repartir: cada jugador escribe su nombre en su asiento
-export function Recepcion({titulo, nombres, alVolver}) {
+export function Recepcion({mudo, titulo, nombres, alVolver}) {
   const juego = useJuego();
   const ultimo = useRef(null), recienSentado = useRef(false);
 
@@ -27,6 +28,7 @@ export function Recepcion({titulo, nombres, alVolver}) {
 
   return (
     <main id="mesa" className="recepcion">
+      <Esquinas mudo={mudo} salida="Cómo se juega" alSalir={alVolver}/>
       <form onSubmit={empezar}>
         <div className="bienvenida">
           <Crupier cartas={CARTAS_EN_TOTAL}/>
@@ -55,7 +57,6 @@ export function Recepcion({titulo, nombres, alVolver}) {
           ))}
         </div>
         <button id="empezar" className="fuerte">Repartir cartas</button>
-        <button type="button" className="enlace" onClick={alVolver}>Cómo se juega</button>
       </form>
     </main>
   );

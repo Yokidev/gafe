@@ -5,15 +5,17 @@ import {useJuego} from '../aplicacion/contexto.js';
 import {direccionDe} from '../aplicacion/modos.js';
 import {NOMBRE_JUEGO, textoEspera} from '../textos.js';
 import {Crupier} from './Crupier.jsx';
+import {Esquinas} from './Esquinas.jsx';
 import {Trazo} from './Icono.jsx';
 
 // La mesa antes de repartir una partida en línea: el código para invitar y quién se ha sentado ya
-export function SalaDeEspera({sala: {codigo, tu, anfitrion, asientos}}) {
+export function SalaDeEspera({sala: {codigo, tu, anfitrion, asientos}, mudo}) {
   const {empezarPartida, salir} = useJuego();
   const reparto = tu === anfitrion, libres = MAX_JUGADORES - asientos.length;
   return (
     <main id="mesa" className="recepcion sala">
       <h1 className="oculto">{NOMBRE_JUEGO}: sala de espera</h1>
+      <Esquinas mudo={mudo} salida="Salir de la sala" alSalir={salir}/>
       <div className="invitacion">
         <Crupier cartas={CARTAS_EN_TOTAL}/>
         <p>Código de la sala <strong>{codigo}</strong></p>
@@ -30,7 +32,6 @@ export function SalaDeEspera({sala: {codigo, tu, anfitrion, asientos}}) {
       </ul>
       {reparto && <button id="empezar" className="fuerte" disabled={asientos.length < MIN_EN_LINEA} onClick={empezarPartida}>Repartir cartas</button>}
       <p className="nota" role="status">{textoEspera({asientos, tu, anfitrion})}</p>
-      <button className="enlace" onClick={salir}>Salir de la sala</button>
     </main>
   );
 }

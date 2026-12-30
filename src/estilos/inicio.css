@@ -56,9 +56,51 @@
   }
 }
 
+/* Volver y sonido, en las esquinas del tapete */
+.esquinas {
+  position: absolute;
+  z-index: 2;
+  top: 20px;
+  left: clamp(16px, 4vw, 56px);
+  right: clamp(16px, 4vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.esquinas .sonido {
+  margin-left: auto;
+}
+
+/* en la sala de espera, y en la recepción si es estrecha, no caben a los lados: van en su propia fila */
+.sala .esquinas {
+  position: static;
+  width: 100%;
+}
+
+@media(max-width:999px) {
+  .recepcion .esquinas {
+    position: static;
+    padding-top: 16px;
+  }
+
+  .recepcion .esquinas + form {
+    padding-top: 20px;
+  }
+}
+
+@media(max-width:699px) {
+  /* el título, debajo del crupier, deja libre la esquina */
+  #portada .bienvenida,
+  #vitrina .bienvenida {
+    flex-direction: column;
+  }
+}
+
 /* Portada y vitrina: el tapete ocupa todo el ancho */
 #portada,
 #vitrina {
+  position: relative;
   flex: 1;
   min-height: min(100vh, 900px);
   max-width: none;
@@ -239,15 +281,4 @@
   stroke: currentColor;
   stroke-width: 2;
   stroke-linecap: round;
-}
-
-.enlace {
-  justify-self: center;
-  min-height: 44px;
-  margin-top: -12px;
-  border: 0;
-  background: none;
-  font: 400 17px var(--texto);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }

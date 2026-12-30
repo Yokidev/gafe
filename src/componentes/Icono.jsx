@@ -17,6 +17,7 @@ const TRAZOS = {
   enviar: <path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5M5 12v8.5h14V12"/>,
   copiar: <><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5v-5h-12v12h5"/></>,
   sinConexion: <path d="M3 3l18 18M2.5 9a14 14 0 0 1 5-3M11 5.2A14 14 0 0 1 21.5 9M6 13a9 9 0 0 1 4-2.2M15 11.7a9 9 0 0 1 3 1.3M12 18.5h.01"/>,
+  volver: <path d="M20 12H4.5M11 5.5 4.5 12l6.5 6.5"/>,
   salir: <path d="M13 4H5v16h8M10 12h11M17 8l4 4-4 4"/>,
 };
 

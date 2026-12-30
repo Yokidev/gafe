@@ -6,9 +6,10 @@ import {cargarAsiento} from '../aplicacion/almacen.js';
 import {useAccionesDeModos, useModos} from '../aplicacion/contexto.js';
 import {NOMBRE_JUEGO, textoErrorDeSala} from '../textos.js';
 import {Crupier} from './Crupier.jsx';
+import {Esquinas} from './Esquinas.jsx';
 
 // Crear una sala o entrar en la de otra persona. Con un enlace de invitación solo falta el nombre
-export function EntrarEnSala({titulo, alVolver}) {
+export function EntrarEnSala({mudo, titulo, alVolver}) {
   const {invitacion, entrando, error} = useModos();
   const {crearSala, entrarEnSala, olvidarError} = useAccionesDeModos();
   const [nombre, setNombre] = useState(() => cargarAsiento().nombre ?? '');
@@ -26,6 +27,7 @@ export function EntrarEnSala({titulo, alVolver}) {
 
   return (
     <main id="mesa" className="recepcion">
+      <Esquinas mudo={mudo} salida="Volver" alSalir={alVolver}/>
       <form onSubmit={entrar}>
         <div className="bienvenida">
           <Crupier cartas={CARTAS_EN_TOTAL}/>
@@ -56,7 +58,6 @@ export function EntrarEnSala({titulo, alVolver}) {
           </section>
         </div>
         <p className="fallo" role="alert">{error && textoErrorDeSala(error)}</p>
-        <button type="button" className="enlace" onClick={alVolver}>Volver</button>
       </form>
     </main>
   );

@@ -57,7 +57,7 @@ Dependencies point inwards: `App`/`componentes` → `aplicacion`, `animaciones` 
 
 **Full-screen moments.** `Burla` (two copies of the repeated card crash) opens with `sucesos.perdida`. A game ends in one of two screens, never both: `Celebracion` for seven distinct cards (`sucesos.ganador`) or `Podio` for winning on points, which waits for the bust screen to close. `cerrarFinal()` closes or cancels either. They are not reopened when a finished game is restored. `Podio` measures its area and `torres.js` works out how thick the chips can be; its animations are CSS, so `movimiento-reducido.css` turns them off.
 
-**Options.** `Opciones`, in the header, holds sound, change players, restart and leave. Its bubble also asks for confirmation, and which view is open is local state: the store actions (`reiniciar`, `cambiarJugadores`, `salir`) run at once, so any new button that loses a game must confirm first. Once the game is over nothing is confirmed. Online only sound and leave are offered. `Pie` only shows the sound button before a game.
+**Options.** `Opciones`, in the header, holds sound, change players, restart and leave. Its bubble also asks for confirmation, and which view is open is local state: the store actions (`reiniciar`, `cambiarJugadores`, `salir`) run at once, so any new button that loses a game must confirm first. Once the game is over nothing is confirmed. Online only sound and leave are offered. Before a game, `Esquinas` puts the sound chip in the top right corner of every screen and, where there is a way back, its chip in the top left.
 
 **One-shot requests.** `foco` and `subida` in the state are objects whose identity matters: a new `{}` asks to focus the first button in `#acciones` (always the main action) or to scroll to the top.
 

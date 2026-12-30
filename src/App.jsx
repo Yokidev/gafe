@@ -35,7 +35,7 @@ export function App() {
       <TramaDorso/>
       {!enConfiguracion && <Cabecera partida={partida} enLinea={enLinea !== null}/>}
       {enLinea && <AvisoDeSala sala={enLinea}/>}
-      {enConfiguracion && (enLinea ? <SalaDeEspera sala={enLinea}/> : <Inicio nombres={partida.nombres} cambiandoJugadores={cambiandoJugadores}/>)}
+      {enConfiguracion && (enLinea ? <SalaDeEspera sala={enLinea} mudo={partida.mudo}/> : <Inicio nombres={partida.nombres} cambiandoJugadores={cambiandoJugadores} mudo={partida.mudo}/>)}
       {!enConfiguracion && (
         <main id="mesa">
           <Presidencia mazo={partida.mazo} aviso={avisoDe(partida, {elegida, montonAbierto, mirada, esMio})}/>

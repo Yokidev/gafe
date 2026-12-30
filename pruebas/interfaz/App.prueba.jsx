@@ -48,6 +48,21 @@ test('app: se añaden jugadores, se escriben sus nombres y se empieza', () => {
   expect(document.activeElement).toBe(boton('Pedir carta'));
 });
 
+test('app: el sonido se quita desde cualquier pantalla de antes de jugar', () => {
+  const sonido = () => screen.getByRole('switch', {name: 'Sonido'});
+  abrir();
+  expect(sonido().getAttribute('aria-checked')).toBe('true');
+  fireEvent.click(sonido());
+  expect(sonido().getAttribute('aria-checked')).toBe('false');
+  pulsar(/Cambiar$/);
+  expect(sonido().getAttribute('aria-checked')).toBe('false');
+  pulsar(/^Usar /);
+  pulsar('Comenzar a jugar');
+  pulsar(/^Local/);
+  fireEvent.click(sonido());
+  expect(sonido().getAttribute('aria-checked')).toBe('true');
+});
+
 test('app: la portada lleva a la mesa y se puede volver a ella', () => {
   abrir();
   pulsar('Comenzar a jugar');

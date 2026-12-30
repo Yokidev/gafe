@@ -3,16 +3,18 @@ import {BARAJAS, IDS_BARAJAS} from '../barajas/catalogo.js';
 import {BarajaContext, useBaraja, useJuego} from '../aplicacion/contexto.js';
 import {Carta} from './Carta.jsx';
 import {Crupier} from './Crupier.jsx';
+import {Esquinas} from './Esquinas.jsx';
 
 const VALORES = Array.from({length: 10}, (_, i) => i + 1);
 const DE_MUESTRA = 7;
 
 // Para elegir el dibujo de los números. La baraja cambia al tocar su nombre; el botón de abajo solo vuelve
-export function Vitrina({titulo, alVolver}) {
+export function Vitrina({mudo, titulo, alVolver}) {
   const {cambiarBaraja} = useJuego();
   const elegida = useBaraja(), {nombre} = BARAJAS[elegida];
   return (
     <main id="vitrina">
+      <Esquinas mudo={mudo}/>
       <div className="bienvenida">
         <Crupier cartas={CARTAS_EN_TOTAL}/>
         <div className="rotulo">
